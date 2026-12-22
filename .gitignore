@@ -1,0 +1,27 @@
+# Personal settings, credentials and videos
+/data/
+/videos/
+/app/data/
+/app/videos/
+/app/node_modules/
+.env
+.env.*
+!.env.example
+**/bi-mat.json
+**/thiet-bi.json
+**/trinh-duyet/
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Generated artifacts
+/desktop/build/
+*.log
+*.cam-bak
+*.tmp
+
+# Large binaries (>100MB GitHub limit) - download separately
+/node/
+/tooling/
+/app/tools/ffmpeg/

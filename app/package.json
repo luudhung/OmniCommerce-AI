@@ -1,0 +1,17 @@
+{
+  "name": "luu-dinh-hung-video",
+  "private": true,
+  "type": "module",
+  "description": "Chuyển video từ điện thoại, biên tập nội dung bằng AI và tự động đăng lên các kênh mạng xã hội.",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "check": "node scripts/check-source.mjs",
+    "format": "node ../tooling/prettier/package/bin/prettier.cjs --write .",
+    "format:check": "node ../tooling/prettier/package/bin/prettier.cjs --check ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.17.0",
+    "qrcode": "1.5.4"
+  }
+}

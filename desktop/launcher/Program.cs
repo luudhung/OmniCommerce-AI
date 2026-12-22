@@ -1,0 +1,79 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Drawing.Text;
+using System.IO;
+using System.Net;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+using System.Runtime.InteropServices.ComTypes;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
+using Microsoft.Win32;
+
+namespace LdhVideo;
+
+internal static class Program
+{
+	[STAThread]
+	private static int Main(string[] args)
+	{
+		bool flag = false;
+		foreach (string a in args)
+		{
+			if (string.Equals(a, "--no-open", StringComparison.OrdinalIgnoreCase))
+			{
+				flag = true;
+			}
+		}
+		bool createdNew;
+		using Mutex mutex = new Mutex(initiallyOwned: true, "Local\\LuuDinhHungVideo.LauncherContext", out createdNew);
+		if (!createdNew)
+		{
+			if (!flag && !Processes.BaoSuKien("Local\\LuuDinhHungVideo.Mo"))
+			{
+				LauncherContext.MoTrinhDuyet(LauncherContext.DocCong(AppConstants.ThuMucDuLieu));
+			}
+			return 0;
+		}
+		try
+		{
+			Application.EnableVisualStyles();
+			Application.SetCompatibleTextRenderingDefault(defaultValue: false);
+			string directoryName = Path.GetDirectoryName(Application.ExecutablePath);
+			// A source checkout keeps generated executables under desktop/build.
+			if (!Directory.Exists(Path.Combine(directoryName, "app"))) {
+				var candidate=Path.GetFullPath(Path.Combine(directoryName,"..",".."));
+				if(File.Exists(Path.Combine(candidate,"app","server.mjs")) && File.Exists(Path.Combine(candidate,"node","node.exe"))) directoryName=candidate;
+			}
+			string text = Path.Combine(directoryName, "node", "node.exe");
+			string text2 = Path.Combine(directoryName, "app");
+			if (!File.Exists(text) || !File.Exists(Path.Combine(text2, "server.mjs")))
+			{
+				MessageBox.Show("Thiếu file của phần mềm (node\\node.exe hoặc app\\server.mjs).\n\nHãy cài lại LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO.", "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				return 1;
+			}
+			Application.Run(new LauncherContext(directoryName, text, text2, flag));
+			return 0;
+		}
+		finally
+		{
+			try
+			{
+				mutex.ReleaseMutex();
+			}
+			catch
+			{
+			}
+		}
+	}
+}

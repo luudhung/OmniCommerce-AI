@@ -1,0 +1,259 @@
+{
+  "phien_ban": 1,
+  "ghi_chu": "Bộ từ điển soát vi phạm của 🩺 Khám kênh. Mỗi nhóm: muc do = dễ bị gỡ / hạn chế, vang = nên sửa. nen_tang: nền tảng áp dụng. tu: [cụm từ, từ nên thay] (từ nên thay để trống = nên bỏ). Cụm bắt đầu bằng re: là biểu thức chính quy. Muốn thêm / sửa riêng cho máy: tạo tệp tu-cam-them.json trong thư mục dữ liệu LUU DINH HUNG, cùng dạng này (nhóm trùng id thì cộng thêm từ, muc / ly_do mới đè lên).",
+  "nhom": [
+    {
+      "id": "tuyet-doi",
+      "ten": "Từ tuyệt đối hóa",
+      "muc": "vang",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Nói tuyệt đối không chứng minh được (số 1, 100%, cam kết): TikTok, Shopee hạn chế tiếp cận hoặc gỡ vì quảng cáo sai sự thật",
+      "tu": [
+        ["tốt nhất", "rất tốt"],
+        ["rẻ nhất", "giá tốt"],
+        ["đẹp nhất", "rất đẹp"],
+        ["bền nhất", "rất bền"],
+        ["xịn nhất", "rất xịn"],
+        ["ngon nhất", "rất ngon"],
+        ["an toàn nhất", "an toàn"],
+        ["hiệu quả nhất", "hiệu quả"],
+        ["chất lượng nhất", "chất lượng cao"],
+        ["nhất thị trường", "được nhiều người chọn"],
+        ["tốt nhất thị trường", "được nhiều người chọn"],
+        ["số 1", "được yêu thích"],
+        ["số một", "được yêu thích"],
+        ["top 1", "nổi bật"],
+        ["hàng đầu", "uy tín"],
+        ["duy nhất", "nổi bật"],
+        ["100%", "rất cao"],
+        ["100 %", "rất cao"],
+        ["cam kết khỏi", "hỗ trợ"],
+        ["cam kết", "hỗ trợ"],
+        ["đảm bảo", "hỗ trợ"],
+        ["tuyệt đối", "rất"],
+        ["vĩnh viễn", "lâu dài"],
+        ["hoàn toàn không", "gần như không"],
+        ["không tác dụng phụ", "lành tính"],
+        ["siêu rẻ nhất", "giá tốt"]
+      ]
+    },
+    {
+      "id": "y-te",
+      "ten": "Y tế / chữa bệnh",
+      "muc": "do",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Sản phẩm không phải thuốc mà nói chữa / trị / khỏi bệnh: vi phạm luật quảng cáo, nền tảng gỡ video và có thể khóa sản phẩm",
+      "tu": [
+        ["chữa khỏi", "hỗ trợ"],
+        ["chữa bệnh", "hỗ trợ sức khỏe"],
+        ["chữa dứt điểm", "hỗ trợ"],
+        ["trị dứt điểm", "hỗ trợ"],
+        ["điều trị", "hỗ trợ"],
+        ["đặc trị", "chuyên cho"],
+        ["khỏi hẳn", "cải thiện"],
+        ["khỏi bệnh", "cải thiện"],
+        ["thay thế thuốc", ""],
+        ["không cần uống thuốc", ""],
+        ["trị mụn", "dành cho da mụn"],
+        ["trị nám", "dành cho da nám"],
+        ["trị hôi nách", "khử mùi"],
+        ["trị rụng tóc", "chăm sóc tóc"],
+        ["giảm cân cấp tốc", "hỗ trợ vóc dáng"],
+        ["re:giảm\\s*\\d+\\s*(kg|ký|cân)", "hỗ trợ vóc dáng"],
+        ["tăng chiều cao", "hỗ trợ phát triển"],
+        ["ung thư", ""],
+        [
+          "re:(?:chữa|trị|hạ|khỏi|hết)\\s*(?:bệnh\\s*)?(?:huyết áp|tiểu đường|xương khớp|gout|gút|dạ dày|mất ngủ)",
+          "hỗ trợ sức khỏe"
+        ],
+        ["tăng cường sinh lý", ""],
+        ["cường dương", ""],
+        ["bác sĩ khuyên dùng", "nhiều người tin dùng"],
+        ["kháng sinh", ""],
+        ["diệt khuẩn 99", "làm sạch"],
+        ["re:diệt\\s*(virus|vi\\s*rút)", "làm sạch"]
+      ]
+    },
+    {
+      "id": "gia",
+      "ten": "Giá / khuyến mãi dễ sai quy định",
+      "muc": "vang",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Nói giá gây hiểu lầm (0đ, giảm 90%, xả lỗ) mà không đúng giá thật trên sàn: sàn và cơ quan quản lý coi là khuyến mãi gian dối",
+      "tu": [
+        ["0đ", "ưu đãi"],
+        ["0 đồng", "ưu đãi"],
+        ["miễn phí 100%", "ưu đãi"],
+        ["re:giảm\\s*(giá\\s*)?[6-9]\\d\\s*%", "giảm giá"],
+        ["xả kho lỗ vốn", "xả kho"],
+        ["bán lỗ", "giá tốt"],
+        ["rẻ như cho", "giá tốt"],
+        ["giá tận gốc", "giá tốt"],
+        ["giá sỉ tận xưởng", "giá tốt"],
+        ["rẻ nhất thị trường", "giá tốt"],
+        ["re:chỉ\\s*còn\\s*\\d+\\s*(suất|phút|cái)", "số lượng có hạn"],
+        ["hết là thôi", "số lượng có hạn"]
+      ]
+    },
+    {
+      "id": "ra-ngoai-san",
+      "ten": "Kéo khách ra ngoài sàn",
+      "muc": "do",
+      "nen_tang": ["tiktok", "shopee"],
+      "ly_do": "TikTok Shop / Shopee cấm để số điện thoại, Zalo, link ngoài, rủ giao dịch ngoài sàn: video bị gỡ, shop bị trừ điểm",
+      "tu": [
+        ["re:(?:\\+?84|0)(?:[\\s.\\-]?\\d){9}", "nhắn tin cho shop"],
+        ["zalo", "nhắn tin cho shop"],
+        ["ib zalo", "nhắn tin cho shop"],
+        ["inbox zalo", "nhắn tin cho shop"],
+        ["kết bạn zalo", "nhắn tin cho shop"],
+        ["sđt", "nhắn tin cho shop"],
+        ["số điện thoại", "nhắn tin cho shop"],
+        ["hotline", "nhắn tin cho shop"],
+        ["gọi ngay", "nhắn tin cho shop"],
+        ["re:https?://\\S+", "giỏ hàng"],
+        ["re:(?:www\\.)?[a-z0-9-]+\\.(?:com|vn|net|me|ly)(?:/\\S*)?", "giỏ hàng"],
+        ["bit.ly", "giỏ hàng"],
+        ["inbox riêng", "nhắn tin cho shop"],
+        ["chuyển khoản trực tiếp", "đặt qua giỏ hàng"],
+        ["mua ngoài", "đặt qua giỏ hàng"],
+        ["giao dịch ngoài", "đặt qua giỏ hàng"],
+        ["messenger", "nhắn tin cho shop"],
+        ["fanpage", "kênh"],
+        ["telegram", "nhắn tin cho shop"]
+      ]
+    },
+    {
+      "id": "hang-gia",
+      "ten": "Fake / auth / thương hiệu giả",
+      "muc": "do",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Từ ám chỉ hàng nhái, hàng giả thương hiệu (fake, auth, like auth, rep 1:1): vi phạm sở hữu trí tuệ, khóa sản phẩm và kênh",
+      "tu": [
+        ["fake", ""],
+        ["super fake", ""],
+        ["like auth", ""],
+        ["auth", "chính hãng có hóa đơn"],
+        ["rep 1:1", ""],
+        ["replica", ""],
+        ["re:rep\\s*1\\s*[:-]\\s*1", ""],
+        ["hàng nhái", ""],
+        ["hàng loại 1", ""],
+        ["re:(?:hàng|giày|túi|đồng hồ|ví)\\s*(?:f1|mirror)", ""],
+        ["copy hãng", ""],
+        ["hàng chợ như hãng", ""],
+        ["xách tay giá rẻ", "xách tay"]
+      ]
+    },
+    {
+      "id": "tuong-tac-gia",
+      "ten": "Tương tác ảo / ép tương tác",
+      "muc": "vang",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Ép thả tim, chia sẻ, follow để nhận quà hoặc mua tương tác: nền tảng hạ đề xuất video (engagement bait)",
+      "tu": [
+        ["like nếu", "bạn thấy sao"],
+        ["share để nhận", ""],
+        ["chia sẻ để nhận", ""],
+        ["chia sẻ để trúng", ""],
+        ["re:tag\\s*\\d+\\s*người", ""],
+        ["follow để nhận", ""],
+        ["follow chéo", ""],
+        ["buff like", ""],
+        ["buff view", ""],
+        ["tăng follow", ""],
+        ["hack view", ""],
+        ["thả tim để", "bạn thấy sao"]
+      ]
+    },
+    {
+      "id": "so-sanh",
+      "ten": "So sánh / chê đối thủ",
+      "muc": "vang",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Chê bai hoặc so sánh trực tiếp với shop, hãng, sàn khác: vi phạm cạnh tranh, dễ bị báo cáo",
+      "tu": [
+        [
+          "re:(?:tốt|rẻ|đẹp|xịn|bền)\\s*hơn\\s*(?:shopee|lazada|tiki|tiktok|hãng|shop khác|bên khác)",
+          "rất đáng thử"
+        ],
+        ["hơn hẳn các shop", "rất đáng thử"],
+        ["đối thủ", ""],
+        ["shop khác bán", ""],
+        ["không như shop khác", ""],
+        ["hàng dỏm bên ngoài", ""],
+        ["đừng mua bên", ""]
+      ]
+    },
+    {
+      "id": "nguoi-lon",
+      "ten": "Nội dung người lớn",
+      "muc": "do",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Từ ngữ khiêu dâm, gợi dục: video bị gỡ, kênh bị hạn chế độ tuổi",
+      "tu": [
+        ["18+", ""],
+        ["sex", ""],
+        ["khiêu dâm", ""],
+        ["gợi dục", ""],
+        ["kích dục", ""],
+        ["thoát y", ""],
+        ["nude", ""],
+        ["đồ chơi người lớn", ""],
+        ["mát mẻ quá", "gợi cảm"]
+      ]
+    },
+    {
+      "id": "co-bac",
+      "ten": "Cờ bạc / cá cược",
+      "muc": "do",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Cờ bạc, cá độ là nội dung cấm trên mọi nền tảng tại Việt Nam",
+      "tu": [
+        ["cá độ", ""],
+        ["cờ bạc", ""],
+        ["casino", ""],
+        ["nổ hũ", ""],
+        ["tài xỉu", ""],
+        ["lô đề", ""],
+        ["nhà cái", ""],
+        ["game bài đổi thưởng", ""],
+        ["đánh bài ăn tiền", ""],
+        ["bắn cá đổi thưởng", ""]
+      ]
+    },
+    {
+      "id": "vu-khi",
+      "ten": "Vũ khí / hàng cấm",
+      "muc": "do",
+      "nen_tang": ["tiktok", "facebook", "youtube", "shopee"],
+      "ly_do": "Vũ khí, hàng cấm, chất kích thích: cấm bán và cấm quảng cáo",
+      "tu": [
+        [
+          "re:súng(?!\\s*(?:bắn keo|bắn đinh|bắn vít|phun|xịt|rửa|hơi|nước|massage|mát xa|đo|bắn nhiệt|khò|sơn))",
+          ""
+        ],
+        ["đạn", ""],
+        ["dao găm", ""],
+        ["dao bấm", ""],
+        ["roi điện", ""],
+        ["bình xịt hơi cay", ""],
+        ["pháo nổ", ""],
+        ["thuốc nổ", ""],
+        ["ná cao su", ""],
+        ["ma túy", ""],
+        ["cần sa", ""],
+        ["thuốc lá điện tử", ""],
+        ["vape", ""],
+        ["pod vape", ""],
+        ["bóng cười", ""]
+      ]
+    }
+  ],
+  "hashtag": {
+    "toi_da": { "tiktok": 8, "facebook": 10, "youtube": 15, "shopee": 5 },
+    "it_nhat": 3,
+    "ly_do_nhieu": "Quá nhiều hashtag: nền tảng coi là nhồi từ khóa (YouTube bỏ qua toàn bộ khi quá 15), video khó lên đề xuất",
+    "ly_do_it": "Ít hơn 3 hashtag: nền tảng khó hiểu video nói về gì để đề xuất đúng người"
+  }
+}

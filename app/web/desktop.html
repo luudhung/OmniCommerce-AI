@@ -1,0 +1,1271 @@
+<!doctype html>
+
+<html lang="vi" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="notranslate" name="google" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <title>LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO</title>
+    <link href="/web/logo.svg" rel="icon" type="image/svg+xml" />
+    <link href="/web/shared.css" rel="stylesheet" />
+    <link href="/web/desktop.css" rel="stylesheet" />
+    <link href="/web/app-layout.css" rel="stylesheet" />
+    <link href="/web/theme.css" rel="stylesheet"
+  /></head>
+  <body
+    ><aside aria-label="Thanh điều hướng" class="app-sidebar"
+      ><div
+        aria-label="Về tổng quan"
+        class="logo"
+        id="ve-trang-chu"
+        role="button"
+        style="cursor: pointer"
+        tabindex="0"
+        title="Về trang chủ"
+        ><span aria-hidden="true" class="brand-mark">LH<span>↗</span></span
+        ><span class="brand-copy"
+          ><strong id="ten-sp">LUU DINH HUNG</strong
+          ><small>TRANFER / AUTO UPLOAD VIDEO</small></span
+        ></div
+      ><div class="sidebar-label">KHÔNG GIAN LÀM VIỆC</div
+      ><nav aria-label="Điều hướng chính" class="tab-chinh" role="tablist">
+        <button class="dang-chon" data-tab="trang-chu" role="tab" aria-label="Tổng quan"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg
+          ><span>Tổng quan</span></button
+        >
+        <button data-tab="video" role="tab" aria-label="Thư viện video"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <rect height="14" rx="3" width="14" x="3" y="5"></rect>
+            <path d="m17 9 4-2v10l-4-2"></path></svg
+          ><span>Thư viện video</span></button
+        >
+        <button data-tab="lich" role="tab" aria-label="Lịch đăng"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <rect height="16" rx="3" width="18" x="3" y="5"></rect>
+            <path d="M7 3v4m10-4v4M3 11h18m-12 4h2"></path></svg
+          ><span>Lịch đăng</span></button
+        >
+        <button data-tab="kich-ban" role="tab" aria-label="Kịch bản"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h5"></path></svg
+          ><span>Kịch bản</span></button
+        >
+        <button data-tab="kham-kenh" role="tab" aria-label="Khám kênh"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <path d="M3 12h4l3-8 4 16 3-8h4"></path></svg
+          ><span>Khám kênh</span></button
+        >
+        <button data-tab="inbox" role="tab" aria-label="Hộp thư"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"
+            /></svg
+          ><span>Hộp thư</span></button
+        >
+        <button data-tab="cai-dat" role="tab" aria-label="Cài đặt"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <path d="m9 3-1 3-3 1-2 3 2 3v4l3 2 3-1 3 1 3-2v-4l2-3-2-3-3-1-1-3z"></path>
+            <circle cx="11" cy="11" r="3"></circle></svg
+          ><span>Cài đặt</span></button
+        > </nav
+      ><div class="sidebar-bottom"
+        ><span class="status-dot"></span> Làm việc trên máy của bạn<small
+          >Quay video. Kể câu chuyện của bạn.</small
+        ></div
+      ></aside
+    >
+    <header class="dau"
+      ><div class="page-context"
+        ><span class="eyebrow">YOUR CREATIVE WORKSPACE</span
+        ><span id="page-title">Tổng quan</span></div
+      >
+      <div class="dau-phai">
+        <label class="chon-ho-so" title="Hồ sơ đang làm việc: mỗi shop 1 hồ sơ, có bộ kênh riêng"
+          ><svg
+            aria-hidden="true"
+            class="ic"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewbox="0 0 24 24"
+          >
+            <path d="M3.5 9 5 3.5h14L20.5 9"></path>
+            <path d="M3.5 9a2.8 2.8 0 0 0 5.7 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.7 0"></path>
+            <path d="M5 11.5V20.5h14v-9"></path>
+            <path d="M10 20.5v-5h4v5"></path></svg
+          ><select aria-label="Hồ sơ đang làm việc" hidden="" id="ho-so-chon"></select
+          ><button
+            aria-expanded="false"
+            aria-haspopup="listbox"
+            class="hs-mo"
+            id="hs-mo"
+            type="button"
+          >
+            <span id="hs-mo-ten">…</span
+            ><svg
+              aria-hidden="true"
+              class="hs-mui"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2.4"
+              viewbox="0 0 24 24"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="hs-menu" id="hs-menu" role="listbox"></div></label
+        ><button class="nut nho quiet-action" id="n-gop-y" title="Góp ý"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.6"
+            viewbox="0 0 24 24"
+          >
+            <path d="M21 11a8 8 0 0 1-8 8H6l-4 3V11a9 9 0 0 1 19 0Z"></path></svg
+          ><span>Góp ý</span></button
+        ><button class="nut nho" id="n-tao-ho-so">+ Hồ sơ mới</button>
+      </div>
+    </header>
+    <main class="trang-chu" id="tab-trang-chu"
+      ><section class="workspace-intro"
+        ><div
+          ><span class="eyebrow">CREATE. SHARE. CONNECT.</span
+          ><h1>Một video.<br />Nhiều điểm chạm.</h1
+          ><p
+            >Chuyển video, hoàn thiện nội dung và chia sẻ lên các kênh của bạn.<br />Mọi thứ liền
+            mạch, trong cùng một không gian.</p
+          ></div
+        ><div class="intro-note"
+          ><span>01 — WORKSPACE</span
+          ><strong>Tập trung sáng tạo.<br />Phần còn lại, để tự động.</strong></div
+        ></section
+      >
+      <div class="tc-hero">
+        <label aria-label="Kéo thả video hoặc chọn video từ máy tính" class="tc-tha" id="tc-tha">
+          <input accept="video/*,image/*" hidden="" id="tc-chon-file" multiple="" type="file" />
+          <div class="tc-tha-icon"
+            ><svg
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.6"
+              viewbox="0 0 24 24"
+            >
+              <path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"></path></svg
+          ></div>
+          <div class="tc-tha-chu"
+            ><span class="eyebrow">BẮT ĐẦU VỚI MỘT VIDEO</span
+            ><h2>Ý tưởng sẵn sàng.<br />Đưa video của bạn lên.</h2
+            ><p
+              >Kéo thả video vào đây. AI hỗ trợ nội dung,<br />ảnh bìa và lịch đăng theo cách của
+              bạn.</p
+            ></div
+          >
+          <div class="tc-tha-nut">
+            <span class="nut chinh">Chọn video từ máy</span>
+          </div>
+          <div class="tc-tha-dang" hidden="" id="tc-tha-dang"></div>
+        </label>
+
+        <div class="tc-qr" id="tc-qr">
+          <div class="tc-qr-dau"
+            ><span class="qr-eyebrow">TỪ ĐIỆN THOẠI CỦA BẠN</span>
+            <span
+              ><svg
+                aria-hidden="true"
+                class="ic"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewbox="0 0 24 24"
+              >
+                <rect height="19" rx="2.5" width="12" x="6" y="2.5"></rect>
+                <path d="M11 18h2"></path></svg
+              >GỬI TỪ ĐIỆN THOẠI</span
+            ><span class="tc-qr-che"
+              ><button class="dang-chon" data-qr-che="lan" type="button"> Cùng Wi-Fi</button
+              ><button data-qr-che="xa" type="button"> Từ xa · 4G </button></span
+            >
+          </div>
+          <div class="tc-qr-anh">
+            <img alt="Mã QR gửi video từ điện thoại" id="tc-qr-img" />
+            <div class="tc-qr-cho" hidden="" id="tc-qr-cho"></div>
+          </div>
+          <ol class="tc-qr-buoc">
+            <li id="tc-qr-b1"> Điện thoại bắt <b>cùng Wi-Fi</b> với máy tính </li>
+            <li>Mở <b>Camera</b> quét mã, bấm vào link hiện ra</li>
+            <li>
+              Bấm <b>Chọn video</b>: video tự về máy, AI tự viết tiêu đề, hook, mô tả, hashtag
+            </li>
+          </ol>
+          <div class="tc-qr-chan">
+            <code class="tc-qr-url" id="tc-qr-url"></code>
+            <div class="tc-qr-hang">
+              <button
+                class="nut nho"
+                id="tc-chep-link"
+                title="Chép link, gửi qua Zalo (Cloud của tôi) sang điện thoại rồi bấm mở: dùng khi điện thoại không quét được QR"
+                type="button"
+              >
+                📋 Chép link</button
+              ><button
+                class="nut nho"
+                id="tc-doi-ma"
+                title="Đổi mã QR mới (mã cũ hết hiệu lực)"
+                type="button"
+              >
+                ↻ Đổi mã
+              </button>
+            </div>
+            <span id="tc-qr-het"></span><a hidden="" href="#" id="tc-tat-xa">Tắt gửi từ xa</a>
+          </div>
+        </div></div
+      >
+      <div class="tc-so" id="tc-so"></div>
+      <div class="tc-dang-len" id="tc-dang-len"></div>
+      <div class="tc-day" id="tc-day"></div>
+      <div class="tc-luoi">
+        <div class="tc-cot">
+          <section class="the tc-muc tc-vua-hop">
+            <div class="tc-dau">
+              <span class="tc-vtab" id="tc-vtab" role="tablist"
+                ><button class="dang-chon" data-vtab="vua" type="button"> ✓ Vừa đăng</button
+                ><button data-vtab="top" type="button">🏆 Video hàng đầu</button
+                ><button data-vtab="de-xuat" type="button"> 🔥 Đang được đề xuất </button></span
+              ><a class="goi-y-nho" data-tc-loc="xong" href="#video">Xem tất cả ›</a>
+            </div>
+            <div class="tc-top-chon-dong" data-vtab-o="top" hidden="">
+              <span class="tc-top-chon" id="tc-top-chon"
+                ><button data-top="1" type="button">Hôm nay</button
+                ><button class="dang-chon" data-top="7" type="button"> 7 ngày</button
+                ><button data-top="28" type="button">28 ngày</button></span
+              >
+            </div>
+            <div class="tc-ds" data-vtab-o="vua" id="tc-vua"></div>
+            <div class="tc-ds" data-vtab-o="top" hidden="" id="tc-top"></div>
+            <div class="tc-ds" data-vtab-o="de-xuat" hidden="" id="tc-dx"></div>
+            <div class="goi-y-nho" id="tc-top-chan"></div>
+          </section>
+          <section class="the tc-muc">
+            <div class="tc-dau">
+              <h3>
+                <svg
+                  aria-hidden="true"
+                  class="ic"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="M4.9 19.1a10 10 0 0 1 0-14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4"
+                  ></path>
+                  <circle cx="12" cy="12" r="2"></circle></svg
+                >Kênh của shop
+              </h3>
+              <a class="goi-y-nho" data-mo-cai-dat="" href="#cai-dat">Quản lý kênh ›</a>
+            </div>
+            <div class="tc-kenh" id="tc-kenh"></div>
+          </section>
+          <section class="the tc-muc">
+            <div class="tc-dau">
+              <h3>
+                <svg
+                  aria-hidden="true"
+                  class="ic"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                >
+                  <path d="M3 3v18h18"></path>
+                  <path d="M7 15l4-4 3 3 6-6"></path></svg
+                >Video đã đăng 7 ngày qua
+              </h3>
+              <span class="goi-y-nho" id="tc-tong-tuan"></span>
+            </div>
+            <div id="tc-bieu"></div>
+          </section>
+        </div>
+        <div class="tc-cot">
+          <section class="the tc-muc tc-kk" id="tc-kk-hop">
+            <div class="tc-dau">
+              <h3>🩺 Khám kênh</h3>
+              <button class="nut nho" id="tc-kk-mo" type="button"> Xem chi tiết › </button>
+            </div>
+            <div id="tc-kk"></div>
+          </section>
+          <section class="the tc-muc">
+            <div class="tc-dau">
+              <h3>
+                <svg
+                  aria-hidden="true"
+                  class="ic"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewbox="0 0 24 24"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path></svg
+                >Sắp đăng
+              </h3>
+              <a class="goi-y-nho" data-mo-tab="lich" href="#lich">Lịch đăng ›</a>
+            </div>
+            <div class="tc-ds" id="tc-sap"></div>
+          </section>
+          <section class="the tc-muc tc-gy">
+            <div class="tc-dau">
+              <h3>💡 Gợi ý kịch bản cho shop</h3>
+              <button class="nut nho" id="tc-gy-khac" type="button"> Gợi ý khác ↻ </button>
+            </div>
+            <div id="tc-goi-y"></div>
+          </section>
+          <div class="the tong-quan" id="tong-quan"></div>
+        </div>
+        <div class="tc-chao profile-summary" id="tc-chao"></div
+      ></div>
+    </main>
+    <main class="luoi" hidden="" id="tab-video">
+      <aside class="cot-trai">
+        <div class="the qr-the">
+          <div class="qr-tieu-de">Quét mã để gửi video từ điện thoại</div>
+          <div class="qr-khung">
+            <img alt="Mã QR kết nối điện thoại" id="qr" />
+          </div>
+          <ol class="cac-buoc">
+            <li>Điện thoại bắt <b>cùng Wi-Fi</b> với máy tính</li>
+            <li>Mở <b>Camera</b> quét mã, bấm vào đường link hiện ra</li>
+            <li>
+              Bấm <b>Chọn video</b>: file tự về máy, AI tự viết tiêu đề, hook, mô tả, hashtag
+            </li>
+          </ol>
+          <div class="url-dt" id="url-dt"></div>
+          <div class="hang-nut gia">
+            <button
+              class="nut nho"
+              id="chep-link"
+              title="Chép link kết nối để gửi sang điện thoại qua Zalo"
+            >
+              📋 Chép link</button
+            ><button class="nut nho" id="doi-ma">↻ Đổi mã</button>
+          </div>
+          <div class="goi-y-nho" id="ma-het" style="margin-top: 6px"></div>
+        </div>
+        <label class="the tha-file" id="tha-file">
+          <input hidden="" id="chon-file" multiple="" type="file" />
+          <div class="tha-icon">⬆</div>
+          <div>
+            <b>Kéo thả video vào đây</b><br /><span class="goi-y-nho"
+              >hoặc bấm để chọn từ máy tính</span
+            >
+          </div>
+        </label>
+      </aside>
+      <section class="cot-phai">
+        <div class="dau-ds">
+          <h2>Video đã nhận</h2>
+          <div class="loc" id="loc">
+            <button class="dang-chon" data-loc="tat-ca">Tất cả</button>
+            <button data-loc="cho">Chờ đăng</button>
+            <button data-loc="hen">Đã hẹn</button>
+            <button data-loc="xong">Đã đăng</button>
+            <button data-loc="loi">Lỗi</button>
+            <button data-loc="nhan-file" title="File điện thoại chỉ chuyển về máy, không đăng">
+              📥 Đã nhận
+            </button>
+          </div>
+          <div class="loc" hidden="" id="loc-hs">
+            <button class="dang-chon" data-hs="nay">Hồ sơ này</button
+            ><button data-hs="tat">Mọi hồ sơ</button>
+          </div>
+          <button class="nut nho" id="mo-thu-muc">📂 Mở thư mục lưu</button>
+          <button
+            class="nut nho chinh"
+            id="them-video"
+            title="Chọn video từ máy tính (hoặc kéo thả video vào bất kỳ đâu trong cửa sổ)"
+            type="button"
+          >
+            ⬆ Thêm video
+          </button>
+        </div>
+        <div class="thanh-loat" id="thanh-loat">
+          <label><input id="chon-het" type="checkbox" /> Chọn tất cả</label>
+          <span class="goi-y-nho" id="dem-chon"></span>
+          <button class="nut nho nguy" hidden="" id="n-xoa-loat">🗑 Xóa</button
+          ><button
+            class="nut nho"
+            hidden=""
+            id="n-dang-ngay-loat"
+            title="Đăng ngay các video đã chọn lên mọi kênh đang tích, không chờ giờ vàng"
+          >
+            🚀 Đăng ngay</button
+          ><button class="nut nho chinh" disabled="" id="n-loat">
+            🤖 Đăng tự động hàng loạt
+          </button>
+        </div>
+        <div id="ds"></div>
+        <div class="the trong" hidden="" id="trong">
+          <div class="trong-icon">📱➜💻</div>
+          <b>Chưa có video nào</b>
+          <div class="goi-y-nho">
+            Quét mã QR bên trái bằng điện thoại rồi chọn video để gửi lên máy.
+          </div>
+        </div>
+      </section>
+    </main>
+    <main class="cai-dat" hidden="" id="tab-lich">
+      <section class="the muc">
+        <div class="dau-muc">
+          <h3>📅 Sắp đăng</h3>
+          <button class="nut chinh nho" id="n-xep-het"> Xếp lịch tất cả video chờ đăng </button>
+        </div>
+        <p class="goi-y-nho">
+          Hẹn từng video: tab Video › mở video › bấm "📅 Hẹn giờ". Muốn phần mềm tự xếp mọi video
+          mới: chọn "Tự xếp vào lịch" ở mục Cách xếp lịch bên dưới.
+        </p>
+        <div id="sap-dang"></div>
+      </section>
+      <section class="the muc">
+        <div class="dau-muc">
+          <h3>⭐ Giờ vàng của từng kênh</h3>
+          <button class="nut nho" id="n-xem-kenh">↻ Xem lại kênh</button>
+        </div>
+        <p class="goi-y-nho">
+          Phần mềm tự xem các video đã đăng của kênh (giờ đăng và lượt xem) để rút ra giờ nên đăng.
+          Kênh chưa đủ 6 video có số liệu thì dùng khung giờ phổ biến ở Việt Nam. Cột cam là giờ
+          vàng, rê chuột vào cột để xem điểm.
+        </p>
+        <div id="gio-vang"></div>
+        <div class="hang-nut" style="margin-top: 6px">
+          <button class="nut nho" id="n-luu-gio">Lưu giờ tự nhập</button>
+        </div>
+      </section>
+      <section class="the muc">
+        <h3>⚙️ Cách xếp lịch</h3>
+        <label class="nhan" for="l-sau-ai">Sau khi AI viết xong nội dung</label>
+        <select class="o-nhap" id="l-sau-ai">
+          <option value="cho-duyet"> Chờ tôi xem rồi bấm đăng hoặc hẹn giờ </option>
+          <option value="dang-ngay"> Tự đăng ngay lên các nền tảng đã chọn </option>
+          <option value="len-lich"> Tự xếp vào lịch: đăng đúng giờ vàng, các bài cách nhau </option>
+        </select>
+        <div class="hai-cot">
+          <div>
+            <label class="nhan" for="l-kieu">Chọn giờ đăng</label>
+            <select class="o-nhap" id="l-kieu">
+              <option value="gio-vang">Theo giờ vàng của từng kênh</option>
+              <option value="cach-deu">Cách đều trong khoảng giờ tự đặt</option>
+            </select>
+          </div>
+          <div>
+            <label class="nhan" for="l-cach">Hai bài cách nhau ít nhất (phút)</label
+            ><input class="o-nhap" id="l-cach" max="1440" min="5" step="5" type="number" />
+          </div>
+        </div>
+        <div class="hai-cot">
+          <div>
+            <label class="nhan" for="l-toi-da">Mỗi nền tảng tối đa mấy bài 1 ngày</label
+            ><input class="o-nhap" id="l-toi-da" max="24" min="1" type="number" />
+          </div>
+          <div id="l-khoang">
+            <label class="nhan" for="l-tu">Chỉ đăng trong khoảng giờ</label>
+            <div class="hang-nut">
+              <input class="o-nhap" id="l-tu" style="width: auto" type="time" /><span>đến</span
+              ><input
+                aria-label="Đến giờ"
+                class="o-nhap"
+                id="l-den"
+                style="width: auto"
+                type="time"
+              />
+            </div>
+          </div>
+        </div>
+        <div class="cot-cong-tac">
+          <label class="cong-tac"
+            ><input id="l-rieng" type="checkbox" /><span class="ray"></span
+            ><span
+              >Mỗi nền tảng đăng đúng giờ vàng riêng
+              <span class="goi-y-nho">(tắt = cả 3 nền tảng lên bài cùng lúc)</span></span
+            ></label
+          >
+          <label class="cong-tac"
+            ><input id="l-tren-nt" type="checkbox" /><span class="ray"></span
+            ><span
+              >YouTube, Facebook: tải lên trước và hẹn giờ ngay trên nền tảng
+              <span class="goi-y-nho"
+                >(tắt máy vẫn lên bài. TikTok không cho hẹn kiểu này nên tới giờ máy phải đang
+                bật)</span
+              ></span
+            ></label
+          >
+        </div>
+        <div class="hai-cot">
+          <div>
+            <label class="nhan" for="l-lo-hen">Lỡ giờ hẹn vì máy tắt</label>
+            <select class="o-nhap" id="l-lo-hen">
+              <option value="doi">Dời sang khung giờ kế tiếp</option>
+              <option value="dang-ngay">Mở máy lên là đăng ngay</option>
+            </select>
+          </div>
+          <div>
+            <label class="nhan" for="l-tre">Trễ dưới mấy phút thì vẫn đăng luôn</label
+            ><input class="o-nhap" id="l-tre" max="720" min="5" type="number" />
+          </div>
+        </div>
+        <div class="hang-nut" style="margin-top: 14px">
+          <button class="nut chinh" id="n-luu-lich">Lưu cách xếp lịch</button
+          ><span class="goi-y-nho" id="tt-luu-lich" style="margin: 0"></span>
+        </div>
+      </section>
+    </main>
+    <main class="cai-dat" hidden="" id="tab-kich-ban">
+      <div id="khung-kb"></div>
+    </main>
+    <main class="cai-dat" hidden="" id="tab-kham-kenh">
+      <div id="khung-kham"></div>
+    </main>
+    <main class="cai-dat" hidden="" id="tab-cai-dat">
+      <section class="the muc" id="muc-ho-so">
+        <div class="dau-muc">
+          <h3>🏪 Hồ sơ và kênh</h3>
+          <button class="nut chinh nho" id="n-tao-ho-so-2">＋ Tạo hồ sơ</button>
+        </div>
+        <p class="goi-y-nho">
+          Mỗi shop / thương hiệu 1 hồ sơ. Mỗi hồ sơ có bộ kênh riêng (TikTok, Facebook, YouTube,
+          thêm bao nhiêu kênh cũng được) và thông tin shop riêng để AI viết đúng giọng. Kết nối qua
+          cổng chính thức của từng nền tảng: chủ kênh tự đăng nhập và bấm "Cho phép" 1 lần, phần mềm
+          không giữ mật khẩu.
+        </p>
+        <div class="ds-ho-so" id="ds-ho-so"></div>
+        <div class="hs-the">
+          <div class="hai-cot">
+            <div>
+              <label class="nhan" for="hs-ten">Tên hồ sơ</label
+              ><input class="o-nhap" id="hs-ten" maxlength="60" placeholder="vd: Shop cơ khí" />
+            </div>
+            <div>
+              <label class="nhan" for="ai-ten-kenh">Tên shop / thương hiệu AI dùng khi viết</label
+              ><input class="o-nhap" id="ai-ten-kenh" placeholder="để trống = dùng tên hồ sơ" />
+            </div>
+          </div>
+          <label class="nhan">Kênh của hồ sơ này</label>
+          <div id="ds-ket-noi"></div>
+          <label class="nhan">Tự tích sẵn các nền tảng</label>
+          <div
+            class="hang-nut"
+            id="hs-md-nt"
+            style="gap: 14px; flex-wrap: wrap; margin-bottom: 4px"
+          ></div>
+          <p class="goi-y-nho" style="margin: 0 0 10px">
+            Video mới của hồ sơ này tích sẵn các nền tảng ở đây (đổi riêng từng video được ở thẻ
+            video). Kênh chưa kết nối thì không tích được.
+          </p>
+          <div class="hang-nut them-kenh">
+            <span class="goi-y-nho" style="margin: 0">Thêm kênh:</span>
+            <button class="nut nho" data-them-kenh="tiktok">＋ TikTok</button>
+            <button class="nut nho" data-them-kenh="facebook"> ＋ Facebook </button>
+            <button class="nut nho" data-them-kenh="youtube">＋ YouTube</button>
+            <button class="nut nho" data-them-kenh="shopee">＋ Shopee</button>
+          </div>
+          <label
+            class="hang-chon"
+            style="
+              display: flex;
+              gap: 8px;
+              align-items: center;
+              margin: 6px 0 12px;
+            "
+            ><input id="cb-hien" type="checkbox" /> Hiện cửa sổ cho xem lúc phần mềm tự đăng video
+            (tắt = chạy ngầm)</label
+          >
+          <label
+            style="
+              display: flex;
+              gap: 8px;
+              align-items: center;
+              margin: 0 0 12px;
+            "
+            >Kiểu chuột lúc đăng:
+            <select
+              id="cb-kieu"
+              style="
+                padding: 5px 8px;
+                border-radius: 8px;
+                border: 1px solid #ddd;
+                font: inherit;
+              "
+            >
+              <option value="ai"> 🤖 AI: nhanh, dứt khoát, gõ chữ theo cụm </option>
+              <option value="nguoi"> 🙂 Như người thật: chậm, gõ từng chữ </option>
+            </select></label
+          >
+          <label
+            class="hang-chon"
+            style="
+              display: flex;
+              gap: 8px;
+              align-items: center;
+              margin: 0 0 4px;
+            "
+            ><input id="cb-song-song" type="checkbox" /> Đăng 3 nền tảng cùng lúc (3 cửa sổ chạy
+            song song)</label
+          >
+          <div class="goi-y-nho" id="cb-song-song-goi-y" style="margin: 0 0 12px 26px"></div>
+          <div
+            class="the"
+            id="khung-telegram"
+            style="padding: 12px 14px; margin: 0 0 14px; box-shadow: none"
+          >
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                align-items: center;
+                flex-wrap: wrap;
+              "
+            >
+              <b>📱 Báo khi đăng xong</b>
+              <select class="o-nhap" id="bao-kieu" style="width: auto; min-width: 150px">
+                <option value="email">📧 Email</option>
+                <option value="telegram">✈️ Telegram</option>
+                <option value="tat">Tắt (không báo)</option>
+              </select>
+            </div>
+            <div class="goi-y-nho" style="margin: 4px 0 8px">
+              Đăng xong cả đợt, phần mềm gửi link từng video + ảnh chụp video đã lên.
+            </div>
+            <div id="bao-email-khung">
+              <div
+                style="
+                  display: flex;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <input
+                  autocomplete="email"
+                  class="o-nhap"
+                  id="bao-email"
+                  placeholder="Email nhận báo"
+                  style="flex: 1; min-width: 260px"
+                  type="email"
+                />
+                <button class="nut nho chinh" id="bao-email-luu">Lưu</button>
+                <button class="nut nho" id="bao-email-thu">Gửi thử</button>
+              </div>
+              <div class="goi-y-nho" id="bao-email-tt" style="margin-top: 6px"
+                >Sử dụng dịch vụ email bạn cấu hình, hoặc chọn Telegram.</div
+              >
+              <div class="email-delivery"
+                ><label class="nhan" for="bao-webhook">Webhook gửi email</label
+                ><input
+                  class="o-nhap"
+                  id="bao-webhook"
+                  placeholder="https://dich-vu-cua-ban/notify"
+                  type="url" /><label class="nhan" for="bao-webhook-token"
+                  >Mã truy cập dịch vụ</label
+                ><input
+                  autocomplete="off"
+                  class="o-nhap"
+                  id="bao-webhook-token"
+                  placeholder="Mã truy cập (nếu cần)"
+                  type="password" /></div
+            ></div>
+            <div hidden="" id="bao-tg-khung">
+              <div class="goi-y-nho" style="margin: 0 0 8px">
+                Cách lấy mã: mở Telegram, nhắn <b>@BotFather</b> lệnh <b>/newbot</b>, đặt tên, nhận
+                mã bot. Tìm bot vừa tạo, bấm <b>Start</b>, rồi dán mã vào đây bấm Lưu (Chat ID tự
+                lấy).
+              </div>
+              <div
+                style="
+                  display: flex;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                  align-items: center;
+                "
+              >
+                <input
+                  autocomplete="off"
+                  class="o-nhap"
+                  id="tg-ma"
+                  placeholder="Mã bot, vd 123456789:AAH..."
+                  style="flex: 1; min-width: 260px"
+                />
+                <input
+                  autocomplete="off"
+                  class="o-nhap"
+                  id="tg-chat"
+                  placeholder="Chat ID (để trống: tự lấy)"
+                  style="width: 200px"
+                />
+                <button class="nut nho chinh" id="tg-luu"> Lưu &amp; kiểm tra </button>
+                <button class="nut nho" id="tg-thu">Gửi thử</button>
+              </div>
+              <div class="goi-y-nho" id="tg-tt" style="margin-top: 6px"></div>
+            </div>
+            <div class="goi-y-nho" hidden="" id="bao-tat-tt">
+              Đang tắt: đăng xong phần mềm không báo đi đâu cả.
+            </div>
+          </div>
+          <div class="hai-cot">
+            <div>
+              <label class="nhan" for="ai-nganh">Ngành hàng / chủ đề</label
+              ><input
+                class="o-nhap"
+                id="ai-nganh"
+                placeholder="vd: máy ấp trứng, đồ cơ khí, mỹ phẩm thiên nhiên"
+              />
+            </div>
+            <div>
+              <label class="nhan" for="ai-giong">Giọng văn</label
+              ><input
+                class="o-nhap"
+                id="ai-giong"
+                placeholder="vd: vui vẻ, xưng mình gọi bạn, gần gũi"
+              />
+            </div>
+          </div>
+          <label class="nhan" for="ai-shop"
+            >Thông tin shop AI được dùng (giá, ưu đãi, địa chỉ, cách mua...)</label
+          ><textarea
+            class="o-nhap"
+            id="ai-shop"
+            placeholder="AI chỉ dùng đúng thông tin ở đây, không tự bịa giá hay khuyến mãi"
+            rows="3"
+          ></textarea>
+          <div class="hai-cot">
+            <div>
+              <label class="nhan" for="ai-tag">Hashtag luôn có</label
+              ><input class="o-nhap" id="ai-tag" placeholder="#tenshop #thuonghieu" />
+            </div>
+            <div>
+              <label class="nhan" for="ai-cam">Điều cấm khi viết</label
+              ><input
+                class="o-nhap"
+                id="ai-cam"
+                placeholder="vd: không nhắc đối thủ, không hứa giao 2h"
+              />
+            </div>
+          </div>
+          <div class="hang-nut" style="margin-top: 12px">
+            <button class="nut chinh nho" id="n-luu-ho-so">Lưu hồ sơ</button
+            ><button class="nut nho nguy" id="n-xoa-ho-so">Xóa hồ sơ này</button
+            ><span class="goi-y-nho" id="tt-ho-so" style="margin: 0"></span>
+          </div>
+        </div>
+        <details class="dan-link">
+          <summary> Trang báo lỗi sau khi bấm Cho phép? Dán link vào đây </summary>
+          <div class="hang-nut gia" style="margin-top: 8px">
+            <input
+              class="o-nhap"
+              id="o-dan-link"
+              placeholder="Chép nguyên địa chỉ trên thanh địa chỉ của trang đó rồi dán vào"
+            /><button class="nut" id="n-dan-link">Kết nối</button>
+          </div>
+        </details>
+      </section>
+      <section class="the muc" id="muc-nguon-ai">
+        <h2>🤖 AI viết bài</h2>
+        <div class="ai-nguon" id="ai-nguon">
+          <div>
+            <small>Nguồn AI đang dùng</small><b id="ai-nguon-chu">…</b
+            ><span class="goi-y-nho" id="ai-nguon-tt"></span>
+          </div>
+          <button class="nut chinh nho" id="n-gemini-tu-dong" type="button">
+            🔑 Kết nối Gemini miễn phí
+          </button>
+        </div>
+      </section>
+      <section class="the muc" id="muc-thu-vien-bia">
+        <h2>🖼️ Thư viện mẫu ảnh bìa</h2>
+        <p class="goi-y-nho" id="tvb-gioi-thieu">
+          Mỗi video AI chọn 3 mẫu khác nhau hợp ngành shop và nội dung video, đổi liên tục, không
+          lặp 20 mẫu gần nhất. Bấm ★ để ưu tiên mẫu thích, 🚫 để không bao giờ dùng.
+        </p>
+        <button aria-expanded="false" class="nut" id="tvb-mo" type="button">
+          Xem thư viện <span id="tvb-so"></span> ▾
+        </button>
+        <div hidden="" id="tvb-than">
+          <div class="tvb-loc">
+            <select class="o-nhap" id="tvb-nganh"></select>
+            <select class="o-nhap" id="tvb-xem">
+              <option value="">Tất cả</option>
+              <option value="yeu">★ Đã thích</option>
+              <option value="an">🚫 Đã ẩn</option>
+            </select>
+            <label class="tvb-nen"
+              ><input id="tvb-nen-that" type="checkbox" /> Xem trên khung hình video của shop</label
+            >
+          </div>
+          <div class="tvb-luoi" id="tvb-luoi"></div>
+          <button class="nut nho" hidden="" id="tvb-them" type="button"> Xem thêm mẫu </button>
+        </div>
+      </section>
+      <section class="the muc" id="muc-ai">
+        <h3> ✨ AI viết nội dung </h3>
+        <p class="goi-y-nho">
+          AI viết tiêu đề, hook, mô tả, hashtag và kịch bản. Thao tác trình duyệt do phần mềm tự
+          động thực hiện; AI có thể hỗ trợ khi gặp bước bị kẹt.
+        </p>
+        <label class="nhan" for="ai-che-do">Cách chạy AI</label>
+        <select class="o-nhap" id="ai-che-do">
+          <option value="tu-dong">
+            Tự động: có AI nào dùng AI đó, cái này lỗi hoặc hết lượt thì tự sang cái khác (nên chọn)
+          </option>
+          <option value="claude-may">
+            Claude qua ứng dụng (dùng dịch vụ Anthropic, cần Internet)
+          </option>
+          <option value="chatgpt-may">ChatGPT qua Codex (dùng dịch vụ OpenAI, cần Internet)</option>
+          <option value="api">Khóa Claude API</option>
+          <option value="gemini">Gemini của Google (khóa miễn phí)</option>
+          <option value="groq">Groq (khóa miễn phí)</option>
+          <option value="openrouter">OpenRouter (khóa miễn phí)</option>
+          <option value="mistral">Mistral (khóa miễn phí)</option>
+          <option value="github">GitHub Models (miễn phí)</option>
+          <option value="cerebras"> Cerebras (khóa miễn phí, chỉ đọc chữ) </option>
+          <option value="ollama">Ollama: mô hình local trên máy, cần tải model trước</option>
+          <option value="tuy-chon">Dịch vụ AI khác (kiểu OpenAI)</option>
+          <option value="mien-phi"> AI miễn phí không cần khóa (chậm, không xem hình) </option>
+          <option value="mau">Không dùng AI (nội dung mẫu)</option>
+        </select>
+        <p class="goi-y-nho">
+          Chạy chương trình trên máy không có nghĩa là mô hình AI chạy local. ChatGPT, Claude,
+          Gemini và các API xử lý trên dịch vụ của nhà cung cấp. Ollama với địa chỉ localhost xử lý
+          bằng model trên máy của bạn.
+        </p>
+        <div class="goi-y-nho" id="ai-san-co"></div>
+        <div class="khoi-ai">
+          <div class="khoi-ai-dau">
+            🆓 AI miễn phí
+            <span class="goi-y-nho"
+              >nhập 1 khóa là dùng được. Nhập nhiều khóa thì cái này hết lượt, phần mềm tự sang cái
+              kia (nên nhập 2–3 cái).</span
+            >
+          </div>
+          <div class="ai-dong">
+            <div class="ai-ten">
+              <b>Gemini</b
+              ><span class="goi-y-nho"
+                >của Google: xem được hình và nghe được lời nói trong video</span
+              >
+            </div>
+            <input
+              aria-label="Khóa Gemini"
+              autocomplete="off"
+              class="o-nhap"
+              id="k-gemini"
+              placeholder="Dán khóa Gemini vào đây"
+              type="password"
+            />
+            <a
+              class="nut nho"
+              href="https://aistudio.google.com/apikey"
+              rel="noopener"
+              target="_blank"
+              >Lấy khóa miễn phí ↗</a
+            >
+          </div>
+          <div class="ai-dong">
+            <div class="ai-ten">
+              <b>Groq</b
+              ><span class="goi-y-nho">rất nhanh: xem được hình, có bộ nghe lời nói riêng</span>
+            </div>
+            <input
+              aria-label="Khóa Groq"
+              autocomplete="off"
+              class="o-nhap"
+              id="k-groq"
+              placeholder="Dán khóa Groq (gsk_...)"
+              type="password"
+            />
+            <a class="nut nho" href="https://console.groq.com/keys" rel="noopener" target="_blank"
+              >Lấy khóa miễn phí ↗</a
+            >
+          </div>
+          <div class="ai-dong">
+            <div class="ai-ten">
+              <b>OpenRouter</b
+              ><span class="goi-y-nho">gom nhiều model miễn phí, hợp để viết kịch bản</span>
+            </div>
+            <input
+              aria-label="Khóa OpenRouter"
+              autocomplete="off"
+              class="o-nhap"
+              id="k-openrouter"
+              placeholder="Dán khóa OpenRouter (sk-or-...)"
+              type="password"
+            />
+            <a class="nut nho" href="https://openrouter.ai/keys" rel="noopener" target="_blank"
+              >Lấy khóa miễn phí ↗</a
+            >
+          </div>
+          <div class="ai-dong">
+            <div class="ai-ten">
+              <b>Mistral</b
+              ><span class="goi-y-nho"
+                >viết tiếng Việt khá, xem được hình (đăng ký cần số điện thoại)</span
+              >
+            </div>
+            <input
+              aria-label="Khóa Mistral"
+              autocomplete="off"
+              class="o-nhap"
+              id="k-mistral"
+              placeholder="Dán khóa Mistral"
+              type="password"
+            />
+            <a
+              class="nut nho"
+              href="https://console.mistral.ai/api-keys"
+              rel="noopener"
+              target="_blank"
+              >Lấy khóa miễn phí ↗</a
+            >
+          </div>
+          <div class="ai-dong">
+            <div class="ai-ten">
+              <b>GitHub Models</b
+              ><span class="goi-y-nho"
+                >GPT miễn phí qua tài khoản GitHub (tạo mã có quyền Models)</span
+              >
+            </div>
+            <input
+              aria-label="Mã GitHub"
+              autocomplete="off"
+              class="o-nhap"
+              id="k-github"
+              placeholder="Dán mã GitHub (github_pat_...)"
+              type="password"
+            />
+            <a
+              class="nut nho"
+              href="https://github.com/settings/personal-access-tokens/new"
+              rel="noopener"
+              target="_blank"
+              >Tạo mã miễn phí ↗</a
+            >
+          </div>
+          <div class="ai-dong">
+            <div class="ai-ten">
+              <b>Cerebras</b
+              ><span class="goi-y-nho"
+                >rất nhanh, nhiều lượt; chỉ đọc lời nói và ghi chú, không xem hình</span
+              >
+            </div>
+            <input
+              aria-label="Khóa Cerebras"
+              autocomplete="off"
+              class="o-nhap"
+              id="k-cerebras"
+              placeholder="Dán khóa Cerebras (csk-...)"
+              type="password"
+            />
+            <a class="nut nho" href="https://cloud.cerebras.ai/" rel="noopener" target="_blank"
+              >Lấy khóa miễn phí ↗</a
+            >
+          </div>
+          <div class="goi-y-nho">
+            Số lượt miễn phí mỗi ngày do từng hãng quy định và có thể thay đổi. Khóa chỉ lưu trên
+            máy này.
+          </div>
+        </div>
+        <details class="dan-link">
+          <summary> Nâng cao: khóa Claude API, Ollama, dịch vụ khác, tự chọn model </summary>
+          <div class="hai-cot">
+            <div>
+              <label class="nhan" for="ai-khoa">Khóa Claude API</label
+              ><input
+                autocomplete="off"
+                class="o-nhap"
+                id="ai-khoa"
+                placeholder="sk-ant-..."
+                type="password"
+              />
+            </div>
+            <div>
+              <label class="nhan" for="ai-model">Model Claude API</label
+              ><input class="o-nhap" id="ai-model" placeholder="claude-opus-5-5" />
+            </div>
+          </div>
+          <div class="ba-cot">
+            <div>
+              <label class="nhan" for="m-gemini">Model Gemini</label
+              ><input
+                class="o-nhap"
+                id="m-gemini"
+                placeholder="để trống = tự chọn model mới nhất"
+              />
+            </div>
+            <div>
+              <label class="nhan" for="m-groq">Model Groq</label
+              ><input class="o-nhap" id="m-groq" placeholder="để trống = tự chọn" />
+            </div>
+            <div>
+              <label class="nhan" for="m-openrouter">Model OpenRouter</label
+              ><input
+                class="o-nhap"
+                id="m-openrouter"
+                placeholder="để trống = tự chọn model miễn phí"
+              />
+            </div>
+          </div>
+          <div class="ba-cot">
+            <div>
+              <label class="nhan" for="m-mistral">Model Mistral</label
+              ><input class="o-nhap" id="m-mistral" placeholder="để trống = tự chọn" />
+            </div>
+            <div>
+              <label class="nhan" for="m-github">Model GitHub</label
+              ><input class="o-nhap" id="m-github" placeholder="để trống = openai/gpt-4.1-mini" />
+            </div>
+            <div>
+              <label class="nhan" for="m-cerebras">Model Cerebras</label
+              ><input class="o-nhap" id="m-cerebras" placeholder="để trống = tự chọn" />
+            </div>
+          </div>
+          <div class="hai-cot">
+            <div>
+              <label class="nhan" for="ai-ollama-goc">Ollama: địa chỉ</label
+              ><input class="o-nhap" id="ai-ollama-goc" placeholder="http://127.0.0.1:11434" />
+            </div>
+            <div>
+              <label class="nhan" for="m-ollama">Ollama: model</label
+              ><input
+                class="o-nhap"
+                id="m-ollama"
+                placeholder="để trống = tự chọn model xem được hình"
+              />
+            </div>
+          </div>
+          <div class="ba-cot">
+            <div>
+              <label class="nhan" for="ai-tc-goc">Dịch vụ khác: địa chỉ</label
+              ><input class="o-nhap" id="ai-tc-goc" placeholder="https://.../v1" />
+            </div>
+            <div>
+              <label class="nhan" for="k-tuy-chon">Dịch vụ khác: khóa</label
+              ><input autocomplete="off" class="o-nhap" id="k-tuy-chon" type="password" />
+            </div>
+            <div>
+              <label class="nhan" for="m-tuy-chon">Dịch vụ khác: model</label
+              ><input class="o-nhap" id="m-tuy-chon" placeholder="bắt buộc ghi tên model" />
+            </div>
+          </div>
+        </details>
+        <div class="hang-nut" style="margin-top: 12px">
+          <button class="nut" id="n-kiem-ai">Lưu và kiểm tra AI</button>
+        </div>
+        <div class="kq-ai" id="kq-kiem-ai"></div>
+        <label class="cong-tac" style="margin-top: 12px"
+          ><input id="nghe-giong" type="checkbox" /><span class="ray"></span>Nghe lời nói trong
+          video để AI hiểu rõ hơn</label
+        >
+      </section>
+      <section class="the muc">
+        <h3 id="the-dang-bai">🚀 Đăng bài</h3>
+        <p class="goi-y-nho" style="margin: 0 0 10px; font-size: 14px; color: var(--chu, #1f2937)">
+          <b>Video mới gửi lên sẽ tự dùng các cài đặt này. Sửa riêng từng video ở thẻ video.</b>
+        </p>
+        <label class="nhan">Tự tích sẵn các nền tảng</label>
+        <div class="chon-nt" id="nt-mac-dinh"></div>
+        <label class="nhan" for="sau-ai">Sau khi AI viết xong nội dung</label>
+        <select class="o-nhap" id="sau-ai">
+          <option value="cho-duyet"> Chờ tôi xem rồi bấm đăng hoặc hẹn giờ </option>
+          <option value="dang-ngay"> Tự đăng ngay lên các nền tảng đã chọn </option>
+          <option value="len-lich"> Tự xếp vào lịch: đăng đúng giờ vàng, các bài cách nhau </option>
+        </select>
+        <div class="goi-y-nho">
+          Giờ vàng, khoảng cách giữa các bài: chỉnh ở tab
+          <a data-mo-tab="lich" href="#lich">📅 Lịch đăng</a>.
+        </div>
+        <label
+          style="
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 10px 0;
+            cursor: pointer;
+          "
+          ><input id="hoi-them-video" type="checkbox" /> Luôn hỏi hồ sơ, kênh và cách đăng khi thêm
+          video</label
+        >
+        <div class="ba-cot">
+          <div>
+            <label class="nhan" for="tt-che-do">TikTok</label>
+            <select class="o-nhap" id="tt-che-do">
+              <option value="dang-thang">Đăng thẳng lên kênh</option>
+              <option value="hop-thu-nhap">
+                Gửi vào hộp thư nháp TikTok (bấm Đăng trên app)
+              </option>
+            </select>
+            <select
+              aria-label="Ai xem được video TikTok"
+              class="o-nhap"
+              id="tt-quyen"
+              style="margin-top: 6px"
+            >
+              <option value="PUBLIC_TO_EVERYONE">Ai cũng xem được</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">Bạn bè</option>
+              <option value="FOLLOWER_OF_CREATOR">Người theo dõi</option>
+              <option value="SELF_ONLY">Chỉ mình tôi</option>
+            </select>
+            <div class="goi-y-nho">
+              Khi đăng TikTok là bạn đồng ý với
+              <a
+                href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en"
+                rel="noopener"
+                target="_blank"
+                >Xác nhận sử dụng âm nhạc</a
+              >
+              của TikTok.
+            </div>
+          </div>
+          <div>
+            <label class="nhan" for="fb-kieu">Facebook Fanpage</label>
+            <select class="o-nhap" id="fb-kieu">
+              <option value="tu-dong">
+                Tự động: Reels nếu video dọc 3-90 giây, còn lại video thường
+              </option>
+              <option value="reels">Chỉ đăng Reels</option>
+              <option value="video">Chỉ đăng video thường</option>
+            </select>
+          </div>
+          <div>
+            <label class="nhan" for="yt-quyen">YouTube</label>
+            <select class="o-nhap" id="yt-quyen">
+              <option value="public">Công khai</option>
+              <option value="unlisted"> Không công khai (có link mới xem) </option>
+              <option value="private">Riêng tư</option>
+            </select>
+            <div class="goi-y-nho">Video dọc dưới 3 phút tự thành Shorts.</div>
+          </div>
+        </div>
+        <div id="cd-day-du" style="margin-top: 14px"></div>
+      </section>
+      <section class="the muc">
+        <h3>💾 Lưu file và mạng</h3>
+        <label class="nhan" for="thu-muc">Thư mục lưu file nhận từ điện thoại</label>
+        <div class="hang-nut gia">
+          <input class="o-nhap" id="thu-muc" /><button class="nut" id="n-mo-thu-muc">
+            📂 Mở
+          </button>
+        </div>
+        <div class="goi-y-nho">
+          Mỗi shop 1 thư mục riêng theo tên shop, trong có
+          <code>Chờ đăng</code>, <code>Đã đăng</code>, <code>Lỗi</code>: video tự chuyển mục theo
+          trạng thái.
+        </div>
+        <div class="hai-cot">
+          <div>
+            <label class="nhan" for="ten-may"
+              >🏷 Tên máy này (điện thoại thấy tên này khi chọn máy gửi video)</label
+            >
+            <div class="hang-nut gia">
+              <input
+                class="o-nhap"
+                id="ten-may"
+                maxlength="40"
+                placeholder="vd: Máy shop, Máy nhà, Máy kho"
+              /><button class="nut" id="n-luu-ten-may" type="button"> Lưu tên </button>
+            </div>
+            <div class="ten-may-goi-y" id="ten-may-goi-y"></div>
+          </div>
+          <div>
+            <label class="nhan" for="ip-lan">Mạng điện thoại dùng để kết nối</label
+            ><select class="o-nhap" id="ip-lan"></select>
+          </div>
+        </div>
+      </section>
+      <section class="the muc">
+        <h3>📱 Điện thoại đã kết nối</h3>
+        <div class="goi-y-nho" id="ds-thiet-bi"></div>
+      </section>
+      <div class="thanh-luu">
+        <span class="goi-y-nho" id="tt-luu"></span
+        ><button class="nut chinh" id="n-luu-cai-dat">Lưu cài đặt</button>
+      </div>
+    </main>
+    <section id="tab-inbox" class="inbox-page" hidden aria-label="Hộp thư khách hàng"
+      ><iframe id="inbox-frame" title="Hộp thư, liên hệ và mẫu trả lời" src="about:blank"></iframe
+    ></section>
+    <footer class="chan goi-y-nho" id="chan"></footer>
+    <script src="/web/desktop.js" type="module"></script>
+  </body>
+</html>

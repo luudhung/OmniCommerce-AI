@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hộp thư · LUU DINH HUNG</title>
+    <link rel="stylesheet" href="/web/inbox-base.css" />
+    <link rel="stylesheet" href="/web/theme.css" /><link
+      rel="stylesheet"
+      href="/web/inbox-theme.css"
+    /><script src="/web/inbox-live.js" defer></script
+    ><script src="/web/inbox.js" defer></script>
+  </head>
+  <body class="inbox-app">
+    <aside class="sidebar">
+      <div class="workspace"
+        ><span class="workspace-icon">M</span
+        ><div
+          ><b id="workspaceName">Không gian của tôi</b
+          ><small><i class="dot"></i> Dữ liệu trên máy của bạn</small></div
+        ></div
+      >
+      <div class="nav-caption">QUẢN LÝ</div>
+      <nav id="mainNav">
+        <button class="nav active" data-view="inbox"
+          ><span class="nav-icon">▤</span>Ghi chú đã lưu<span id="totalBadge" class="nav-count"
+            >0</span
+          ></button
+        >
+        <button class="nav" data-view="contacts"><span class="nav-icon">♧</span>Liên hệ</button>
+        <button class="nav" data-view="channels"
+          ><span class="nav-icon">▦</span>Chat trực tiếp<span class="tiny">4</span></button
+        >
+        <button class="nav" data-view="templates"
+          ><span class="nav-icon">▧</span>Mẫu trả lời</button
+        >
+      </nav>
+      <div class="nav-caption channel-caption">KÊNH NHANH <span>↗</span></div>
+      <div id="quickChannels"></div>
+      <div class="sidebar-bottom"
+        ><div class="local-card"
+          ><span>◉</span
+          ><div
+            ><b>Làm việc theo cách của bạn</b
+            ><p>Video và hội thoại<br />trong cùng không gian.</p></div
+          ></div
+        ><button class="nav" data-view="settings"
+          ><span class="nav-icon">⚙</span>Cài đặt & dữ liệu</button
+        ><div class="user"
+          ><span class="avatar self">B</span
+          ><div><b>Bạn</b><small>Hồ sơ đang chọn</small></div></div
+        ></div
+      >
+    </aside>
+    <main>
+      <header class="topbar"
+        ><div
+          ><span class="breadcrumb">Không gian làm việc</span><span class="slash">/</span
+          ><b id="pageTitle">Hộp thư</b></div
+        ><div class="top-actions"
+          ><span class="offline"><i class="dot"></i>Cùng hồ sơ shop</span
+          ><span class="separator"></span><button id="backupTop" class="btn quiet">↓ Sao lưu</button
+          ><button id="newTop" class="btn primary">＋ Hội thoại mới</button></div
+        ></header
+      >
+      <section id="content" aria-live="polite"
+        ><div class="loading">Đang mở không gian làm việc…</div></section
+      >
+      <footer
+        ><span><i class="dot"></i> <span id="saveState">Đang đọc dữ liệu</span></span
+        ><span id="footerCount">Mọi dữ liệu được lưu cục bộ</span><span>LUU DINH HUNG</span></footer
+      >
+    </main>
+    <dialog id="modal"
+      ><form id="modalForm"
+        ><div class="modal-head"
+          ><div><span class="eyebrow">LUU DINH HUNG</span><h2 id="modalTitle"></h2></div
+          ><button type="button" id="closeModal" class="icon-button" aria-label="Đóng"
+            >×</button
+          ></div
+        ><div id="modalBody"></div
+        ><div class="modal-foot"
+          ><button type="button" id="cancelModal" class="btn">Hủy</button
+          ><button type="submit" id="modalSubmit" class="btn primary">Lưu</button></div
+        ></form
+      ></dialog
+    >
+    <div id="toast" role="status"></div>
+  </body>
+</html>

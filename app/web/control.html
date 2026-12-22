@@ -1,0 +1,1813 @@
+<!doctype html>
+
+<html lang="vi" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="notranslate" name="google" />
+    <title>LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO</title>
+    <style>
+      :root {
+        --than: #0b0f22;
+        --than2: #121838;
+        --vien: rgba(148, 163, 184, 0.16);
+        --chu: #e2e8f0;
+        --phu: #8f97c2;
+        --cam: #ff5a36;
+        --hong: #ff2e93;
+        --neon: #22d3ee;
+        --xanh: #22c55e;
+        --do: #f43f5e;
+        --vang: #fbbf24;
+        --g: linear-gradient(135deg, #ff7a3d, #ff4d5a 50%, #ff2e93);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        font:
+          13px "Segoe UI",
+          Arial,
+          sans-serif;
+        color: var(--chu);
+        background:
+          radial-gradient(
+            700px 300px at 0% 0%,
+            rgba(255, 90, 54, 0.12),
+            transparent 60%
+          ),
+          radial-gradient(
+            700px 300px at 100% 100%,
+            rgba(168, 85, 247, 0.12),
+            transparent 60%
+          ),
+          linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px) 0
+            0/100% 26px,
+          linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px)
+            0 0/26px 100%,
+          var(--than);
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+      /* đầu */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 8px 14px;
+        background: linear-gradient(90deg, #0d1124, #171d40 70%, #2a1b42);
+        border-bottom: 1px solid var(--vien);
+        position: relative;
+      }
+      header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #ff7a3d,
+          #ff2e93,
+          var(--neon),
+          transparent
+        );
+        background-size: 200% 100%;
+        animation: dai 4s linear infinite;
+      }
+      @keyframes dai {
+        from {
+          background-position: 200% 0;
+        }
+        to {
+          background-position: -200% 0;
+        }
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .logo img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        box-shadow: 0 0 14px rgba(255, 90, 54, 0.6);
+      }
+      .logo b {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+      .logo small {
+        display: block;
+        font-size: 10.5px;
+        color: #34d399;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+      .logo small i {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #34d399;
+        margin-right: 5px;
+        box-shadow: 0 0 8px #34d399;
+        animation: nhay 1.2s infinite;
+      }
+      @keyframes nhay {
+        50% {
+          opacity: 0.3;
+        }
+      }
+      .so {
+        display: flex;
+        gap: 8px;
+        margin-left: auto;
+      }
+      .so div {
+        min-width: 84px;
+        padding: 5px 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--vien);
+        text-align: center;
+      }
+      .so b {
+        display: block;
+        font-size: 17px;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+      }
+      .so span {
+        font-size: 10px;
+        color: var(--phu);
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+      }
+      .so .du-kien {
+        min-width: 112px;
+        border-color: rgba(34, 211, 238, 0.35);
+      }
+      .so .du-kien b {
+        color: #a5f3fc;
+      }
+      .so .dang b {
+        color: var(--neon);
+      }
+      .so .xong b {
+        color: var(--xanh);
+      }
+      .so .loi b {
+        color: var(--do);
+      }
+      .so .cho b {
+        color: var(--vang);
+      }
+      #dong-ho {
+        font:
+          700 13px Consolas,
+          monospace;
+        color: var(--phu);
+      }
+      /* thân */
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 330px;
+        gap: 10px;
+        padding: 10px;
+        min-height: 0;
+      }
+      .lan {
+        display: flex;
+        flex-direction: column;
+        border-radius: 14px;
+        background: rgba(18, 24, 56, 0.75);
+        border: 1px solid var(--vien);
+        min-height: 0;
+        overflow: hidden;
+        position: relative;
+      }
+      .lan.dang {
+        border-color: rgba(34, 211, 238, 0.55);
+        box-shadow:
+          0 0 0 1px rgba(34, 211, 238, 0.25),
+          0 0 24px rgba(34, 211, 238, 0.15);
+      }
+      .lan.dang::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--neon),
+          transparent
+        );
+        animation: quet 1.6s linear infinite;
+      }
+      @keyframes quet {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(100%);
+        }
+      }
+      .lan.het {
+        border-color: rgba(34, 197, 94, 0.55);
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.15);
+      }
+      .lan-dau {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--vien);
+      }
+      .bt {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        font-size: 12px;
+        color: #fff;
+      }
+      .bt.tiktok {
+        background: #111;
+        box-shadow:
+          -2px 0 0 #25f4ee,
+          2px 0 0 #fe2c55;
+      }
+      .bt.facebook {
+        background: #1877f2;
+      }
+      .bt.youtube {
+        background: #ff0000;
+      }
+      .lan-dau b {
+        font-size: 13.5px;
+      }
+      .lan-dau .tren {
+        margin-left: auto;
+        font-size: 10.5px;
+        color: var(--phu);
+      }
+      .lan-dau .nut-to {
+        font: inherit;
+        font-size: 11px;
+        padding: 2px 8px;
+        border: 1px solid var(--vien);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .lan-dau .nut-to:hover {
+        border-color: #7c3aed;
+        color: #7c3aed;
+      }
+      .tt {
+        font-size: 10.5px;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        letter-spacing: 0.4px;
+      }
+      .tt.nghi {
+        background: rgba(148, 163, 184, 0.15);
+        color: var(--phu);
+      }
+      .tt.dang {
+        background: rgba(34, 211, 238, 0.15);
+        color: var(--neon);
+      }
+      .tt.xong {
+        background: rgba(34, 197, 94, 0.15);
+        color: var(--xanh);
+      }
+      .tt.loi {
+        background: rgba(244, 63, 94, 0.15);
+        color: var(--do);
+      }
+      .video {
+        display: flex;
+        gap: 9px;
+        padding: 9px 10px;
+        align-items: center;
+      }
+      .anh-nho {
+        position: relative;
+        flex: none;
+        display: block;
+        aspect-ratio: 9/16;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #1e293b;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        isolation: isolate;
+      }
+      .anh-nho img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .anh-nho::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 2px;
+        z-index: 2;
+        pointer-events: none;
+        background: linear-gradient(135deg, #a855f7, #6366f1 45%, #38bdf8);
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+      }
+      .anh-nho .tl {
+        position: absolute;
+        right: 3px;
+        bottom: 3px;
+        z-index: 3;
+        font-style: normal;
+        font-size: 9px;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        background: rgba(13, 17, 36, 0.78);
+        padding: 2px 4px;
+        border-radius: 5px;
+      }
+      .video .ten {
+        font-weight: 700;
+        font-size: 12.5px;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .video small {
+        color: var(--phu);
+        font-size: 11px;
+      }
+      /* sơ đồ các chặng */
+      .chang {
+        display: flex;
+        align-items: center;
+        padding: 4px 10px 8px;
+      }
+      .nut {
+        flex: none;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        background: rgba(148, 163, 184, 0.12);
+        border: 1.5px solid rgba(148, 163, 184, 0.25);
+        position: relative;
+      }
+      .nut.qua {
+        background: rgba(34, 197, 94, 0.18);
+        border-color: var(--xanh);
+      }
+      .nut.dang {
+        background: rgba(34, 211, 238, 0.18);
+        border-color: var(--neon);
+        box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+        animation: song 1.4s infinite;
+      }
+      @keyframes song {
+        0% {
+          box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.6);
+        }
+        100% {
+          box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+        }
+      }
+      .day {
+        flex: 1;
+        height: 2px;
+        background: rgba(148, 163, 184, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+      .day.qua {
+        background: var(--xanh);
+      }
+      .day.dang::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--neon) 0 6px,
+          transparent 6px 12px
+        );
+        animation: chay 0.6s linear infinite;
+      }
+      @keyframes chay {
+        from {
+          transform: translateX(-12px);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+      .ten-chang {
+        display: flex;
+        justify-content: space-between;
+        padding: 0 6px;
+        font-size: 9.5px;
+        color: var(--phu);
+        margin-top: -4px;
+      }
+      .buoc {
+        flex: 1;
+        overflow: auto;
+        padding: 6px 10px 10px;
+        font:
+          11.5px Consolas,
+          "Segoe UI",
+          monospace;
+        min-height: 0;
+      }
+      .buoc div {
+        padding: 2px 0;
+        color: #aab1d6;
+        display: flex;
+        gap: 6px;
+      }
+      .buoc div span {
+        color: #5b6390;
+        flex: none;
+      }
+      .buoc div:last-child {
+        color: #fff;
+      }
+      .lan.dang .buoc div:last-child::after {
+        content: "▋";
+        color: var(--neon);
+        animation: nhay 0.8s infinite;
+      }
+      .hang {
+        padding: 6px 10px;
+        border-top: 1px solid var(--vien);
+        font-size: 11px;
+        color: var(--phu);
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .hang em {
+        font-style: normal;
+        background: rgba(251, 191, 36, 0.12);
+        color: var(--vang);
+        padding: 1px 7px;
+        border-radius: 999px;
+      }
+      /* cột phải */
+      .phai {
+        display: grid;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        min-height: 0;
+      }
+      .hop {
+        border-radius: 14px;
+        background: rgba(18, 24, 56, 0.75);
+        border: 1px solid var(--vien);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .hop h3 {
+        font-size: 11px;
+        letter-spacing: 1.2px;
+        color: var(--phu);
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--vien);
+      }
+      #nhat-ky {
+        flex: 1;
+        overflow: auto;
+        padding: 6px 10px;
+        font:
+          11px Consolas,
+          monospace;
+      }
+      #nhat-ky div {
+        padding: 1.5px 0;
+        color: #9aa3cc;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #nhat-ky div b {
+        font-weight: 700;
+      }
+      #nhat-ky .xong {
+        color: #4ade80;
+      }
+      #nhat-ky .loi {
+        color: #fb7185;
+      }
+      #da-dang {
+        flex: 1;
+        overflow: auto;
+        padding: 6px;
+      }
+      .dd {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 5px 6px;
+        border-radius: 9px;
+        animation: hien 0.4s ease-out both;
+      }
+      .dd:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .dd .tick {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 900;
+        flex: none;
+      }
+      .dd.xong .tick {
+        background: var(--xanh);
+        color: #04260f;
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+      }
+      .dd.loi .tick {
+        background: var(--do);
+        color: #fff;
+      }
+      .dd .t {
+        flex: 1;
+        min-width: 0;
+      }
+      .dd .t b {
+        display: block;
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dd .t small {
+        color: var(--phu);
+        font-size: 10.5px;
+      }
+      .dd a {
+        color: var(--neon);
+        font-size: 11px;
+        text-decoration: none;
+        flex: none;
+      }
+      .dd img.bc {
+        width: 34px;
+        height: 46px;
+        object-fit: cover;
+        border-radius: 5px;
+        border: 1px solid rgba(34, 197, 94, 0.5);
+        display: block;
+      }
+      .dang-lai {
+        flex: none;
+        border: 0;
+        border-radius: 8px;
+        padding: 4px 9px;
+        font:
+          800 11px "Segoe UI",
+          Arial;
+        cursor: pointer;
+        color: #fff;
+        background: linear-gradient(135deg, #1a73e8, #22d3ee);
+      }
+      .dang-lai:hover {
+        filter: brightness(1.12);
+      }
+      .lan {
+        cursor: pointer;
+      }
+      .lan-nut {
+        margin: 8px 0 4px;
+      }
+      .chay-lai {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+        color: #fff;
+      }
+      .chay-lai.dn {
+        background: linear-gradient(90deg, #0284c7, #6366f1);
+      }
+      .chay-lai:disabled {
+        opacity: 0.7;
+        cursor: default;
+      }
+      .lan.nhay {
+        animation: lanNhay 0.5s ease-in-out 6 alternate;
+      }
+      @keyframes lanNhay {
+        from {
+          box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+        }
+        to {
+          box-shadow:
+            0 0 0 4px #fde047,
+            0 0 30px #fde047;
+        }
+      }
+      .h-loi {
+        color: #fb7185 !important;
+      }
+      #ds-loi {
+        margin-bottom: 10px;
+      }
+      @keyframes hien {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      /* Con dấu "✓ ĐÃ ĐĂNG" đóng lên vùng trống bên phải tên video khi ô kênh đăng xong (anh Huy 17/12/2026) */
+      .video {
+        position: relative;
+      }
+      .video > div:nth-child(2) {
+        padding-right: 86px;
+        min-width: 0;
+      }
+      .dau-dong {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        width: 76px;
+        height: 76px;
+        margin-top: -38px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #22c55e;
+        border: 3px solid #22c55e;
+        box-shadow:
+          inset 0 0 0 2px rgba(15, 21, 48, 0.9),
+          inset 0 0 0 4px #22c55e,
+          0 0 14px rgba(34, 197, 94, 0.35);
+        background: radial-gradient(
+          circle,
+          rgba(34, 197, 94, 0.14),
+          rgba(34, 197, 94, 0.04) 70%
+        );
+        font:
+          900 11px/1.05 "Segoe UI",
+          Arial;
+        letter-spacing: 0.5px;
+        transform: rotate(-14deg);
+        pointer-events: none;
+        text-shadow: 0 0 6px rgba(34, 197, 94, 0.5);
+      }
+      .dau-dong b {
+        display: block;
+        font-size: 22px;
+        line-height: 1;
+        margin-bottom: 1px;
+      }
+      .dau-dong.dap {
+        animation: dapDau 0.62s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+      }
+      .lan.rung {
+        animation: rungO 0.38s ease-out 0.18s;
+      }
+      @keyframes dapDau {
+        0% {
+          opacity: 0;
+          transform: scale(3.2) rotate(-32deg);
+          filter: blur(2px);
+        }
+        45% {
+          opacity: 1;
+          transform: scale(0.86) rotate(-11deg);
+          filter: none;
+        }
+        65% {
+          transform: scale(1.08) rotate(-15deg);
+        }
+        82% {
+          transform: scale(0.97) rotate(-13.5deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(-14deg);
+        }
+      }
+      @keyframes rungO {
+        0%,
+        100% {
+          transform: none;
+        }
+        20% {
+          transform: translate(-3px, 2px);
+        }
+        40% {
+          transform: translate(3px, -2px);
+        }
+        60% {
+          transform: translate(-2px, 1px);
+        }
+        80% {
+          transform: translate(1px, -1px);
+        }
+      }
+      .dang-lai-o {
+        display: block;
+        width: 100%;
+        margin: 6px 0 2px;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        border-radius: 10px;
+        padding: 7px 10px;
+        font:
+          800 12.5px "Segoe UI",
+          Arial;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.05);
+        color: #cbd5e1;
+      }
+      .dang-lai-o:hover {
+        border-color: #22d3ee;
+        color: #fff;
+        background: rgba(34, 211, 238, 0.1);
+      }
+      .dang-lai-o:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .lan-nut .chay-lai + .dang-lai-o {
+        margin-top: 6px;
+      }
+      .rong {
+        color: var(--phu);
+        font-size: 11.5px;
+        padding: 10px;
+        text-align: center;
+      }
+      /* bảng xong */
+      #xong {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 20, 0.78);
+        backdrop-filter: blur(4px);
+        display: grid;
+        place-items: center;
+        z-index: 9;
+      }
+      #xong[hidden] {
+        display: none;
+      }
+      .xk {
+        width: min(880px, 94vw);
+        border-radius: 18px;
+        background: linear-gradient(160deg, #0f1530, #151b3f);
+        border: 1px solid rgba(34, 197, 94, 0.4);
+        box-shadow: 0 0 40px rgba(34, 197, 94, 0.2);
+        padding: 18px 22px;
+        animation: hien 0.4s;
+      }
+      .xk-dau {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .vong-tick {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: var(--xanh);
+        display: grid;
+        place-items: center;
+        font-size: 32px;
+        color: #04260f;
+        font-weight: 900;
+        box-shadow:
+          0 0 0 8px rgba(34, 197, 94, 0.18),
+          0 0 30px rgba(34, 197, 94, 0.6);
+        animation: bung 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      @keyframes bung {
+        from {
+          transform: scale(0);
+        }
+        to {
+          transform: scale(1);
+        }
+      }
+      .xk-dau h2 {
+        font-size: 22px;
+      }
+      .xk-dau p {
+        color: var(--phu);
+        margin-top: 2px;
+      }
+      .xk-dau button {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--vien);
+        color: #fff;
+        border-radius: 9px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .xk-luoi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .xo {
+        min-width: 0;
+      }
+      .xo .dd {
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+      .xo .dd .t {
+        min-width: 0;
+        flex: 1 1 120px;
+      }
+      .xo .dd .t b,
+      .xo .dd .t small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .huy-mot {
+        border: 1px solid rgba(248, 113, 113, 0.5);
+        background: rgba(220, 29, 47, 0.12);
+        color: #fca5a5;
+        border-radius: 8px;
+        padding: 3px 8px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-left: 6px;
+      }
+      .huy-mot:hover {
+        background: rgba(220, 29, 47, 0.3);
+        color: #fff;
+      }
+      .xk-dau button {
+        white-space: nowrap;
+      }
+      .xk-dau .xk-nut-huy {
+        margin-left: 8px;
+        border: 0;
+        border-radius: 9px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-weight: 800;
+        background: #dc1d2f;
+        color: #fff;
+      }
+      .xo {
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--vien);
+        padding: 10px;
+      }
+      .xo-dau {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 6px;
+      }
+      .xo-dau .so-xong {
+        margin-left: auto;
+        font-weight: 800;
+        color: var(--xanh);
+      }
+      .xo .dd {
+        padding: 3px 0;
+      }
+      #dung {
+        border: 0;
+        cursor: pointer;
+        color: #fff;
+        font:
+          900 13px "Segoe UI",
+          Arial;
+        letter-spacing: 0.6px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          #ff6b6b,
+          #dc1d2f 60%,
+          #9b0b1b
+        );
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.12),
+          0 0 0 6px rgba(220, 29, 47, 0.35),
+          0 6px 18px rgba(220, 29, 47, 0.55);
+        animation: baoDong 1.6s infinite;
+      }
+      #dung:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+      #dung:active {
+        transform: translateY(1px);
+      }
+      @keyframes baoDong {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.12),
+            0 0 0 6px rgba(220, 29, 47, 0.35),
+            0 6px 18px rgba(220, 29, 47, 0.55);
+        }
+        50% {
+          box-shadow:
+            0 0 0 3px rgba(255, 255, 255, 0.12),
+            0 0 0 11px rgba(220, 29, 47, 0.12),
+            0 6px 18px rgba(220, 29, 47, 0.55);
+        }
+      }
+      .dieu-khien {
+        display: flex;
+        gap: 6px;
+        margin-left: 6px;
+      }
+      #huy {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        color: #fff;
+        font:
+          800 12.5px "Segoe UI",
+          Arial;
+        padding: 9px 13px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      #huy:hover {
+        background: #475569;
+      }
+      #tiep {
+        border: 0;
+        cursor: pointer;
+        color: #04260f;
+        font:
+          900 13px "Segoe UI",
+          Arial;
+        letter-spacing: 0.6px;
+        padding: 10px 16px;
+        border-radius: 12px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          #86efac,
+          #22c55e 60%,
+          #15803d
+        );
+        box-shadow:
+          0 0 0 3px rgba(255, 255, 255, 0.12),
+          0 6px 18px rgba(34, 197, 94, 0.5);
+      }
+      #tiep:hover {
+        filter: brightness(1.1);
+      }
+      .xk-nut-tiep {
+        margin-left: 8px;
+        border: 0;
+        border-radius: 9px;
+        padding: 7px 14px;
+        cursor: pointer;
+        font-weight: 800;
+        background: #22c55e;
+        color: #04260f;
+      }
+      #hoi-dung {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 20, 0.8);
+        backdrop-filter: blur(4px);
+        display: grid;
+        place-items: center;
+        z-index: 10;
+      }
+      #hoi-dung[hidden] {
+        display: none;
+      }
+      .hd {
+        width: min(460px, 92vw);
+        text-align: center;
+        border-radius: 18px;
+        background: #141a3a;
+        border: 1px solid rgba(244, 63, 94, 0.5);
+        box-shadow: 0 0 40px rgba(244, 63, 94, 0.25);
+        padding: 20px 24px;
+        animation: hien 0.25s;
+      }
+      .hd-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 8px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 26px;
+        background: #dc1d2f;
+        box-shadow: 0 0 24px rgba(220, 29, 47, 0.7);
+      }
+      .hd h2 {
+        font-size: 20px;
+      }
+      .hd p {
+        color: var(--phu);
+        margin: 6px 0 14px;
+        line-height: 1.5;
+      }
+      .hd-nut {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+      .hd-nut button {
+        border: 0;
+        border-radius: 10px;
+        padding: 9px 18px;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 13.5px;
+      }
+      #hd-khong {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      #hd-co {
+        background: #dc1d2f;
+        color: #fff;
+        box-shadow: 0 4px 14px rgba(220, 29, 47, 0.5);
+      }
+      .tt.huy {
+        background: rgba(244, 63, 94, 0.15);
+        color: var(--do);
+      }
+      .dd.huy .tick {
+        background: #475569;
+        color: #fff;
+      }
+      #xk-dem {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+        padding: 9px 12px;
+        border-radius: 12px;
+        background: rgba(34, 197, 94, 0.08);
+        border: 1px solid rgba(34, 197, 94, 0.35);
+        font-size: 13.5px;
+      }
+      #xk-dem[hidden] {
+        display: none;
+      }
+      .dem-vong {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        border: 3px solid var(--xanh);
+        font-size: 15px;
+        color: var(--xanh);
+        flex: none;
+      }
+      #xk-dem button {
+        border: 0;
+        border-radius: 9px;
+        padding: 7px 14px;
+        font-weight: 800;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      #xk-giu {
+        margin-left: auto;
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      #xk-dong-ngay {
+        background: #22c55e;
+        color: #04260f;
+      }
+      #xk-dem {
+        position: relative;
+        overflow: hidden;
+      }
+      #xk-dem small {
+        display: block;
+        font-size: 11.5px;
+        color: var(--phu);
+        margin-top: 2px;
+      }
+      #xk-thanh {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: rgba(34, 197, 94, 0.15);
+      }
+      #xk-thanh i {
+        display: block;
+        height: 100%;
+        width: 100%;
+        background: var(--xanh);
+        transform-origin: left;
+        transition: transform 1s linear;
+      }
+      #xk-dem.dung-dem {
+        background: rgba(148, 163, 184, 0.08);
+        border-color: rgba(148, 163, 184, 0.3);
+      }
+      #xk-dem.dung-dem .dem-vong {
+        border-color: #94a3b8;
+        color: #94a3b8;
+      }
+    </style>
+    <link href="/web/theme.css" rel="stylesheet"
+  /></head>
+  <body class="control-app">
+    <header>
+      <div class="logo">
+        <img alt="" src="logo.svg" />
+        <div>
+          <b>TRUNG TÂM CHỈ HUY AI</b><small><i></i>ĐANG ĐIỀU PHỐI ĐĂNG ĐA NỀN TẢNG</small>
+        </div>
+      </div>
+      <div class="so">
+        <div class="dang"><b id="s-dang">0</b><span>Đang đăng</span></div>
+        <div class="cho"><b id="s-cho">0</b><span>Hàng chờ</span></div>
+        <div class="xong"><b id="s-xong">0</b><span>Thành công</span></div>
+        <div class="loi"><b id="s-loi">0</b><span>Lỗi</span></div>
+        <div><b id="s-tg">00:00</b><span>Thời gian</span></div>
+        <div class="du-kien">
+          <b id="s-xong-luc">--:--</b><span id="s-con">Dự kiến xong</span>
+        </div>
+      </div>
+      <div id="dong-ho"></div>
+      <div class="dieu-khien">
+        <button
+          hidden=""
+          id="dung"
+          title="Dừng ngay mọi cửa sổ đang đăng (bấm Tiếp tục để đăng tiếp)"
+        >
+          ⏸ DỪNG
+        </button>
+        <button hidden="" id="tiep" title="Đăng tiếp các video vừa dừng"> ▶ TIẾP TỤC </button>
+        <button id="huy" title="Hủy toàn bộ lượt đăng và đóng hết các cửa sổ">
+          ✕ HỦY &amp; ĐÓNG
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="lan" id="lan-tiktok"></section>
+      <section class="lan" id="lan-facebook"></section>
+      <section class="lan" id="lan-youtube"></section>
+      <div class="phai">
+        <div class="hop">
+          <h3>📡 NHẬT KÝ ĐIỀU PHỐI</h3>
+          <div id="nhat-ky"></div>
+        </div>
+        <div class="hop">
+          <h3 class="h-loi" hidden="" id="h-loi">❌ LỖI</h3>
+          <div id="ds-loi"></div>
+          <h3 id="h-da-dang">✅ ĐÃ ĐĂNG</h3>
+          <div id="da-dang"><div class="rong">Chưa có video nào xong</div></div>
+        </div>
+      </div>
+    </main>
+    <div hidden="" id="hoi-dung">
+      <div class="hd">
+        <div class="hd-icon" id="hd-icon">⏸</div>
+        <h2 id="hd-tieu">Dừng đăng?</h2>
+        <p id="hd-chu"></p>
+        <div class="hd-nut">
+          <button id="hd-khong">Không, đăng tiếp</button><button id="hd-co">⏸ Dừng ngay</button>
+        </div>
+      </div>
+    </div>
+    <div hidden="" id="xong">
+      <div class="xk">
+        <div class="xk-dau">
+          <div class="vong-tick">✓</div>
+          <div>
+            <h2>Đã đăng xong thưa ngài!</h2>
+            <p id="xk-tom"></p>
+          </div>
+          <button class="xk-nut-tiep" hidden="" id="xk-tiep"> ▶ Tiếp tục đăng</button
+          ><button
+            class="xk-nut-huy"
+            hidden=""
+            id="xk-huy-dang"
+            title="Hủy các lượt đang dừng, đóng cửa sổ đăng, video về Chờ đăng"
+          >
+            🗑 Hủy đăng</button
+          ><button id="xk-dong">Đóng bảng</button
+          ><button class="xk-nut-tiep" id="xk-dong-het" style="background: #475569; color: #fff">
+            ✕ Đóng hết cửa sổ
+          </button>
+        </div>
+        <div hidden="" id="xk-dem">
+          <span class="dem-vong"><b id="xk-so">10</b></span
+          ><span
+            >Tự đóng bảng này và các cửa sổ đăng sau <b id="xk-so2">10</b> giây<small id="xk-goi-y"
+              >Rê chuột vào bảng để giữ lại xem link</small
+            ></span
+          >
+          <button id="xk-giu">Giữ lại</button><button id="xk-dong-ngay">Đóng hết ngay</button
+          ><i id="xk-thanh"><i></i></i>
+        </div>
+        <div class="xk-luoi" id="xk-luoi"></div>
+      </div>
+    </div>
+    <script>
+        const NT = {
+          tiktok: ["TikTok", "♪"],
+          facebook: ["Facebook", "f"],
+          youtube: ["YouTube", "▶"],
+        };
+        const CHANG = [
+          ["🌐", "Mở", /mở trang/i],
+          ["⬆", "Tải", /chọn video|tải video|tải xong/i],
+          ["✍", "Viết", /viết|tiêu đề|mô tả|chú thích/i],
+          ["🖼", "Bìa", /ảnh bìa|hình thu nhỏ/i],
+          ["⚙", "Tùy chọn", /tùy chọn|chế độ|trẻ em|bước/i],
+          ["🚀", "Đăng", /bấm đăng|xuất bản/i],
+          ["🔗", "Xác nhận", /lấy link|đã đăng xong|chạy thử xong/i],
+        ];
+        const esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"]/g,
+            (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+        const gio = (t) =>
+          new Date(t).toLocaleTimeString("vi-VN", { hour12: false });
+        const dai = (ms) => {
+          const s = Math.max(0, Math.floor(ms / 1000));
+          return (
+            String(Math.floor(s / 60)).padStart(2, "0") +
+            ":" +
+            String(s % 60).padStart(2, "0")
+          );
+        };
+        let S = null,
+          daDong = 0;
+        setInterval(() => {
+          document.getElementById("dong-ho").textContent = gio(Date.now());
+          if (S)
+            document.getElementById("s-tg").textContent = dai(
+              (dangChay() ? Date.now() : S.ket_thuc || Date.now()) - S.bat_dau,
+            );
+        }, 500);
+        const dangChay = () =>
+          S &&
+          S.viec.some((v) => v.trang_thai === "dang" || v.trang_thai === "cho");
+        function changCua(v) {
+          if (v.trang_thai === "xong") return CHANG.length;
+          let c = 0;
+          for (const b of v.buoc)
+            CHANG.forEach((x, i) => {
+              if (x[2].test(b.chu) && i >= c) c = i;
+            });
+          return c;
+        }
+        function veLan(nt) {
+          const el = document.getElementById("lan-" + nt);
+          const ds = S.viec.filter((v) => v.nt === nt);
+          const dang = ds.find((v) => v.trang_thai === "dang");
+          const cho = ds.filter((v) => v.trang_thai === "cho");
+          const cuoi =
+            dang || [...ds].reverse().find((v) => v.trang_thai !== "cho");
+          const xong = ds.filter((v) => v.trang_thai === "xong").length;
+          const loi = ds.filter((v) => v.trang_thai === "loi").length;
+          const huy = ds.filter((v) => v.trang_thai === "huy").length;
+          const het = ds.length && !dang && !cho.length;
+          el.className =
+            "lan" +
+            (dang ? " dang" : het && !loi ? " het" : "") +
+            (ds.some((v) => v.nhay_luc && Date.now() - v.nhay_luc < 3500)
+              ? " nhay"
+              : "");
+          el.title = ds.length
+            ? "Bấm vào chỗ trống để đưa cửa sổ " + NT[nt][0] + " lên trước"
+            : "";
+          const tt = !ds.length
+            ? ["nghi", "KHÔNG ĐĂNG"]
+            : dang
+              ? ["dang", "ĐANG ĐĂNG"]
+              : cho.length
+                ? ["dang", "CHUẨN BỊ"]
+                : huy
+                  ? ["huy", "ĐÃ DỪNG"]
+                  : loi && !xong
+                    ? ["loi", "LỖI"]
+                    : ["xong", `XONG ${xong}/${ds.length}`];
+          const c = cuoi ? changCua(cuoi) : -1;
+          let chang = "";
+          CHANG.forEach((x, i) => {
+            const k =
+              cuoi && (i < c || cuoi.trang_thai === "xong")
+                ? "qua"
+                : cuoi && i === c && cuoi.trang_thai === "dang"
+                  ? "dang"
+                  : "";
+            if (i)
+              chang += `<div class="day ${i <= c ? (k === "dang" ? "dang" : "qua") : ""}"></div>`;
+            chang += `<div class="nut ${k}" title="${x[1]}">${k === "qua" ? "✓" : x[0]}</div>`;
+          });
+          const buoc = cuoi
+            ? cuoi.buoc
+                .slice(-30)
+                .map((b) => `<div><span>${gio(b.luc)}</span>${esc(b.chu)}</div>`)
+                .join("") +
+              (cuoi.trang_thai === "loi" || cuoi.trang_thai === "huy"
+                ? `<div style="color:#fb7185"><span>${gio(cuoi.xong_luc)}</span>✗ ${esc(cuoi.loi)}</div>`
+                : "")
+            : "";
+          // Con dấu ĐÃ ĐĂNG: đập dấu (to → thu lại, nghiêng, rung ô, tiếng cộp) đúng 1 lần cho mỗi lượt vừa xong
+          const coDau = cuoi && cuoi.trang_thai === "xong";
+          const dapMoi = coDau && !DA_DAP.has(cuoi.id);
+          if (dapMoi) {
+            DA_DAP.add(cuoi.id);
+            if (DAP_SAN) setTimeout(tiengCop, 260);
+          }
+          const dau = coDau
+            ? `<div class="dau-dong${dapMoi && DAP_SAN ? " dap" : ""}" title="Đã đăng lúc ${gio(cuoi.xong_luc)}"><div><b>✓</b>ĐÃ<br>ĐĂNG</div></div>`
+            : "";
+          // ↻ Đăng lại: ô nào cũng có (lỗi, đã dừng, đang kẹt, đã xong); ô đã xong thì hỏi lại trước
+          const nutLai =
+            cuoi && cuoi.job_id && !cuoi.dang_dn
+              ? `<button class="dang-lai-o" data-lai-o="${esc(cuoi.id)}" data-tt="${esc(cuoi.trang_thai)}" ${cuoi.dang_lai ? "disabled" : ""} title="Chạy lại từ đầu (mở, tải, viết, bìa, tùy chọn, đăng, xác nhận) bằng cửa sổ ${NT[nt][0]}">${cuoi.dang_lai ? "⏳ Đang đăng lại…" : "↻ Đăng lại" + (cuoi.trang_thai === "dang" || cuoi.trang_thai === "cho" ? " từ đầu" : "")}</button>`
+              : "";
+          el.innerHTML = `<div class="lan-dau"><span class="bt ${nt}">${NT[nt][1]}</span><b>${NT[nt][0]}</b><span class="tt ${tt[0]}">${tt[1]}</span><span class="tren">▲ cửa sổ phía trên</span><button class="nut-to" data-to="${nt}" title="Phóng to cửa sổ đăng của kênh này (bấm lần nữa để thu về)">⤢ Phóng to</button></div>
+      ${
+        cuoi
+          ? `<div class="video">${anhNho(cuoi, 46)}<div><div class="ten">${esc(cuoi.ten)}</div><small>${cuoi.trang_thai === "dang" ? "⏱ " + dai(Date.now() - cuoi.bat_dau) + " · " + cuoi.buoc.length + " thao tác" : cuoi.trang_thai === "xong" ? "✓ Xong lúc " + gio(cuoi.xong_luc) : cuoi.trang_thai === "loi" ? "✗ Có lỗi" : ""}</small></div>${dau}</div>
+      <div class="chang">${chang}</div><div class="ten-chang">${CHANG.map((x) => `<span>${x[1]}</span>`).join("")}</div>`
+          : '<div class="rong">' +
+            (S.viec.length
+              ? "Đợt này không đăng lên " + NT[nt][0]
+              : "Không có việc đang chạy") +
+            "</div>"
+      }
+      ${cuoi && cuoi.trang_thai === "loi" && cuoi.job_id ? (cuoi.dang_dn ? '<div class="lan-nut"><button class="chay-lai" disabled>⏳ Đang chờ đăng nhập…</button></div>' : `<div class="lan-nut">${cuoi.can_dn ? `<button class="chay-lai dn" data-dn="${esc(cuoi.id)}">🔑 Đăng nhập</button>${nutLai}` : `<button class="chay-lai" data-lai-o="${esc(cuoi.id)}" data-tt="loi" ${cuoi.dang_lai ? "disabled" : ""}>${cuoi.dang_lai ? "⏳ Đang đăng lại…" : "↻ Đăng lại"}</button>`}</div>`) : nutLai ? `<div class="lan-nut">${nutLai}</div>` : ""}
+      <div class="buoc">${buoc}</div>
+      ${
+        cho.length
+          ? `<div class="hang">Hàng chờ: ${cho
+              .slice(0, 4)
+              .map((v) => `<em>${esc(v.ten.slice(0, 22))}</em>`)
+              .join("")}${cho.length > 4 ? " +" + (cho.length - 4) : ""}</div>`
+          : ""
+      }`;
+          const b = el.querySelector(".buoc");
+          if (b) b.scrollTop = b.scrollHeight;
+          if (dapMoi && DAP_SAN) {
+            el.classList.remove("rung");
+            void el.offsetWidth;
+            el.classList.add("rung");
+            setTimeout(() => el.classList.remove("rung"), 700);
+          }
+        }
+        // Lượt đã xong từ trước khi mở bảng (lần cập nhật đầu): đóng dấu sẵn, không đập lại cả loạt
+        const DA_DAP = new Set();
+        let DAP_SAN = false;
+        // Tiếng "cộp" nhỏ khi đập dấu: tạo bằng Web Audio (không cần file âm thanh)
+        let AC = null;
+        function tiengCop() {
+          try {
+            AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+            if (AC.state === "suspended") AC.resume();
+            const t = AC.currentTime;
+            const g = AC.createGain();
+            g.connect(AC.destination);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(0.5, t + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+            const o = AC.createOscillator();
+            o.type = "sine";
+            o.frequency.setValueAtTime(150, t);
+            o.frequency.exponentialRampToValueAtTime(48, t + 0.14);
+            o.connect(g);
+            o.start(t);
+            o.stop(t + 0.18);
+            const n = AC.createBuffer(1, AC.sampleRate * 0.05, AC.sampleRate);
+            const d = n.getChannelData(0);
+            for (let i = 0; i < d.length; i++)
+              d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+            const s = AC.createBufferSource();
+            s.buffer = n;
+            const f = AC.createBiquadFilter();
+            f.type = "lowpass";
+            f.frequency.value = 900;
+            const g2 = AC.createGain();
+            g2.gain.value = 0.35;
+            s.connect(f);
+            f.connect(g2);
+            g2.connect(AC.destination);
+            s.start(t);
+          } catch {
+            /* máy không phát được tiếng thì thôi */
+          }
+        }
+        // Ảnh thu nhỏ thống nhất (): khung dọc 9:16, bo góc, viền chuyển màu tím-xanh, nhãn thời lượng góc dưới phải
+        const tlGon = (s) => {
+          s = Math.round(Number(s) || 0);
+          return s
+            ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`
+            : "";
+        };
+        function anhNho(v, w) {
+          return `<span class="anh-nho" style="width:${w}px">${v.anh ? `<img src="${esc(v.anh)}" alt="" onerror="this.remove()">` : ""}${tlGon(v.giay) ? `<i class="tl">${tlGon(v.giay)}</i>` : ""}</span>`;
+        }
+        function dongDd(v) {
+          return `<div class="dd ${v.trang_thai}"><span class="tick">${v.trang_thai === "xong" ? "✓" : v.trang_thai === "huy" ? "⏸" : "!"}</span>${anhNho(v, 34)}<div class="t"><b>${esc(v.ten)}</b><small>${(NT[v.nt] || [v.nt])[0]} · ${gio(v.xong_luc)}${v.trang_thai === "loi" || v.trang_thai === "huy" ? " · " + esc(v.loi).slice(0, 60) : ""}</small></div>${v.link ? `<a href="${esc(v.link)}" target="_blank">Xem ↗</a>` : ""}${v.bang_chung ? `<a href="${esc(v.bang_chung)}" target="_blank" title="Ảnh chụp video đã lên"><img class="bc" src="${esc(v.bang_chung)}"></a>` : ""}${(v.trang_thai === "loi" || v.trang_thai === "huy") && v.job_id ? `<button class="dang-lai" data-lai="${esc(v.id)}" title="Đăng lại video này">↻ Đăng lại</button>` : ""}${v.trang_thai === "huy" && v.job_id ? `<button class="huy-mot" data-huy1="${esc(v.id)}" title="Hủy hẳn lượt đăng này, video về Chờ đăng">✕ Hủy</button>` : ""}</div>`;
+        }
+        function duKien() {
+          const conLai = {};
+          const tb = (nt) => {
+            const xong = S.viec.filter(
+              (v) => v.nt === nt && v.trang_thai === "xong" && v.bat_dau,
+            );
+            const tatCa = S.viec.filter(
+              (v) => v.trang_thai === "xong" && v.bat_dau,
+            );
+            const ds = xong.length ? xong : tatCa;
+            return ds.length
+              ? ds.reduce((a, v) => a + (v.xong_luc - v.bat_dau), 0) / ds.length
+              : 120000;
+          };
+          for (const nt of Object.keys(NT)) {
+            const d = tb(nt);
+            let ms = 0;
+            for (const v of S.viec.filter((x) => x.nt === nt)) {
+              if (v.trang_thai === "dang")
+                ms += Math.max(15000, d - (Date.now() - v.bat_dau));
+              if (v.trang_thai === "cho") ms += d;
+            }
+            if (ms) conLai[nt] = ms;
+          }
+          const ds = Object.values(conLai);
+          if (!ds.length) return 0;
+          return S.song_song === false
+            ? ds.reduce((a, b) => a + b, 0)
+            : Math.max(...ds);
+        }
+        setInterval(() => {
+          if (!S) return;
+          const ms = dangChay() ? duKien() : 0;
+          document.getElementById("s-xong-luc").textContent = ms
+            ? new Date(Date.now() + ms).toLocaleTimeString("vi-VN", {
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false,
+              })
+            : S.viec.length
+              ? "✓"
+              : "--:--";
+          document.getElementById("s-con").textContent = ms
+            ? "Xong lúc · còn ~" + Math.max(1, Math.round(ms / 60000)) + " phút"
+            : "Dự kiến xong";
+        }, 1000);
+        window.capNhat = (s) => {
+          const dangTruoc = dangChay();
+
+          S = s;
+          if (!dangChay() && !S.ket_thuc)
+            S.ket_thuc =
+              Math.max(0, ...S.viec.map((v) => v.xong_luc || 0)) || Date.now();
+          const dem = (k) => S.viec.filter((v) => v.trang_thai === k).length;
+          document.getElementById("s-dang").textContent = dem("dang");
+          document.getElementById("s-cho").textContent = dem("cho");
+          document.getElementById("s-xong").textContent = dem("xong");
+          document.getElementById("s-loi").textContent = dem("loi") + dem("huy");
+          document.getElementById("dung").hidden = !dangChay();
+          if (!dangChay())
+            document.getElementById("dung").textContent = "⏸ DỪNG";
+          const coDung =
+            !dangChay() && S.viec.some((v) => v.trang_thai === "huy");
+          document.getElementById("tiep").hidden = !coDung;
+          if (!coDung)
+            document.getElementById("tiep").textContent = "▶ TIẾP TỤC ĐĂNG";
+          document.getElementById("xk-tiep").hidden = !coDung;
+          if (!dangChay()) document.getElementById("hoi-dung").hidden = true;
+          for (const nt of Object.keys(NT)) veLan(nt);
+          const nk = document.getElementById("nhat-ky");
+          nk.innerHTML = S.nhat_ky
+            .slice(-80)
+            .map(
+              (x) =>
+                `<div class="${x.kieu}">[${gio(x.luc)}] <b style="color:${{ tiktok: "#25f4ee", facebook: "#60a5fa", youtube: "#f87171" }[x.nt] || "#fff"}">${NT[x.nt]?.[0] || x.nt}</b> › ${esc(x.chu)}</div>`,
+            )
+            .join("");
+          nk.scrollTop = nk.scrollHeight;
+          const xong = S.viec
+            .filter((v) => v.trang_thai === "xong")
+            .sort((a, b) => b.xong_luc - a.xong_luc);
+          const dsLoi = S.viec
+            .filter((v) => ["loi", "huy"].includes(v.trang_thai))
+            .sort((a, b) => b.xong_luc - a.xong_luc);
+          const hl = document.getElementById("h-loi");
+          hl.hidden = !dsLoi.length;
+          hl.textContent = `❌ LỖI / ĐÃ DỪNG (${dsLoi.length})`;
+          document.getElementById("ds-loi").innerHTML = dsLoi
+            .map(dongDd)
+            .join("");
+          const ls = (S.lich_su || []).filter((v) => v.xong_luc);
+          document.getElementById("h-da-dang").textContent =
+            xong.length || !ls.length
+              ? "✅ ĐÃ ĐĂNG"
+              : "🕘 KHÔNG CÓ VIỆC ĐANG CHẠY · LỊCH SỬ ĐĂNG GẦN NHẤT";
+          document.getElementById("da-dang").innerHTML = xong.length
+            ? xong.map(dongDd).join("")
+            : ls.length
+              ? ls.map(dongDd).join("")
+              : '<div class="rong">Không có việc đang chạy</div>';
+          // Xong cả đợt: bảng tích xanh từng cửa sổ
+          const ky =
+            S.phien + ":" + S.viec.map((v) => v.id + v.trang_thai).join(",");
+          if (S.viec.length && !dangChay() && daDong !== ky) {
+            const ok = dem("xong"),
+              loi = dem("loi"),
+              huy = dem("huy");
+            document.querySelector(".xk-dau h2").textContent = huy
+              ? "Đã tạm dừng đăng"
+              : !loi
+                ? "Đã đăng xong tất cả!"
+                : `Đã đăng xong ${ok}/${S.viec.length}`;
+            if (!huy && !loi && ok) batDem();
+            else tatDem();
+            document.getElementById("xk-huy-dang").hidden = !huy;
+            document.querySelector(".vong-tick").textContent = huy ? "⏸" : "✓";
+            document.querySelector(".vong-tick").style.background = huy
+              ? "#dc1d2f"
+              : "";
+            document.getElementById("xk-tom").textContent =
+              `${ok} lượt đăng thành công${loi ? ` · ${loi} lỗi` : ""}${huy ? ` · ${huy} đang dừng (bấm Tiếp tục)` : ""} · ${dai(S.ket_thuc - S.bat_dau)}`;
+            document.getElementById("xk-luoi").innerHTML = Object.keys(NT)
+              .filter((nt) => S.viec.some((v) => v.nt === nt))
+              .map((nt) => {
+                const ds = S.viec.filter((v) => v.nt === nt);
+                return `<div class="xo"><div class="xo-dau"><span class="bt ${nt}">${NT[nt][1]}</span><b>${NT[nt][0]}</b><span class="so-xong">${ds.filter((v) => v.trang_thai === "xong").length}/${ds.length} ✓</span></div>${ds.map(dongDd).join("")}</div>`;
+              })
+              .join("");
+            document.getElementById("xong").hidden = false;
+            daDong = ky;
+          } else if (dangChay()) {
+            document.getElementById("xong").hidden = true;
+            tatDem();
+          }
+          DAP_SAN = true;
+        };
+        // ↻ Đăng lại ở ô kênh: ô đã đăng xong thì hỏi lại (tránh đăng trùng), ô khác chạy lại ngay
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-lai-o]");
+          if (!b || b.disabled) return;
+          const v = S?.viec.find((x) => x.id === b.dataset.laiO);
+          if (!v) return;
+          const ten = (NT[v.nt] || [v.nt])[0];
+          if (v.trang_thai === "xong") {
+            lenhCho = "dang-lai:" + v.id;
+            document.getElementById("hd-icon").textContent = "↻";
+            document.getElementById("hd-tieu").textContent =
+              `Đăng lại lên ${ten}?`;
+            document.getElementById("hd-chu").innerHTML =
+              `Video <b>${esc(v.ten)}</b> đã đăng lên ${esc(ten)} lúc ${gio(v.xong_luc)}.<br>Đăng lại sẽ có <b>2 video trùng</b> trên ${esc(ten)}.`;
+            document.getElementById("hd-co").textContent =
+              `↻ Vẫn đăng lại lên ${ten}`;
+            document.getElementById("hd-khong").textContent =
+              "Không, giữ bản đã đăng";
+            document.getElementById("hoi-dung").hidden = false;
+            return;
+          }
+          window.__lenh = "dang-lai:" + v.id;
+          b.disabled = true;
+          b.textContent =
+            v.trang_thai === "dang" || v.trang_thai === "cho"
+              ? "⏳ Đang dừng lượt cũ, chạy lại…"
+              : "⏳ Đang đăng lại…";
+          document.getElementById("xong").hidden = true;
+        });
+        // Đếm ngược 10 giây (anh Huy 16/12/2026) rồi tự đóng các cửa sổ đăng (đang đứng ở video vừa đăng); "Giữ lại" thì không đóng
+        // Hết giờ: đóng các cửa sổ đăng VÀ cửa sổ Trung tâm chỉ huy này. Rê chuột vào bảng / Giữ lại / Đóng bảng: dừng đếm.
+        // Có kênh lỗi / đã dừng thì không bao giờ tự đóng (bảng không bật đếm).
+        let demHen = null;
+        const NHAN_DONG_HET = "✕ Đóng hết cửa sổ";
+        function tatDem() {
+          clearInterval(demHen);
+          demHen = null;
+          document.getElementById("xk-dem").hidden = true;
+          document.getElementById("xk-dong-het").textContent = NHAN_DONG_HET;
+        }
+        function giuDem() {
+          if (!demHen) return;
+          clearInterval(demHen);
+          demHen = null;
+          const d = document.getElementById("xk-dem");
+          d.classList.add("dung-dem");
+          document.getElementById("xk-so").textContent = "⏸";
+          d.querySelector("span:nth-child(2)").innerHTML =
+            "Đã giữ lại để xem link<small>Xem xong bấm <b>Đóng hết ngay</b></small>";
+          document.querySelector("#xk-thanh i").style.transform = "scaleX(0)";
+          document.getElementById("xk-giu").hidden = true;
+          document.getElementById("xk-dong-het").textContent = NHAN_DONG_HET;
+        }
+        function batDem() {
+          clearInterval(demHen);
+          let con = 10;
+          demBatLuc = Date.now();
+          const d = document.getElementById("xk-dem");
+          d.classList.remove("dung-dem");
+          d.querySelector("span:nth-child(2)").innerHTML =
+            'Tự đóng bảng này và các cửa sổ đăng sau <b id="xk-so2">10</b> giây<small>Rê chuột vào bảng để giữ lại xem link</small>';
+          document.getElementById("xk-giu").hidden = false;
+          const thanh = document.querySelector("#xk-thanh i");
+          thanh.style.transition = "none";
+          thanh.style.transform = "scaleX(1)";
+          void thanh.offsetWidth;
+          thanh.style.transition = "";
+          const ve = () => {
+            document.getElementById("xk-so").textContent = con;
+            const s2 = document.getElementById("xk-so2");
+            if (s2) s2.textContent = con;
+            thanh.style.transform = `scaleX(${Math.max(0, (con - 1) / 10)})`;
+            document.getElementById("xk-dong-het").textContent =
+              `${NHAN_DONG_HET} (${con}s)`;
+          };
+          ve();
+          d.hidden = false;
+          demHen = setInterval(() => {
+            con--;
+            ve();
+            if (con <= 0) {
+              tatDem();
+              window.__lenh = "dong-ca-bang";
+            }
+          }, 1000);
+        }
+        document.getElementById("xk-giu").onclick = () => giuDem();
+        // Chuột tình cờ nằm sẵn chỗ bảng hiện ra thì không tính: chỉ giữ khi rê chuột vào bảng sau 0,8 giây
+        let demBatLuc = 0;
+        document.querySelector("#xong .xk").addEventListener("mousemove", () => {
+          if (demHen && Date.now() - demBatLuc > 800) giuDem();
+        });
+        document.getElementById("xk-dong-ngay").onclick = () => {
+          tatDem();
+          window.__lenh = "dong-ca-bang";
+        };
+        let lenhCho = "";
+        const hoi = (lenh) => {
+          lenhCho = lenh;
+          const dung = lenh === "dung";
+          document.getElementById("hd-icon").textContent = dung ? "⏸" : "✕";
+          if (lenh === "huy-dang") {
+            const so = S?.viec.filter((v) => v.trang_thai === "huy").length || 0;
+            const ten = [
+              ...new Set(
+                (S?.viec || [])
+                  .filter((v) => v.trang_thai === "huy")
+                  .map((v) => (NT[v.nt] || [v.nt])[0]),
+              ),
+            ].join(" / ");
+            document.getElementById("hd-icon").textContent = "🗑";
+            document.getElementById("hd-tieu").textContent =
+              `Hủy cả ${so} lượt đăng?`;
+            document.getElementById("hd-chu").innerHTML =
+              `Đóng cửa sổ đăng ` +
+              esc(ten) +
+              `, bỏ phần đang soạn dở.<br>Video vẫn giữ trong app ở <b>Chờ đăng</b>, các kênh về Chưa đăng.`;
+            document.getElementById("hd-co").textContent = "🗑 Hủy đăng";
+            document.getElementById("hd-khong").textContent = "Không, giữ lại";
+            document.getElementById("hoi-dung").hidden = false;
+            return;
+          }
+          document.getElementById("hd-tieu").textContent = dung
+            ? "Dừng đăng?"
+            : "Hủy và đóng tất cả?";
+          document.getElementById("hd-chu").innerHTML = dung
+            ? "Đóng ngay các cửa sổ đang đăng, giữ hàng chờ.<br>Bấm <b>Tiếp tục</b> để đăng tiếp từ đầu video đang dở."
+            : "Hủy toàn bộ video đang đăng và trong hàng chờ, đóng hết cửa sổ đăng và bảng này.<br>Video đã đăng xong vẫn giữ nguyên.";
+          document.getElementById("hd-co").textContent = dung
+            ? "⏸ Dừng ngay"
+            : "✕ Hủy & đóng";
+          document.getElementById("hd-khong").textContent = "Không, đăng tiếp";
+          document.getElementById("hoi-dung").hidden = false;
+        };
+        document.getElementById("dung").onclick = () => hoi("dung");
+        document.getElementById("huy").onclick = () =>
+          dangChay() || S?.viec.some((v) => v.trang_thai === "huy")
+            ? hoi("huy")
+            : (window.__lenh = "huy");
+        document.getElementById("hd-khong").onclick = () => {
+          document.getElementById("hoi-dung").hidden = true;
+        };
+        document.getElementById("hd-co").onclick = () => {
+          window.__lenh = lenhCho;
+          document.getElementById("hoi-dung").hidden = true;
+          if (lenhCho === "dung")
+            document.getElementById("dung").textContent = "⏳ Đang dừng…";
+          if (lenhCho.startsWith("dang-lai:"))
+            document.getElementById("xong").hidden = true;
+        };
+        const tiep = () => {
+          window.__lenh = "tiep";
+          document.getElementById("tiep").textContent = "⏳ Đang xếp lại…";
+          document.getElementById("xong").hidden = true;
+        };
+        document.getElementById("tiep").onclick = tiep;
+        document.getElementById("xk-tiep").onclick = tiep;
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-lai]");
+          if (!b) return;
+          window.__lenh = "dang-lai:" + b.dataset.lai;
+          b.disabled = true;
+          b.textContent = "⏳";
+          document.getElementById("xong").hidden = true;
+        });
+        document.getElementById("xk-dong-het").onclick = () => {
+          window.__lenh = "huy";
+        };
+        document.getElementById("xk-huy-dang").onclick = () => hoi("huy-dang");
+        document.addEventListener("click", (e) => {
+          const dn = e.target.closest("[data-dn]");
+          if (dn) {
+            window.__lenh = "dang-nhap:" + dn.dataset.dn;
+            dn.disabled = true;
+            dn.textContent = "⏳ Đang mở đăng nhập…";
+            return;
+          }
+          const to = e.target.closest("[data-to]");
+          if (to) {
+            window.__lenh = "phong-to:" + to.dataset.to;
+            return;
+          }
+          if (e.target.closest("button, a, input")) return;
+          const lan = e.target.closest(".lan");
+          if (lan && lan.id) {
+            window.__lenh = "noi-len:" + lan.id.replace("lan-", "");
+            lan.classList.add("nhay");
+            setTimeout(() => lan.classList.remove("nhay"), 3200);
+          }
+        });
+        document.addEventListener("click", (e) => {
+          const b = e.target.closest("[data-huy1]");
+          if (!b) return;
+          window.__lenh = "huy-1:" + b.dataset.huy1;
+          b.disabled = true;
+          b.textContent = "⏳";
+        });
+        document.getElementById("xk-dong").onclick = () => {
+          tatDem();
+          document.getElementById("xong").hidden = true;
+        };
+    </script>
+  </body>
+</html>

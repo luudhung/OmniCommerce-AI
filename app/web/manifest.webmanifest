@@ -1,0 +1,43 @@
+{
+  "name": "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO",
+  "short_name": "LUU DINH HUNG",
+  "description": "Gửi video từ điện thoại lên máy tính, AI viết nội dung và đăng TikTok, Facebook, YouTube",
+  "id": "/dt",
+  "start_url": "/dt",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f0",
+  "theme_color": "#222820",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/web/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/web/icon-192-day.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/web/icon-512-day.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

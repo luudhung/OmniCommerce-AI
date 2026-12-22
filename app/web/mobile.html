@@ -1,0 +1,414 @@
+<!doctype html>
+
+<html lang="vi" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="notranslate" name="google" />
+    <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport" />
+    <meta content="#222820" name="theme-color" />
+    <meta content="yes" name="apple-mobile-web-app-capable" />
+    <meta content="yes" name="mobile-web-app-capable" />
+    <meta content="LUU DINH HUNG" name="apple-mobile-web-app-title" />
+    <link href="/manifest.webmanifest" rel="manifest" />
+    <link href="/favicon.ico" rel="icon" sizes="32x32" />
+    <link href="/web/logo.svg" rel="icon" type="image/svg+xml" />
+    <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180" />
+    <meta content="default" name="apple-mobile-web-app-status-bar-style" />
+    <meta content="LUU DINH HUNG" name="application-name" />
+    <title>LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO</title>
+    <link href="/web/shared.css" rel="stylesheet" />
+    <link href="/web/mobile.css" rel="stylesheet" />
+    <link href="/web/theme.css" rel="stylesheet" />
+    <link href="/web/mobile-theme.css" rel="stylesheet"
+  /></head>
+  <body class="mobile-app">
+    <header class="dau-dt">
+      <div class="logo">
+        <img alt="" src="/web/logo.svg" />
+        <div class="mobile-brand"
+          >LUU DINH HUNG<span class="brand-subtitle">TRANFER / AUTO UPLOAD VIDEO</span
+          ><small id="ten-may">Kết nối với máy tính để bắt đầu</small></div
+        >
+      </div>
+      <nav class="tab-dt" hidden id="tab-dt" aria-label="Điều hướng điện thoại">
+        <button type="button" data-tab="gui" class="dang-chon" aria-current="page"
+          ><svg
+            class="mobile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" /></svg
+          ><span>Gửi video</span></button
+        >
+        <button type="button" data-tab="lich" class=""
+          ><svg
+            class="mobile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 11h18m-13 4h2m4 0h2" /></svg
+          ><span>Lịch đăng</span></button
+        >
+        <button type="button" data-tab="kich-ban" class=""
+          ><svg
+            class="mobile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8m-8 4h6" /></svg
+          ><span>Kịch bản</span></button
+        >
+        <button type="button" data-tab="cai-dat" class=""
+          ><svg
+            class="mobile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="m9 3-.8 2.4-2.5.5-1.5 2.6.9 2.4L3.5 13l1.5 2.6 2.5.5L9 19h3l1.5-2.9 2.5-.5 1.5-2.6-1.6-2.1.9-2.4-1.5-2.6-2.5-.5L12 3z"
+            />
+            <circle cx="10.5" cy="11" r="3" /></svg
+          ><span>Cài đặt</span></button
+        >
+      </nav>
+    </header>
+    <main class="trang">
+      <section class="the giua" hidden="" id="chua-noi">
+        <div class="to"
+          ><svg
+            class="mobile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h3v3h3v3h-6zm6-3v3m-9-3v3" /></svg
+        ></div>
+        <h2>Quét mã QR trên máy tính</h2>
+        <p class="goi-y-nho">
+          Mở phần mềm <b>LUU DINH HUNG</b> trên máy tính, dùng Camera điện thoại quét mã QR rồi bấm
+          vào đường link hiện ra.
+        </p>
+        <div class="hop-loi" hidden="" id="loi-noi"></div>
+      </section>
+      <section hidden="" id="da-noi">
+        <div class="phan" id="p-gui">
+          <div class="mobile-intro"
+            ><p class="mobile-eyebrow">CREATE. SHARE. CONNECT.</p
+            ><h1>Ý tưởng trong tay.<br />Sẵn sàng lan tỏa.</h1
+            ><p>Gửi video về máy tính, hoàn thiện nội dung và đăng lên các kênh của bạn.</p></div
+          >
+          <div class="the khung-gui">
+            <div hidden="" id="khoi-ho-so">
+              <label class="nhan" style="margin-top: 0">Hồ sơ shop</label>
+              <div class="dt-hs-ds" id="dt-hs-chip"></div>
+              <select class="o-nhap" hidden="" id="dt-ho-so"></select>
+            </div>
+            <label
+              class="nut-gui nut-gui-to"
+              role="button"
+              tabindex="0"
+              data-file-input="chon-video"
+            >
+              <input accept="video/*,image/*" hidden="" id="chon-video" multiple="" type="file" />
+              <span class="icon"
+                ><svg
+                  class="mobile-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"
+                  /></svg></span
+              ><span
+                ><span id="nut-gui-chu">Chọn video</span
+                ><small id="nut-gui-phu">Từ thư viện ảnh của bạn</small></span
+              >
+            </label>
+            <div class="doan doan-dang doan-nho" id="sau-ai">
+              <button data-v="dang-ngay" type="button">Đăng ngay</button>
+              <button data-v="len-lich" type="button">Theo lịch</button>
+              <button data-v="cho-duyet" type="button">Chờ tôi duyệt</button>
+              <button data-v="chi-chuyen" type="button"> Chỉ chuyển về máy </button>
+            </div>
+            <div class="goi-y-nho" id="sau-ai-ghi"></div>
+            <div class="hai-nut-phu">
+              <label class="nut phu-gui" role="button" tabindex="0" data-file-input="chon-quay">
+                <input
+                  accept="video/*"
+                  capture="environment"
+                  hidden=""
+                  id="chon-quay"
+                  type="file"
+                />
+                <svg
+                  class="mobile-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="6" width="13" height="14" rx="2" />
+                  <path d="m16 11 5-3v10l-5-3" /></svg
+                ><span>Quay video</span><small>Mở camera trên điện thoại</small>
+              </label>
+              <label class="nut phu-gui" role="button" tabindex="0" data-file-input="chon-file">
+                <input hidden="" id="chon-file" multiple="" type="file" />
+                <svg
+                  class="mobile-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 7V5h6l2 3h10v12H3z" /></svg
+                ><span>Chọn từ Tệp</span><small>Video dài, ảnh và tài liệu</small>
+              </label>
+            </div>
+            <label class="nhan" id="nhan-nt">Đăng lên kênh</label>
+            <div class="chon-nt" id="nt"></div>
+            <label class="nhan" for="ghi-chu"
+              >Ghi chú cho AI <span class="optional">Không bắt buộc</span></label
+            >
+            <textarea
+              class="o-nhap"
+              id="ghi-chu"
+              placeholder="Thông tin sản phẩm, giọng viết hoặc điều cần nhấn mạnh…"
+              rows="2"
+            ></textarea>
+            <div class="hop-canh-bao" hidden="" id="bao-ai" style="margin-top: 8px"></div>
+            <div class="nhac-iphone" hidden="" id="goi-y-iphone">
+              <span aria-hidden="true" class="ni-hinh"
+                ><svg
+                  class="mobile-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" /></svg
+              ></span>
+              <div>
+                <b>Chọn một lần, chờ video sẵn sàng</b
+                ><span>iPhone có thể cần đến một phút để chuẩn bị video từ thư viện ảnh.</span>
+              </div>
+            </div>
+            <div class="goi-y-nho upload-keep-open">
+              Giữ trang mở trong khi gửi. Nếu chuyển ứng dụng, quay lại trang để tiếp tục.
+            </div>
+          </div>
+          <div class="bao-gui bao-gui-co-dinh" hidden="" id="bao-gui">
+            <span class="cham-quay"></span>
+            <div class="bg-than">
+              <div class="bg-hang">
+                <b id="bao-gui-chu">Đang gửi</b><span class="bg-pt" id="bao-gui-pt"></span
+                ><button class="bg-huy" id="bg-huy" type="button"> Hủy gửi </button>
+              </div>
+              <div class="bg-thanh"><i id="bao-gui-thanh"></i></div>
+              <div class="bg-phu" id="bao-gui-phu"></div>
+              <div class="bg-file" hidden="" id="bg-file">
+                <div class="bg-file-hang">
+                  <span id="bg-file-ten"></span><b id="bg-file-pt"></b>
+                </div>
+                <div class="bg-thanh bg-thanh-nho">
+                  <i id="bg-file-thanh"></i>
+                </div>
+                <div class="bg-phu" id="bg-file-phu"></div>
+              </div>
+              <div class="bg-dan">
+                Giữ màn hình mở trong khi gửi. Quay lại trang nếu quá trình bị gián đoạn.
+              </div>
+              <div class="bg-ket" hidden="" id="bg-ket"></div>
+            </div>
+          </div>
+          <div class="the gui-do" hidden="" id="gui-do"></div>
+          <div id="hang-gui"></div>
+          <div class="the meo" hidden="" id="meo-cai">
+            <b>Luôn sẵn sàng trên điện thoại</b>Thêm vào màn hình chính để mở nhanh trong lần sau.
+            <span id="meo-chi-tiet"></span>
+            <button class="nut nho" id="tat-meo">Đã hiểu</button>
+          </div>
+          <h3 class="tieu-de-ds">Video gần đây</h3>
+          <div id="ds"></div>
+          <div class="goi-y-nho giua-chu" hidden="" id="trong"> Chưa có video nào. </div>
+        </div>
+        <div class="phan" hidden="" id="p-lich">
+          <div class="the khoi-dt">
+            <div class="dau-khoi">
+              <b>Sắp đăng</b
+              ><button class="nut nho chinh" id="n-xep-het" type="button"> Xếp lịch tất cả </button>
+            </div>
+            <div id="dt-sap-dang"></div>
+          </div>
+          <div class="the khoi-dt">
+            <div class="dau-khoi"><b>Giờ vàng của từng kênh</b></div>
+            <div id="dt-gio-vang"></div>
+            <div class="goi-y-nho">
+              Đổi cách xếp lịch, tự nhập giờ: trên máy tính, tab Lịch đăng.
+            </div>
+          </div>
+        </div>
+        <div class="phan" hidden="" id="p-kich-ban">
+          <div id="khung-kb"></div>
+        </div>
+        <div class="phan" hidden="" id="p-cai-dat">
+          <div class="the khoi-dt">
+            <div class="dau-khoi">
+              <b>Hồ sơ shop</b><span class="goi-y-nho" id="cd-dong-bo"></span>
+            </div>
+            <div class="dt-hs-ds" id="cd-hs-chip"></div>
+            <label class="nhan" for="cd-ten">Tên hồ sơ</label
+            ><input class="o-nhap" id="cd-ten" maxlength="60" />
+            <label class="nhan">Tự tích sẵn các nền tảng khi đăng video mới</label>
+            <div class="chon-nt" id="cd-kenh"></div>
+            <label class="nhan" id="cd-day-du-nhan"
+              >Cài đặt đăng đầy đủ (video mới gửi lên tự dùng, sửa riêng từng video ở thẻ
+              video)</label
+            >
+            <div class="hang-nut" id="cd-day-du" style="flex-wrap: wrap; gap: 8px"></div>
+            <label class="nhan" for="cd-nganh">Ngành hàng / sản phẩm chính</label
+            ><input
+              class="o-nhap"
+              id="cd-nganh"
+              maxlength="300"
+              placeholder="Ví dụ: xe đạp, phụ kiện thể thao"
+            />
+            <label class="nhan" for="cd-ten-kenh">Tên kênh (AI xưng hô)</label
+            ><input class="o-nhap" id="cd-ten-kenh" maxlength="120" />
+            <label class="nhan" for="cd-giong">Giọng viết</label
+            ><input
+              class="o-nhap"
+              id="cd-giong"
+              maxlength="300"
+              placeholder="Ví dụ: thân thiện, ngắn gọn, rõ ràng"
+            />
+            <label class="nhan" for="cd-shop">Thông tin shop (giá, ưu đãi, liên hệ)</label
+            ><textarea class="o-nhap" id="cd-shop" maxlength="2000" rows="3"></textarea>
+            <label class="nhan" for="cd-tag">Hashtag luôn có</label
+            ><input class="o-nhap" id="cd-tag" maxlength="300" placeholder="#thuonghieu #sanpham" />
+            <label class="nhan" for="cd-cam">Điều AI không được viết</label
+            ><input class="o-nhap" id="cd-cam" maxlength="500" />
+            <button
+              class="nut chinh"
+              id="cd-luu-hs"
+              style="width: 100%; margin-top: 12px"
+              type="button"
+            >
+              Lưu hồ sơ này
+            </button>
+          </div>
+          <div class="the khoi-dt">
+            <div class="dau-khoi"><b>Cài đặt chung</b></div>
+            <label class="nhan">Sau khi AI viết xong</label>
+            <div class="doan doan-dang" id="cd-sau-ai">
+              <button data-v="dang-ngay" type="button">Đăng ngay</button
+              ><button data-v="len-lich" type="button">Theo lịch</button
+              ><button data-v="cho-duyet" type="button">Chờ duyệt</button>
+            </div>
+            <label class="nhan">Xếp lịch đăng</label>
+            <div class="doan" id="cd-lich-kieu">
+              <button data-v="gio-vang" type="button">Theo giờ vàng</button
+              ><button data-v="cach-deu" type="button">Cách đều</button>
+            </div>
+            <div class="cd-hang">
+              <label>Từ <input class="o-nhap" id="cd-gio-tu" type="time" /></label
+              ><label>đến <input class="o-nhap" id="cd-gio-den" type="time" /></label>
+            </div>
+            <div class="cd-hang">
+              <label
+                >Tối đa
+                <input
+                  class="o-nhap"
+                  id="cd-toi-da"
+                  max="20"
+                  min="1"
+                  style="width: 70px"
+                  type="number"
+                />
+                bài / ngày / kênh</label
+              >
+            </div>
+            <label class="nhan">Báo khi đăng xong</label>
+            <div class="doan" id="cd-bao">
+              <button data-v="email" type="button">Email</button
+              ><button data-v="telegram" type="button">Telegram</button
+              ><button data-v="tat" type="button">Tắt</button>
+            </div>
+            <input
+              class="o-nhap"
+              id="cd-email"
+              placeholder="Email nhận báo"
+              style="margin-top: 8px"
+              type="email"
+            />
+            <button
+              class="nut chinh"
+              id="cd-luu-chung"
+              style="width: 100%; margin-top: 12px"
+              type="button"
+            >
+              Lưu cài đặt chung
+            </button>
+            <div class="goi-y-nho" style="margin-top: 8px">
+              Sửa ở đây thì máy tính tự cập nhật ngay; sửa ở máy tính thì điện thoại thấy khi mở lại
+              tab này. Khóa AI, đăng nhập kênh: làm ở máy tính.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div class="hop-chuan-bi" hidden="" id="hop-chuan-bi">
+      <div class="hcb-the">
+        <b id="hcb-tieu-de">Đang chuẩn bị video…</b>
+        <div class="hcb-thanh"><i id="hcb-i"></i></div>
+        <div class="hcb-giay" id="hcb-giay">0 giây</div>
+        <p id="hcb-chu">Đang lấy video từ thư viện ảnh</p>
+        <p class="hcb-meo" hidden="" id="hcb-meo">
+          Mẹo lần sau nhanh hơn: Cài đặt › Camera › Định dạng › chọn Tương thích nhất; và Cài đặt ›
+          Ảnh › Tải về và giữ lại bản gốc. Hoặc dùng nút Chọn từ Tệp
+        </p>
+        <button class="nut nho" id="hcb-dong" type="button"> Đóng (đã hủy chọn) </button>
+      </div>
+    </div>
+    <script src="/web/mobile.js" type="module"></script>
+  </body>
+</html>
