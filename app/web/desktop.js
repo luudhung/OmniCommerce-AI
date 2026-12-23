@@ -1,3 +1,4 @@
+import { setMarkup } from '/web/ui-render.js';
 import {
   dangCoKiem,
   laLinkVideo,
@@ -36,6 +37,27 @@ import { gianKham } from '/web/channel-audit.js';
 import { moCauHinhKenh, veCauHinhTrong } from '/web/channel-settings.js';
 
 import { showInbox, flushInbox, inboxProfile } from '/web/inbox-host.js';
+let exiting = false;
+window.ldhRequestExit = async () => {
+  if (exiting) return;
+  exiting = true;
+  const button = document.getElementById('app-exit');
+  if (!window.chrome?.webview?.postMessage) {
+    exiting = false;
+    thongBao('Mở ứng dụng Windows bằng file start để dùng nút Thoát.', true);
+    return;
+  }
+  if (button) {
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+    button.querySelector('span').textContent = 'Đang thoát…';
+  }
+  try {
+    await Promise.race([flushInbox(), new Promise((resolve) => setTimeout(resolve, 2500))]);
+  } catch {}
+  window.chrome.webview.postMessage({ type: 'ldh-exit-ready' });
+};
+document.getElementById('app-exit')?.addEventListener('click', () => window.ldhRequestExit());
 
 const API = '/api/pc/';
 async function goi(duong, body) {
@@ -217,7 +239,7 @@ function veMenuHoSo() {
       })
       .join('') +
     '<button type="button" class="hs-them" data-hs-them>＋ Tạo hồ sơ shop mới</button>';
-  if ($('#hs-menu').innerHTML !== html) $('#hs-menu').innerHTML = html;
+  setMarkup($('#hs-menu'), html);
 }
 function moMenuHoSo(mo) {
   const m = $('#hs-menu');
@@ -479,9 +501,9 @@ function veThe(t, job) {
       job.noi_dung &&
       !['dang-tai', 'cho-xu-ly', 'dang-xu-ly', 'dang-dang'].includes(job.trang_thai)
     )
-      h += `<div class="hang-nut nut-viet-phan" style="gap:4px;align-items:center"><span class="goi-y-nho" style="font-size:11px">✨ AI viết lại:</span><button class="nut nho" data-v="ai-phan" data-phan="tieu_de" title="Chỉ viết lại tiêu đề">Tiêu đề</button><button class="nut nho" data-v="ai-phan" data-phan="mo_ta" title="Chỉ viết lại mô tả">Mô tả</button><button class="nut nho" data-v="ai-phan" data-phan="hashtag" title="Chỉ viết lại hashtag">Hashtag</button></div>`;
-    if (!job.ai_loi && job.ghi_chu_ai)
-      h += `<div class="ghi-huy" style="color:#a16207">${esc(job.ghi_chu_ai)} <button class="nut nho" data-v="ai-lai" style="padding:1px 8px;margin-left:4px">✨ Viết lại</button>${job.dang_nhap_ai ? ` <button class="nut nho chinh" data-v="dang-nhap-ai" style="padding:1px 8px;margin-left:4px">🔑 Đăng nhập AI</button>` : ''}</div>`;
+      h += `<div class="hang-nut nut-viet-phan" style="gap:4px;align-items:center"><span class="goi-y-nho" style="font-size:11px">Viết lại bằng AI:</span><button class="nut nho" data-v="ai-phan" data-phan="tieu_de" title="Chỉ viết lại tiêu đề">Tiêu đề</button><button class="nut nho" data-v="ai-phan" data-phan="mo_ta" title="Chỉ viết lại mô tả">Mô tả</button><button class="nut nho" data-v="ai-phan" data-phan="hashtag" title="Chỉ viết lại hashtag">Hashtag</button></div>`;
+    if (!job.ai_loi && job.ghi_chu_ai && job.nguon_ai !== 'mau')
+      h += `<div class="ghi-huy" style="color:#a16207">${esc(job.ghi_chu_ai)} <button class="nut nho" data-v="ai-lai" style="padding:1px 8px;margin-left:4px">✨ Viết lại</button>${job.dang_nhap_ai ? ` <button class="nut nho chinh" data-v="dang-nhap-ai" style="padding:1px 8px;margin-left:4px">Thiết lập AI</button>` : ''}</div>`;
     if (job.ai_loi)
       h += `<div class="loi-gon" title="${esc(job.ai_loi)}"><button class="nut nho chinh" data-v="ai-lai" style="margin-right:6px;padding:2px 10px">✨ Viết lại</button>AI chưa viết được: ${esc(String(job.ai_loi).slice(0, 160))}</div>`;
     const loi0 =
@@ -512,7 +534,7 @@ function veThe(t, job) {
       const kg = job.khan_gia || {};
       const gvk = job.gio_vang_kenh;
       const d = kg.diem_viral || 0;
-      const mau = d >= 8 ? '#16c784' : d >= 5 ? '#f5a524' : '#ff4d4f';
+      const mau = '#526a45';
       const key = (
         kg.key_vang && kg.key_vang.length
           ? kg.key_vang
@@ -527,46 +549,48 @@ function veThe(t, job) {
       const o = (nhan, gt, them = '') =>
         gt ? `<div class="ts-o"><span>${nhan}</span><b>${gt}</b>${them}</div>` : '';
       let p =
-        `<div class="ts-dau"><span class="ts-nao">🧠</span> AI PHÂN TÍCH <span class="ts-song"><i></i><i></i><i></i><i></i><i></i></span><i class="ts-cham"></i>` +
+        `<div class="ts-dau"><span class="ts-panel-title">Phân tích nội dung</span><span class="ts-panel-state">${job.khan_gia ? 'Đã phân tích' : 'Chưa phân tích'}</span>` +
         (d
           ? `<span class="ts-viral"><span>Điểm viral</span><b style="color:${mau}"><span class="ts-dem" data-den="${d}">${d}</span><small>/10</small></b><span class="ts-thanh"><i style="width:${d * 10}%;background:${mau}"></i></span></span>`
           : '') +
         '</div>';
       // Key vàng: hiện 3, bấm "+" xổ thêm 3 nữa
       if (key.length)
-        p += `<div class="ts-key"><span>🔑 Key vàng</span>${key.map((k, i) => `<em${i >= 3 ? ' class="ts-an"' : ''}>${esc(k)}</em>`).join('')}${key.length > 3 ? `<button type="button" class="ts-them-key" title="Xem thêm key vàng">+${key.length - 3}</button>` : ''}</div>`;
+        p += `<div class="ts-key"><span>Từ khóa</span>${key.map((k, i) => `<em${i >= 3 ? ' class="ts-an"' : ''}>${esc(k)}</em>`).join('')}${key.length > 3 ? `<button type="button" class="ts-them-key" title="Xem thêm từ khóa">+${key.length - 3}</button>` : ''}</div>`;
       p +=
         '<div class="ts-luoi">' +
         o(
-          '🏷️ Ngành',
+          'Ngành hàng',
           esc(kg.nganh_hang || (job.so_bo?.nganh ? job.so_bo.nganh + ' (đoán sơ bộ)' : '')),
         ) +
-        o('🎯 Khách', esc(kg.chan_dung || '')) +
-        o('👤 Độ tuổi', esc(kg.tuoi || '')) +
-        o('⏰ Giờ vàng video', esc(kg.gio_vang || '')) +
+        o('Khách hàng', esc(kg.chan_dung || '')) +
+        o('Độ tuổi', esc(kg.tuoi || '')) +
+        o('Giờ đăng gợi ý', esc(kg.gio_vang || '')) +
         (gvk?.gio?.length
-          ? o(`📈 Giờ vàng kênh${gvk.nguon === 'kenh' ? '' : ' (chung)'}`, esc(gvk.gio.join(' · ')))
+          ? o(
+              `Giờ hoạt động của kênh${gvk.nguon === 'kenh' ? '' : ' (chung)'}`,
+              esc(gvk.gio.join(' · ')),
+            )
           : '') +
         (kg.gioi_tinh
           ? nam === null
-            ? o('⚧ Giới tính', esc(kg.gioi_tinh))
+            ? o('Giới tính', esc(kg.gioi_tinh))
             : o(
-                '⚧ Giới tính',
+                'Giới tính',
                 `Nam ${nam}% · Nữ ${100 - nam}%`,
                 `<div class="ts-gt"><i style="width:${nam}%"></i></div>`,
               )
           : '') +
         '</div>';
       if (!job.khan_gia && job.nguon_ai === 'mau')
-        p += `<div class="goi-y-nho" style="margin:6px 0">AI chưa phân tích: đăng nhập AI để có điểm viral, ngành, khách, độ tuổi, giới tính.</div>${job.dang_nhap_ai ? `<button class="nut nho chinh ts-nut" data-v="dang-nhap-ai">🔑 Đăng nhập AI</button> ` : ''}<button class="nut nho ts-nut" data-v="phan-tich">⚡ Phân tích bằng AI</button>`;
+        p += `<p class="ts-panel-note">Nội dung đang dùng mẫu. Kết nối AI để nhận phân tích và gợi ý cho video.</p><button class="nut nho chinh ts-nut" data-v="${job.dang_nhap_ai ? 'dang-nhap-ai' : 'phan-tich'}">${job.dang_nhap_ai ? 'Thiết lập AI' : 'Phân tích video'}</button>`;
       else if (!job.khan_gia)
-        p += `<button class="nut nho chinh ts-nut" data-v="phan-tich">⚡ AI phân tích sâu video này</button>`;
-      else
-        p += `<button class="ts-doi-thu" data-v="doi-thu">🔥 Xem 10 video viral cùng ngành</button>`;
-      h = `<div class="gon-2cot"><div class="gon-trai">${h}</div><div class="thong-so led" title="${esc(kg.ly_do_viral || '')}"><div class="ts-trong">${p}</div></div></div>`;
+        p += `<button class="nut nho chinh ts-nut" data-v="phan-tich">Phân tích video</button>`;
+      else p += `<button class="ts-doi-thu" data-v="doi-thu">Tham khảo video cùng ngành</button>`;
+      h = `<div class="gon-2cot"><div class="gon-trai">${h}</div><aside class="thong-so content-insights" aria-label="Phân tích nội dung video" title="${esc(kg.ly_do_viral || '')}"><div class="ts-trong">${p}</div></aside></div>`;
     }
     t.tomTat.innerHTML = h;
-    for (const s of t.tomTat.querySelectorAll('.ts-dem')) demLen(s, Number(s.dataset.den) || 0);
+    for (const s of t.tomTat.querySelectorAll('.ts-dem')) s.textContent = s.dataset.den;
     canBia(t);
     return;
   }
@@ -865,16 +889,6 @@ $('#n-loat').addEventListener('click', async (e) => {
 
 // Mở / thu thẻ video: xổ ra mượt (~0,3 giây), đưa video ra giữa màn hình; thu lại thì cuộn về chỗ cũ
 const MUOT = 'cubic-bezier(.2,.8,.2,1)';
-// Số chạy từ 0 lên (cảm giác AI vừa tính xong)
-function demLen(el, den) {
-  const bd = performance.now();
-  const buoc = (n) => {
-    const p = Math.min(1, (n - bd) / 900);
-    el.textContent = Math.round(den * (1 - (1 - p) ** 3));
-    if (p < 1) requestAnimationFrame(buoc);
-  };
-  requestAnimationFrame(buoc);
-}
 // Bảng 10 video viral cùng ngành (tìm theo key vàng)
 async function moDoiThu(job, lamMoi = false) {
   let hop = $('#hop-doi-thu');
@@ -3209,7 +3223,7 @@ function veTrangChu(lamMoiLich) {
   const gv = gioVangTiep();
   const ai =
     TT.ai_dang_dung === 'mau'
-      ? '<span class="tc-do">AI đang bận</span>'
+      ? '<span class="tc-xanh">Chế độ nội dung mẫu</span>'
       : `<span class="tc-xanh">● ${esc(tenAi(TT.ten_ai || TT.ai_dang_dung))} đang trực</span>`;
   const kn = (hs?.kenh || []).filter((k) => k.ket_noi).length;
   const canDn = (TT.kenh_can_dn || []).filter((k) => k.ho_so === hs?.id);
@@ -3268,7 +3282,7 @@ function veTrangChu(lamMoiLich) {
     })()}
     ${gv && s.cho ? `<button type="button" class="nut nho chinh tc-hen-gv" data-tc-hen-gv>🗓 Hẹn ${s.cho} video chờ đăng vào giờ vàng</button>` : ''}
     <div class="tc-chao-chan">${esc(TT.ten_san_pham || 'LUU DINH HUNG')}</div>`;
-  if (!$('#tc-ten-o') && $('#tc-chao').innerHTML !== chao) $('#tc-chao').innerHTML = chao;
+  if (!$('#tc-ten-o')) setMarkup($('#tc-chao'), chao);
   veQrTc();
   $('#tc-qr-het').textContent =
     `Mã tự đổi sau ${Math.max(0, Math.round((TT.ma_het - Date.now()) / 60000))} phút`;
@@ -3307,7 +3321,7 @@ function veTrangChu(lamMoiLich) {
       'loi',
       s.loi ? 'do' : 'xam',
     );
-  if ($('#tc-so').innerHTML !== soHtml) $('#tc-so').innerHTML = soHtml;
+  setMarkup($('#tc-so'), soHtml);
 
   // Đang đăng lên kênh (giống thẻ ở tab Video: viên bấm được, ✕ hủy, ⟳ đăng lại) + nút mở Trung tâm chỉ huy
   const dangLen = (DS || []).filter(
@@ -3329,8 +3343,7 @@ function veTrangChu(lamMoiLich) {
           `<div class="tc-dl-dong"><div class="tc-dl-ten">${esc(j.noi_dung?.tieu_de || j.ten || j.ten_goc || '')}</div><div class="dong-tt">${nhanTrangThai(j, true)}</div><div class="chips">${chipNt(j, true)}</div></div>`,
       )
       .join('');
-  if ($('#tc-dang-len').innerHTML !== dlHtml && !$('#menu-nt'))
-    $('#tc-dang-len').innerHTML = dlHtml;
+  if (!$('#menu-nt')) setMarkup($('#tc-dang-len'), dlHtml);
 
   // dây chuyền AI: nhận → AI làm → chờ đăng → hẹn → đã đăng
   const buoc = [
@@ -3355,7 +3368,7 @@ function veTrangChu(lamMoiLich) {
           `${i ? '<div class="tc-mui"><i></i></div>' : ''}<button type="button" class="tc-buoc${n && i < 2 ? ' chay' : ''}" data-tc-loc="${loc}" title="Bấm để xem chi tiết"><span>${ic}</span><div><b>${n}</b><small>${ten}</small></div></button>`,
       )
       .join('');
-  if ($('#tc-day').innerHTML !== day) $('#tc-day').innerHTML = day;
+  setMarkup($('#tc-day'), day);
 
   const dangTai = s.ds.filter(
     (j) => j.trang_thai === 'dang-tai' || DANG_XU_LY.includes(j.trang_thai),
@@ -3373,7 +3386,7 @@ function veTrangChu(lamMoiLich) {
           `<div class="tc-tien" data-tc-viec="${esc(j.id)}" title="Bấm để xem chi tiết"><span>${esc(j.ten || j.ten_goc || '')}</span><em>${esc(j.buoc || (j.trang_thai === 'dang-tai' ? 'Đang nhận file' : 'AI đang làm'))}</em><i style="width:${Math.round((j.tien_do || 0) * 100)}%"></i></div>`,
       )
       .join('');
-  if (tt.innerHTML !== ttHtml) tt.innerHTML = ttHtml;
+  setMarkup(tt, ttHtml);
 
   // kênh
   const tuanKenh = new Map();
@@ -3406,7 +3419,7 @@ function veTrangChu(lamMoiLich) {
     '<div class="goi-y-nho">Chưa có kênh. <a href="#cai-dat" data-mo-cai-dat>Thêm kênh</a></div>';
 
   const bieu = veBieu7(s);
-  if ($('#tc-bieu').innerHTML !== bieu) $('#tc-bieu').innerHTML = bieu;
+  setMarkup($('#tc-bieu'), bieu);
 
   const vua =
     s.dang
@@ -3417,7 +3430,7 @@ function veTrangChu(lamMoiLich) {
       )
       .join('') ||
     '<div class="tc-trong">Chưa có video nào được đăng. Kéo video vào ô phía trên để bắt đầu.</div>';
-  if ($('#tc-vua').innerHTML !== vua) $('#tc-vua').innerHTML = vua;
+  setMarkup($('#tc-vua'), vua);
   veTopTc(s);
   veDeXuatTc(s);
   doiVtab();
@@ -3435,7 +3448,7 @@ function veTrangChu(lamMoiLich) {
       )
       .join('') ||
     '<div class="tc-trong">Chưa có video hẹn giờ. Bấm "Đăng tự động" để AI xếp vào giờ vàng.</div>';
-  if ($('#tc-sap').innerHTML !== sap) $('#tc-sap').innerHTML = sap;
+  setMarkup($('#tc-sap'), sap);
 
   const m = MEO[meoSo % MEO.length];
   const meo = `<b>${m[0]}</b><p>${m[1]}</p>`;
@@ -3456,7 +3469,7 @@ function veTrangChu(lamMoiLich) {
       : '') +
     `<div class="tc-meo-dong">${meo}</div></div>`;
   const kenhDu = kenhHtml + loMeo;
-  if ($('#tc-kenh').innerHTML !== kenhDu) $('#tc-kenh').innerHTML = kenhDu;
+  setMarkup($('#tc-kenh'), kenhDu);
   datNhipMeo();
 }
 let dxMo = false;
@@ -4276,11 +4289,11 @@ function veTopTc(s) {
       })
       .join('') ||
     `<div class="tc-trong">${co.length ? 'Chưa có video nào trong khoảng này.' : 'Phần mềm tự đọc lượt xem video đã đăng (TikTok, YouTube, Facebook) vài phút sau khi đăng, có số là hiện ở đây.'}</div>`;
-  if ($('#tc-top').innerHTML !== html) $('#tc-top').innerHTML = html;
+  setMarkup($('#tc-top'), html);
   const chan = localStorage.getItem('ldhTatPhao')
     ? '🎉 Đã tắt chúc mừng vượt mốc · <a href="#" id="tc-bat-phao">Bật lại</a>'
     : '';
-  if ($('#tc-top-chan').innerHTML !== chan) $('#tc-top-chan').innerHTML = chan;
+  setMarkup($('#tc-top-chan'), chan);
 }
 $('#tc-top-chon')?.addEventListener('click', (e) => {
   const b = e.target.closest('[data-top]');
@@ -4465,7 +4478,7 @@ function veGoiYHtml() {
         ? `<div ${GY.tab === d.kich_ban.length ? '' : 'hidden'}><div class="gy-hm-dau">Hook mở đầu mẫu · bấm để chép</div><div class="gy-hm">${d.hook_mau.map((h, i) => `<button type="button" data-gy-hook="${i}" title="Bấm để chép">${esc(h)}</button>`).join('')}</div></div>`
         : '');
   }
-  if (el.innerHTML !== html) el.innerHTML = html;
+  setMarkup(el, html);
 }
 async function chepTc(chu, bao) {
   try {
@@ -4543,7 +4556,7 @@ function veDeXuatTc(s) {
       )
       .join('') ||
     '<div class="tc-trong">Chưa có video nào đang được đề xuất (lượt xem chưa tăng trong 24 giờ qua). Phần mềm tự đọc lượt xem vài lần mỗi ngày.</div>';
-  if ($('#tc-dx').innerHTML !== html) $('#tc-dx').innerHTML = html;
+  setMarkup($('#tc-dx'), html);
 }
 // ---------- 🩺 Khám kênh: thẻ gọn trang chủ + trang chi tiết ----------
 var KK = { hs: '', d: null, luc: 0, dang: false, loi: '' };
@@ -4626,7 +4639,7 @@ function veKhamHtml() {
             )}</ol>${lk.length > 3 ? `<a href="#" class="goi-y-nho" data-kk-mo>+${lk.length - 3} lời khuyên nữa ›</a>` : ''}`
         : '<div class="tc-trong">Đang viết lời khuyên…</div>');
   }
-  if (el.innerHTML !== html) el.innerHTML = html;
+  setMarkup(el, html);
 }
 // Khám kênh cũ (cửa sổ nổi) đã gộp vào tab 🩺 Khám kênh
 function moKham() {
@@ -4716,19 +4729,18 @@ $('#tc-kk')?.addEventListener('click', (e) => {
   }
 });
 
-// Thẻ gọn: ảnh bìa cao đúng bằng khung "AI phân tích" (tỉ lệ 9:16), thẻ không thừa khoảng trống.
-// Theo dõi cỡ khung bằng ResizeObserver: chạy cả khi tab Video đang ẩn rồi mới mở, hay đổi cỡ cửa sổ.
+// Poster sizing follows the responsive card layout, independently of analysis content.
 function canBia(t) {
   const ts = t.goc.classList.contains('gon') ? t.tomTat.querySelector('.thong-so') : null;
   if (!t.ro) t.ro = new ResizeObserver(() => datBia(t));
   t.ro.disconnect();
-  if (ts) t.ro.observe(ts);
+  if (ts && !ts.classList.contains('content-insights')) t.ro.observe(ts);
   datBia(t);
 }
 function datBia(t) {
   const ts = t.goc.classList.contains('gon') ? t.tomTat.querySelector('.thong-so') : null;
   const h = ts ? Math.round(ts.getBoundingClientRect().height) : 0;
-  if (!ts) {
+  if (!ts || ts.classList.contains('content-insights')) {
     t.bia.style.height = t.bia.style.width = '';
     t.goc.style.removeProperty('--rong-bia');
     return;

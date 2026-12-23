@@ -1,11 +1,15 @@
-# Thiết kế giao diện
+# Interface design
 
-Tên: LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO.
-Font: FZ Poppins Regular, Medium, SemiBold, Bold, được tải cục bộ.
-Màu chính: #222820; nền ngà #F6F6F2; bề mặt trắng; sắc xanh lá nhạt dùng cho trạng thái và lựa chọn.
-Điều hướng bên trái trên desktop, gọn thành biểu tượng trên tablet và thành thanh dưới trên màn hình nhỏ.
+Product name: LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO.
 
-Trang điện thoại dùng cùng font, nền và màu nút với máy tính. Thanh điều hướng bốn mục đặt dưới màn hình, chừa khoảng an toàn cho iPhone. Nút chọn video, quay camera và chọn từ Tệp có vùng chạm tối thiểu 44 px; giữ bộ chọn file gốc của trình duyệt. Hộp chọn hồ sơ, kênh, cách đăng và bảng tiến trình tải lên dùng cùng hệ thống màu. Các trường nhập dùng cỡ chữ 16 px để tránh Safari tự phóng to.
+The interface uses local FZ Poppins fonts, warm ivory backgrounds, white surfaces, charcoal text and muted greens. Primary text is #222820 and the main background is #F6F6F2. Rights to redistribute the supplied fonts must be confirmed separately.
 
-Tham khảo phong cách [Hanoi Bike Shop](https://hanoibikeshop.vn/) và các nguyên tắc về phân cấp chữ, tính dễ đọc, bố cục thích ứng trong [Apple Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [Apple Layout](https://developer.apple.com/design/human-interface-guidelines/layout).
-Không sao chép nội dung hoặc hình sản phẩm từ website.
+Desktop navigation sits on the left, becomes compact on tablets and moves to a bottom bar on narrow screens. Content uses flexible columns with zero minimum width so the video library can occupy the entire workspace. Video posters keep a stable aspect ratio independently of the analysis panel.
+
+Content insights use static status labels and keyword chips. Do not reintroduce flashing LED borders, animated fake scores or decorative waveforms. Browser automation and AI assistance are different states and should be labeled accurately. Template content must not be presented as a completed AI analysis.
+
+The phone companion uses the same typography, surfaces and button colors. Navigation respects safe areas; primary touch targets are at least 44 pixels high. Keep native file selection and use 16-pixel input text to avoid unwanted iOS zoom.
+
+English and Vietnamese share the same layout. Preserve keyboard focus during refresh, wrap long labels and keep user content separate from interface translations. Verify at desktop, tablet and phone widths; a desktop preview does not replace testing on physical devices.
+
+Visual references: [Hanoi Bike Shop](https://hanoibikeshop.vn/), [Apple Typography](https://developer.apple.com/design/human-interface-guidelines/typography) and [Apple Layout](https://developer.apple.com/design/human-interface-guidelines/layout). Product photos and site content are not copied from the reference website.

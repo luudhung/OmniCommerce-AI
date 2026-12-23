@@ -12,6 +12,10 @@ foreach ($file in $scripts) {
 & "$root\node\node.exe" "$root\app\scripts\check-source.mjs"
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($SmokeTest) {
+    & "$root\node\node.exe" "$root\app\scripts\i18n-test.mjs"
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & "$root\node\node.exe" "$root\app\scripts\shutdown-test.mjs"
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & "$root\node\node.exe" "$root\app\scripts\desktop-browser-test.mjs"
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & "$root\node\node.exe" "$root\app\scripts\inbox-test.mjs"

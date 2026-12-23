@@ -1765,3 +1765,5 @@ document.addEventListener('click', async (e) => {
   }
 });
 setTimeout(veGuiDo, 1200); // còn file gửi dở từ lần trước (trang bị tải lại): hỏi gửi tiếp
+// Keep native confirmation dialogs in the selected interface language.
+const confirm = (message) => window.confirm(window.LDH_I18N?.t(message) ?? message);

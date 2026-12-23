@@ -1,0 +1,51 @@
+.language-picker {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+.language-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.language-picker select {
+  font: inherit;
+  font-size: 11px;
+  color: #34432e;
+  background: #fff;
+  border: 1px solid #dce1d6;
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 36px;
+  max-width: 110px;
+  cursor: pointer;
+}
+.language-picker select:focus {
+  box-shadow: none;
+}
+.language-picker select:focus-visible {
+  outline: 2px solid #526a45;
+  outline-offset: 3px;
+}
+.mobile-app .dau-dt {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mobile-app .language-picker {
+  margin-left: auto;
+}
+@media (max-width: 700px) {
+  .dau-phai .language-picker select {
+    width: 85px;
+    padding: 7px 4px;
+    font-size: 10px;
+  }
+  .mobile-app .language-picker select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+}

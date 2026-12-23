@@ -28,18 +28,21 @@ internal static class Program
 	private static int Main(string[] args)
 	{
 		bool flag = false;
+		bool exit = false;
 		foreach (string a in args)
 		{
+			if(string.Equals(a,"--exit",StringComparison.OrdinalIgnoreCase))exit=true;
 			if (string.Equals(a, "--no-open", StringComparison.OrdinalIgnoreCase))
 			{
 				flag = true;
 			}
 		}
+		if(exit)return Processes.BaoSuKien(AppConstants.SK_THOAT) ? 0 : 2;
 		bool createdNew;
-		using Mutex mutex = new Mutex(initiallyOwned: true, "Local\\LuuDinhHungVideo.LauncherContext", out createdNew);
+		using Mutex mutex = new Mutex(initiallyOwned: true, AppConstants.MUTEX, out createdNew);
 		if (!createdNew)
 		{
-			if (!flag && !Processes.BaoSuKien("Local\\LuuDinhHungVideo.Mo"))
+			if (!flag && !Processes.BaoSuKien(AppConstants.SK_MO))
 			{
 				LauncherContext.MoTrinhDuyet(LauncherContext.DocCong(AppConstants.ThuMucDuLieu));
 			}
@@ -59,7 +62,7 @@ internal static class Program
 			string text2 = Path.Combine(directoryName, "app");
 			if (!File.Exists(text) || !File.Exists(Path.Combine(text2, "server.mjs")))
 			{
-				MessageBox.Show("Thiếu file của phần mềm (node\\node.exe hoặc app\\server.mjs).\n\nHãy cài lại LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO.", "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Hand);
+				MessageBox.Show(AppLanguage.T("Thiếu file của phần mềm (node\\node.exe hoặc app\\server.mjs).\n\nHãy cài lại LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO."), "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Hand);
 				return 1;
 			}
 			Application.Run(new LauncherContext(directoryName, text, text2, flag));

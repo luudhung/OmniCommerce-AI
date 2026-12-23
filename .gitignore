@@ -1,6 +1,8 @@
 # Personal settings, credentials and videos
 /data/
+/data-*/
 /videos/
+/videos-*/
 /app/data/
 /app/videos/
 /app/node_modules/
@@ -10,6 +12,11 @@
 **/bi-mat.json
 **/thiet-bi.json
 **/trinh-duyet/
+**/channel-browser/
+**/webview2/
+**/nhat-ky*.txt
+**/cai-dat.json
+/app/config.local.json
 *.pem
 *.key
 *.pfx

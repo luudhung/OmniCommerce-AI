@@ -1,5 +1,5 @@
 // 🩺 Tab Khám kênh: nút Khám ngay + màn quét từng bước, điểm sức khỏe, soát vi phạm tô đỏ, từ khóa, biểu đồ, nguy cơ, đề xuất.
-// Số liệu đều do máy chủ đọc thật; chưa có thì ghi "đang thu thập". Bản miễn phí: máy chủ chỉ gửi điểm + 3 lỗi đầu.
+// Channel metrics are collected by the server; unavailable metrics are labeled as collecting.
 import { $, esc, thongBao, chep } from '/web/shared.js';
 
 const TEN_NHOM = {

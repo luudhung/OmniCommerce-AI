@@ -1,14 +1,25 @@
-# Phát triển
+# Development
 
-Mã máy chủ nằm ở `app/server.mjs`, mô-đun nghiệp vụ ở `app/src/`, giao diện ở `app/web/`.
-`desktop.html`, `desktop.js`, `desktop.css` là giao diện máy tính; `mobile.*` là giao diện điện thoại; `shared.*` dùng chung. `theme.css` thống nhất màu sắc, font, bố cục và responsive.
+Use [installation](INSTALL.md) to restore tools. Server code is in `app/server.mjs` and `app/src/`; interfaces are in `app/web/`. The C# Windows host lives in `desktop/`.
 
-Chạy `check.cmd -SmokeTest` sau khi sửa nghiệp vụ hoặc đường dẫn. Kiểm thử dùng dữ liệu và video tổng hợp trong thư mục tạm hệ thống, tự dọn khi kết thúc. `format.cmd -Check` kiểm tra định dạng.
-Build C# bằng `build-desktop.cmd`: kết quả ở `desktop/build/`, không rải EXE/DLL ra thư mục chính. WebView2 nằm trong `tooling/webview2/`, compiler trong `tooling/roslyn/`.
+Run `check.cmd -SmokeTest` after functional changes, `format.cmd -Check` for app formatting and `build-desktop.cmd` after C# changes. Tests use temporary data and synthetic media, without real accounts or publishing. Build output stays under `desktop/build/`.
 
-Biến môi trường: `LDH_DATA_DIR`, `LDH_VIDEO_DIR`, `LDH_PORT`. `start.cmd` mở bản cài Windows khi có sẵn, dùng đúng dữ liệu cá nhân của bộ chạy. Dùng `start.cmd -Source` hoặc các biến môi trường trên để chạy mã nguồn với `data/`, `videos/` của dự án. Hai thư mục dữ liệu này tách biệt; không tự sao chép phiên đăng nhập qua lại.
-Không commit dữ liệu, khóa API, cookie trình duyệt hoặc video. Giữ giấy phép của thư viện và công cụ bên thứ ba.
+Use `LDH_DATA_DIR`, `LDH_VIDEO_DIR` and `LDH_PORT` for isolated development. `start.cmd` prefers an existing installed copy; `start.cmd -Source` runs Node with project data and no native chat host. These data locations are separate; do not copy sessions automatically between them.
 
-Chat tích hợp dùng DesktopBrowserHost (WebView2) trong MainWindow. ProfileName channel-<kid> dùng chung cho chat, login và automation; mỗi kid có cookie/storage riêng. Máy chủ Node và bộ chạy trao đổi lệnh trên HTTP loopback hiện có, xác thực bằng token ngẫu nhiên chỉ truyền cho tiến trình con qua LDH_DESKTOP_TOKEN. Không có cổng Inbox hay cổng CDP mới. Chạy bằng Node riêng không có host: chat yêu cầu mở ứng dụng Windows. Kiểm thử transport nằm trong desktop-browser-test.mjs; không dùng tài khoản thật trong bộ kiểm thử.
+## Localization and rendering
 
-Chat trong vùng nội dung: inbox-live.js phát vị trí khung cho inbox-host.js qua postMessage cùng origin/source. MainWindow chỉ nhận WebMessage từ trang localhost tin cậy; DesktopBrowserHost ràng buộc bounds vào client rectangle và target hợp lệ. Chat native không che thanh điều hướng; khi đổi tab, mở dialog hoặc chọn shop, khung native ẩn và phiên được giữ. Trang mạng xã hội tắt IsWebMessageEnabled, không được điều khiển host. Bộ chạy báo khả năng qua X-LDH-Inline; UI cũ/mới không tương thích sẽ yêu cầu nạp lại thay vì mở toàn màn hình.
+Vietnamese source labels map to English in `app/web/locales/en.json`. `i18n.js` applies labels, placeholders, accessible names and dynamic statuses while preserving field values and user content. Mark user-authored containers `data-no-i18n`. Test both languages and use narrow viewports; English labels can require more space.
+
+Use `setMarkup` from `ui-render.js` for periodically refreshed sections. Comparing untranslated source markup against translated `innerHTML` would rebuild unchanged controls and lose focus. The localization test covers dynamic updates, language switching, cross-view storage events, form values and control identity.
+
+The trusted main page sends only the selected language to the native host. `AppLanguage` persists it in local app data for tray menus and native messages. Third-party chat pages do not receive the workspace bridge.
+
+## Embedded chat
+
+`DesktopBrowserHost` uses WebView2 in `MainWindow`. Each `channel-<kid>` profile is shared by chat, channel sign-in and publishing automation, while different channels remain isolated. Node and the host exchange commands over the existing loopback service with a per-process token passed as `LDH_DESKTOP_TOKEN`; there is no separate Inbox service or new chat port.
+
+`inbox-live.js` reports its chat rectangle through same-origin messages to `inbox-host.js`. The native host accepts messages only from the trusted local workspace, clamps chat bounds to its client rectangle and validates targets. Navigation, dialogs and shop switching hide the native chat surface while preserving its session. Third-party pages have web messaging disabled. Capability mismatches request a reload rather than covering the workspace with an old full-screen chat view.
+
+The smoke suite covers bridge authentication, scope, close, timeout and request guards. It does not test compatibility with every third-party page. Review native bounds, shop isolation and session handling when changing this integration.
+
+Never commit personal data, credentials, logs or signed-in browser profiles. `app/config.local.json` provides ignored private configuration overrides. Preserve licenses and notices for third-party assets and tools.

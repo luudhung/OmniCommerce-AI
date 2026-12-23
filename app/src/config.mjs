@@ -35,7 +35,7 @@ export function tronSau(goc, them) {
   return out;
 }
 
-// ---------- Cấu hình của người bán (đóng kèm bản cài): app nền tảng, khóa công khai bản quyền ----------
+// ---------- Public platform configuration with ignored local overrides ----------
 const FILE_BAN = path.join(GOC, 'config.json');
 const BAN_MAC_DINH = {
   ten_san_pham: 'LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO',
@@ -60,7 +60,10 @@ const BAN_MAC_DINH = {
   shopee: { partner_id: '', partner_key: '', sandbox: false, chuyen_tiep: '' },
 };
 export function banCfg() {
-  return tronSau(BAN_MAC_DINH, docJson(FILE_BAN, {}));
+  return tronSau(
+    tronSau(BAN_MAC_DINH, docJson(FILE_BAN, {})),
+    docJson(path.join(GOC, 'config.local.json'), {}),
+  );
 }
 
 // ---------- Cài đặt của người dùng ----------

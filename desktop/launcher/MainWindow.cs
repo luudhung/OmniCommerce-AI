@@ -43,6 +43,34 @@ internal class MainWindow : Form
 	private int goc0;
 	private bool initialized;
 	private DesktopBrowserHost browserHost;
+	private bool exitRequested, exitFinished, allowClose;
+	internal static Action ExitRequested;
+	internal static void CloseForExit()
+	{
+		var window=dangMo;
+		if(window==null || window.IsDisposed)return;
+		window.allowClose=true;
+		window.quay.Stop();
+		window.browserHost?.Dispose();window.browserHost=null;
+		window.Close();window.Dispose();
+	}
+	private async Task RequestExit()
+	{
+		if(exitRequested)return;exitRequested=true;
+		try {
+			if(web.CoreWebView2!=null){
+				var start=web.CoreWebView2.ExecuteScriptAsync("window.ldhRequestExit ? (window.ldhRequestExit(), true) : false");
+				if(await Task.WhenAny(start,Task.Delay(1000))==start && await start=="false"){FinishExit();return;}
+				await Task.Delay(3500);
+			}
+		}catch(Exception){}
+		FinishExit();
+	}
+	private void FinishExit()
+	{
+		if(exitFinished)return;exitFinished=true;
+		if(ExitRequested!=null)ExitRequested();else Application.Exit();
+	}
 
 	private static readonly HashSet<string> GIU = new HashSet<string> { "cut", "copy", "paste", "pasteAndMatchStyle", "selectAll", "undo", "redo", "emoji" };
 
@@ -146,7 +174,7 @@ internal class MainWindow : Form
 			LuuViTri();
 		};
 		base.FormClosing += (s,e) => {
-			if (e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; Hide(); }
+			if (!allowClose && e.CloseReason == CloseReason.UserClosing) { e.Cancel = true; _ = RequestExit(); }
 		};
 		base.FormClosed += delegate
 		{
@@ -194,7 +222,7 @@ internal class MainWindow : Form
 		stringFormat.Alignment = StringAlignment.Center;
 		StringFormat format = stringFormat;
 		graphics.DrawString("LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", font, brush, num, num2 + num3 + Px(18), format);
-		graphics.DrawString("Đang khởi động...", font2, brush2, num, num2 + num3 + Px(50), format);
+		graphics.DrawString(AppLanguage.T("Đang khởi động..."), font2, brush2, num, num2 + num3 + Px(50), format);
 	}
 
 	private static void Ghi(string s)
@@ -292,7 +320,7 @@ internal class MainWindow : Form
 		{
 			string hoSo = Path.Combine(AppConstants.ThuMucDuLieu, "webview2");
 			Directory.CreateDirectory(hoSo);
-			CoreWebView2EnvironmentOptions opt = new CoreWebView2EnvironmentOptions("--disable-features=Translate,msEdgeTranslate", "vi");
+			CoreWebView2EnvironmentOptions opt = new CoreWebView2EnvironmentOptions("--disable-features=Translate,msEdgeTranslate", AppLanguage.English ? "en" : "vi");
 			CoreWebView2Environment env = await CoreWebView2Environment.CreateAsync(null, hoSo, opt);
 			await web.EnsureCoreWebView2Async(env);
 			browserHost = new DesktopBrowserHost(this, () => { web.BringToFront(); web.Focus(); });
@@ -303,7 +331,11 @@ internal class MainWindow : Form
 				try {
 					var message=new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<Dictionary<string,object>>(e.WebMessageAsJson);
 					object type;
-					if(message.TryGetValue("type",out type) && Convert.ToString(type)=="ldh-chat-viewport")browserHost.UpdateViewport(message,web);
+					if(message.TryGetValue("type",out type)) {
+						if(Convert.ToString(type)=="ldh-chat-viewport")browserHost.UpdateViewport(message,web);
+						else if(Convert.ToString(type)=="ldh-exit-ready")BeginInvoke((Action)FinishExit);
+						else if(Convert.ToString(type)=="ldh-language" && message.TryGetValue("language",out var language))AppLanguage.Set(Convert.ToString(language));
+					}
 				}catch(Exception){}
 			};
 			CoreWebView2Settings st = core.Settings;
@@ -405,7 +437,7 @@ internal class MainWindow : Form
 			{
 			}
 			Close();
-			MessageBox.Show("Không khởi tạo được giao diện tích hợp. Hãy kiểm tra Microsoft Edge WebView2 Runtime.\n\n" + ex.Message, AppConstants.TEN);
+			MessageBox.Show(AppLanguage.T("Không khởi tạo được giao diện tích hợp. Hãy kiểm tra Microsoft Edge WebView2 Runtime.\n\n") + ex.Message, AppConstants.TEN);
 		}
 	}
 

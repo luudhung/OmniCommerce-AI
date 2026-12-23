@@ -2175,6 +2175,14 @@ async function xuLyYeuCau(req, res) {
   if (p.startsWith('/api/desktop/')) {
     if (!mayNay || !DESKTOP.authorized(req.headers['x-ldh-desktop']))
       return json(res, 403, { loi: 'Không được phép' });
+    if (req.method === 'POST' && p === '/api/desktop/shutdown') {
+      // This endpoint is only used by our owning native launcher during exit.
+      V.luuNgay();
+      KB.luuNgay();
+      json(res, 200, { ok: true });
+      setTimeout(() => process.exit(0), 100);
+      return;
+    }
     if (req.method === 'GET' && p === '/api/desktop/next')
       return json(res, 200, {
         command: await DESKTOP.nextCommand({ inline: req.headers['x-ldh-inline'] === '1' }),

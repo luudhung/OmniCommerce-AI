@@ -264,18 +264,18 @@ function veThan(k, d, id) {
   h += dong(
     '🛒 Gắn sản phẩm',
     `<div class="chk-chon"><label><input type="checkbox" data-k="ghim_bat" ${(tc.ghim_bat ?? (tc.tu_dong_sp || false)) ? 'checked' : ''}>${ghim ? 'Bật gắn sản phẩm' : 'Bật gắn link mua'}</label>${ghim ? `<label><input type="checkbox" data-k="tu_dong_sp" ${tc.tu_dong_sp ? 'checked' : ''}>🤖 Tự động ghim sản phẩm AI thấy trong video</label>` : ''}</div>${ghim ? '' : `<input type="text" data-k="link_sp" value="${esc(tc.link_sp || '')}" placeholder="https://… link mua mặc định (đặt ở dòng đầu mô tả)" style="margin-top:6px">`}`,
-    'Tính năng PRO.',
+    'Gắn sản phẩm hoặc link mua vào video khi nền tảng hỗ trợ.',
   );
   h += dong(
     'Hashtag cố định cuối',
-    `<input type="text" data-k="tag_cuoi" value="${esc(tc.tag_cuoi || '')}" maxlength="300" placeholder="#anhthodung #mayaptrung">`,
+    `<input type="text" data-k="tag_cuoi" value="${esc(tc.tag_cuoi || '')}" maxlength="300" placeholder="#yourshop #yourbrand">`,
     nt === 'shopee'
       ? 'Shopee chỉ nhận 150 ký tự: hashtag nào không vừa thì bỏ.'
       : 'Thêm vào cuối mô tả của mọi video đăng lên kênh này.',
   );
   h += dong(
     'Câu chèn cuối',
-    `<textarea data-k="cau_cuoi" maxlength="500" placeholder="vd: 📞 Gọi 0967.123.623 · Mua tại: https://…">${esc(tc.cau_cuoi || '')}</textarea>`,
+    `<textarea data-k="cau_cuoi" maxlength="500" placeholder="vd: Liên hệ shop · Mua tại: https://…">${esc(tc.cau_cuoi || '')}</textarea>`,
     nt === 'shopee' ? 'Chỉ thêm khi còn đủ chỗ trong 150 ký tự.' : '',
   );
   return h;

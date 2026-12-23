@@ -10,8 +10,9 @@
     <link href="/web/shared.css" rel="stylesheet" />
     <link href="/web/desktop.css" rel="stylesheet" />
     <link href="/web/app-layout.css" rel="stylesheet" />
-    <link href="/web/theme.css" rel="stylesheet"
-  /></head>
+    <link href="/web/theme.css" rel="stylesheet" /><link rel="stylesheet" href="/web/i18n.css" />
+    <script src="/web/i18n.js" defer></script>
+  </head>
   <body
     ><aside aria-label="Thanh điều hướng" class="app-sidebar"
       ><div
@@ -188,6 +189,22 @@
             <path d="M21 11a8 8 0 0 1-8 8H6l-4 3V11a9 9 0 0 1 19 0Z"></path></svg
           ><span>Góp ý</span></button
         ><button class="nut nho" id="n-tao-ho-so">+ Hồ sơ mới</button>
+        <button
+          type="button"
+          class="nut nho app-exit"
+          id="app-exit"
+          title="Thoát hẳn ứng dụng và dừng tiến trình nền"
+          aria-label="Thoát ứng dụng"
+          ><svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+          >
+            <path d="M12 3v9M6.4 5.8a9 9 0 1 0 11.2 0" /></svg
+          ><span>Thoát ứng dụng</span></button
+        >
       </div>
     </header>
     <main class="trang-chu" id="tab-trang-chu"

@@ -1,23 +1,57 @@
-# Hướng dẫn sử dụng
+# User guide
 
-1. Bấm `start.cmd` để mở ứng dụng. Khi có bản cài Windows, lệnh mở đúng bản cài và giữ hồ sơ đang dùng. Khi chưa cài, lệnh chạy từ mã nguồn và hiện địa chỉ trong cửa sổ lệnh.
-2. Tạo hồ sơ cho shop và kết nối các kênh của bạn ở Cài đặt. Có thể thêm nhiều hồ sơ và kênh.
-3. Cấu hình AI tại Cài đặt → AI viết nội dung. Chọn Ollama nếu dùng AI cục bộ.
-4. Kéo video vào vùng nhận trên máy tính, hoặc dùng điện thoại quét QR. Chọn Cùng Wi-Fi hoặc Từ xa tùy đường gửi; máy tính cần đang chạy.
-5. Xem lại nội dung, ảnh bìa, kênh và sản phẩm; đăng ngay hoặc xếp lịch.
-6. Dùng Kịch bản để chuẩn bị video, Khám kênh để xem nội dung và lời khuyên.
-7. Mở **Hộp thư** để quản lý hội thoại, danh bạ, nhãn, bản nháp và mẫu trả lời của shop đang chọn. Mỗi shop giữ dữ liệu riêng; chuyển shop bằng nút trên đầu ứng dụng.
+Start with [installation](INSTALL.md) and the illustrated [first-video walkthrough](../README.md#your-first-video). A [Vietnamese guide](USER-GUIDE.vi.md) is also available.
 
-Kênh mạng xã hội yêu cầu chính chủ đăng nhập/ủy quyền. Khóa AI, token kênh và video lưu riêng trên máy. Không có đăng nhập vào ứng dụng hoặc mua gói.
+## Workspace and language
 
-Thông báo: cấu hình bot Telegram hoặc webhook gửi email của bạn. Góp ý được lưu trên máy nếu chưa thiết lập nơi nhận.
+Open `start.cmd` for the Windows app. Choose English or Tiếng Việt from the top-bar language picker; the selection is saved on that device. The main workspace, phone companion, inbox interface and Windows tray follow this choice. Platform chat pages retain their own language settings.
 
-Thanh “Đang thao tác tự động” báo các bước mã chương trình đang làm trong trình duyệt, ví dụ đọc Fanpage, điền nội dung hoặc tải video. “AI đang hỗ trợ” chỉ hiện khi phần mềm gọi AI xử lý bước bị kẹt. ChatGPT qua Codex và Claude qua ứng dụng vẫn dùng mô hình của nhà cung cấp qua Internet; Ollama tại localhost mới xử lý bằng mô hình trên máy. Chế độ nội dung mẫu không gọi AI.
+The sidebar opens Overview, Video library, Publishing schedule, Scripts, Channel insights, Inbox and Settings. Choose a shop in the top bar. Each shop has separate channels, shop details and local inbox data.
 
-Mở **Hộp thư**: kênh chat gần nhất tự hiển thị ngay trong vùng nội dung của giao diện chính. Thanh Zalo / Facebook / Shopee / TikTok chuyển kênh tại chỗ; chọn tài khoản nếu shop có nhiều kênh. Chat giữ nguyên khi chuyển sang Video, Lịch đăng, Kịch bản hoặc Cài đặt rồi quay lại. Không có màn hình tab hay nút “Không gian làm việc” riêng. Facebook có hộp thư Fanpage và Messenger cá nhân; TikTok có tin nhắn thường và TikTok Shop.
+## Connect channels
 
-Gửi tin nhắn và tệp trong tab Chat trực tiếp bằng giao diện của nền tảng. Mục **Ghi chú đã lưu** là dữ liệu cục bộ; nút Lưu tại đó không gửi tới khách. Mỗi nền tảng hiển thị danh sách hội thoại của mình trong cùng vùng làm việc; chưa trộn tin nhắn thành một danh sách đa kênh.
+Use Settings → Profiles & channels. Add accounts you own, then sign in or authorize access through the platform. There is no separate application sign-in or paid plan. Verification and account permissions remain the platform's responsibility.
 
-Nhập dữ liệu Inbox Local: Hộp thư → Dữ liệu → Nhập JSON, chọn `LocalData/inbox.json` của ứng dụng cũ hoặc tệp sao lưu. Mặc định gộp và giữ dữ liệu đang có, bỏ qua mã hội thoại trùng. Có thể chọn thay thế; trước khi nhập luôn lưu bản dự phòng. Dữ liệu tích hợp nằm ở `data/inbox/<mã-shop>.json`; bản trước lần lưu là `.json.bak`, các bản trước khi nhập ở `data/inbox/backups/`. Hộp thư chỉ được phục vụ trên máy tính chạy ứng dụng.
+Facebook, Shopee and TikTok use the same embedded profile for chat and browser-based publishing. A previous Chrome login is separate; the first embedded connection may need sign-in again. Google sign-in is restricted in embedded WebView2: use the supported YouTube API authorization connection rather than trying to work around that restriction.
 
-Lần đầu chuyển sang cửa sổ nhúng có thể cần đăng nhập lại vì phiên Chrome cũ và phiên nhúng tách biệt. Sau lần này, chat và đăng video dùng chung phiên; dữ liệu Chrome cũ được giữ nguyên. Google không cho phép đăng nhập trong WebView2: dùng kết nối API YouTube trong Cài đặt. Không tự mở trình duyệt ngoài để vượt giới hạn này.
+## Receive and review files
+
+Drop videos into Overview or choose them from your computer. For a phone, scan the current QR code and use the same Wi-Fi. Keep the PC and app running, and keep the transfer page open. Choose Files for longer videos, images or documents. Transfer-only mode saves files without publishing or calling AI.
+
+On iOS, selecting a video from Photos may involve downloading the original from iCloud and preparing it for transfer. Select once and wait. Return to the page after an interruption; if asked, select the same source file to resume.
+
+Review content in Video library. Edit the title, hook, description, hashtags, cover, channels and per-video options. Interface translation does not translate your content. Template mode is labeled explicitly and does not call a language model.
+
+## AI and automated browser tasks
+
+Configure AI in Settings. Ollama at a localhost address runs a downloaded model on your PC. ChatGPT through Codex, Claude through an installed client, and API providers use the provider's online models. A local client is not a local model. Provider limits and charges apply separately.
+
+Automated browser task describes code reading pages, entering content or uploading. AI assistance is labeled separately when an AI model helps with a step. Online AI features may send video frames, transcripts, notes or screenshots to the configured provider. Review your configuration and outputs.
+
+Scripts helps prepare filming ideas. Channel insights displays collected metrics and suggestions; estimates are labeled when channel data is insufficient.
+
+## Publish and schedule
+
+For a first run, use Wait for my approval. Choose channels and visibility, review the draft, then publish or schedule. Some platforms support product pins or shopping links, subject to their account requirements.
+
+Set default scheduling rules in Publishing schedule. Keep the PC and app on for local jobs. Platform-side scheduling works only for supported flows after upload completes; it is different from a local queued job. Check the status of each channel rather than assuming the PC can be turned off.
+
+## Inbox and local notes
+
+Select Inbox and a platform. Live chat occupies the content area while the main navigation stays accessible. You can switch to videos or settings and return without opening a separate Inbox application or external chat browser.
+
+Each platform displays its own conversation list. Histories are not merged into a cross-platform feed. Send messages and attachments using the platform's embedded interface.
+
+Saved notes, Contacts and Reply templates are local tools. Saving a note or reply record does not send it to a customer. Use the channel interface for real messages.
+
+Use Inbox → Settings & data to export JSON, export contacts as CSV, or import a backup. To migrate Inbox Local, select its `LocalData/inbox.json`. Merge keeps existing records; replace makes a backup before changing the current data. The integrated storage is `data/inbox/<shop-id>.json`, with a previous-save `.json.bak` and import backups under `data/inbox/backups/`.
+
+Live embedded chat is available only in the Windows host. `start.cmd -Source` starts Node without that host.
+
+## Notifications, storage and exit
+
+Configure your own Telegram bot or email webhook for publishing notifications. Feedback stays local if no delivery destination is configured.
+
+The Windows app normally stores data in `%LOCALAPPDATA%\LuuDinhHungVideo\data` and videos in `%USERPROFILE%\Videos\LuuDinhHungVideo`. Source-only runs use project folders by default. Keep keys, tokens, browser sessions and backups private.
+
+Click Exit app or the window X to quit completely. Active transfers and publishing work stop. Minimize keeps the app running. You do not need Task Manager for normal shutdown.

@@ -42,7 +42,7 @@ internal class LauncherContext : ApplicationContext
 
 	private readonly ToolStripMenuItem mucTrangThai = new ToolStripMenuItem();
 
-	private readonly ToolStripMenuItem mucKhoiDong = new ToolStripMenuItem("Chạy cùng Windows");
+	private readonly ToolStripMenuItem mucKhoiDong = new ToolStripMenuItem(AppLanguage.T("Chạy cùng Windows"));
 
 	private readonly System.Windows.Forms.Timer henChay = new System.Windows.Forms.Timer();
 
@@ -80,6 +80,7 @@ internal class LauncherContext : ApplicationContext
 		this.nodeExe = nodeExe;
 		this.thuMucApp = thuMucApp;
 		this.khongMo = khongMo;
+		MainWindow.ExitRequested = ThoatHan;
 		duLieu = AppConstants.ThuMucDuLieu;
 		try
 		{
@@ -93,7 +94,7 @@ internal class LauncherContext : ApplicationContext
 		cong = DocCong(duLieu);
 		_ = dieuPhoi.Handle;
 		ContextMenuStrip contextMenuStrip = new ContextMenuStrip();
-		ToolStripMenuItem toolStripMenuItem = new ToolStripMenuItem("Mở LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO");
+		ToolStripMenuItem toolStripMenuItem = new ToolStripMenuItem(AppLanguage.T("Mở LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO"));
 		toolStripMenuItem.Font = new Font(toolStripMenuItem.Font, FontStyle.Bold);
 		toolStripMenuItem.Click += delegate
 		{
@@ -104,17 +105,17 @@ internal class LauncherContext : ApplicationContext
 		{
 			DoiChayCungWindows();
 		};
-		ToolStripMenuItem toolStripMenuItem2 = new ToolStripMenuItem("Cho phép điện thoại kết nối (tường lửa)");
+		ToolStripMenuItem toolStripMenuItem2 = new ToolStripMenuItem(AppLanguage.T("Cho phép điện thoại kết nối (tường lửa)"));
 		toolStripMenuItem2.Click += delegate
 		{
 			ChoPhepTuongLua();
 		};
-		ToolStripMenuItem toolStripMenuItem3 = new ToolStripMenuItem("Mở thư mục dữ liệu");
+		ToolStripMenuItem toolStripMenuItem3 = new ToolStripMenuItem(AppLanguage.T("Mở thư mục dữ liệu"));
 		toolStripMenuItem3.Click += delegate
 		{
 			MoThuMuc(duLieu);
 		};
-		ToolStripMenuItem toolStripMenuItem4 = new ToolStripMenuItem("Thoát");
+		ToolStripMenuItem toolStripMenuItem4 = new ToolStripMenuItem(AppLanguage.T("Thoát"));
 		toolStripMenuItem4.Click += delegate
 		{
 			HoiThoat();
@@ -129,6 +130,11 @@ internal class LauncherContext : ApplicationContext
 		contextMenuStrip.Items.Add(toolStripMenuItem4);
 		contextMenuStrip.Opening += delegate
 		{
+			toolStripMenuItem.Text = AppLanguage.T("Mở LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO");
+			toolStripMenuItem2.Text = AppLanguage.T("Cho phép điện thoại kết nối (tường lửa)");
+			toolStripMenuItem3.Text = AppLanguage.T("Mở thư mục dữ liệu");
+			toolStripMenuItem4.Text = AppLanguage.T("Thoát");
+			mucKhoiDong.Text = AppLanguage.T("Chạy cùng Windows");
 			CapNhatMenu();
 		};
 		CapNhatMenu();
@@ -153,8 +159,8 @@ internal class LauncherContext : ApplicationContext
 		{
 			CanhBanKhac();
 		};
-		skMo = new EventWaitHandle(initialState: false, EventResetMode.AutoReset, "Local\\LuuDinhHungVideo.Mo");
-		skThoat = new EventWaitHandle(initialState: false, EventResetMode.AutoReset, "Local\\LuuDinhHungVideo.Thoat");
+		skMo = new EventWaitHandle(initialState: false, EventResetMode.AutoReset, AppConstants.SK_MO);
+		skThoat = new EventWaitHandle(initialState: false, EventResetMode.AutoReset, AppConstants.SK_THOAT);
 		Thread thread = new Thread(NgheSuKien);
 		thread.IsBackground = true;
 		thread.Start();
@@ -241,7 +247,7 @@ internal class LauncherContext : ApplicationContext
 			lanHong++;
 			if (lanHong == 3)
 			{
-				Bao("Không chạy được máy chủ: " + ex.Message, ToolTipIcon.Error);
+				Bao(AppLanguage.T("Không chạy được máy chủ: ") + ex.Message, ToolTipIcon.Error);
 			}
 			HenChayLai();
 		}
@@ -309,7 +315,7 @@ internal class LauncherContext : ApplicationContext
 		}
 		if (lanHong == 3)
 		{
-			Bao("Máy chủ gặp lỗi và đang tự chạy lại.\nNếu vẫn không dùng được: bấm chuột phải vào biểu tượng này > Mở thư mục dữ liệu, gửi file nhat-ky.txt cho người bán.", ToolTipIcon.Warning);
+			Bao(AppLanguage.T("Máy chủ gặp lỗi và đang tự chạy lại.\nNếu vẫn không dùng được: bấm chuột phải vào biểu tượng này > Mở thư mục dữ liệu, gửi file nhat-ky.txt cho người bán."), ToolTipIcon.Warning);
 		}
 		HenChayLai();
 	}
@@ -373,7 +379,7 @@ internal class LauncherContext : ApplicationContext
 			}
 			dieuPhoi.BeginInvoke((MethodInvoker)delegate
 			{
-				Bao("Máy chủ chưa chạy được.\nBấm chuột phải vào biểu tượng này > Mở thư mục dữ liệu, gửi file nhat-ky.txt cho người bán.", ToolTipIcon.Error);
+				Bao(AppLanguage.T("Máy chủ chưa chạy được.\nBấm chuột phải vào biểu tượng này > Mở thư mục dữ liệu, gửi file nhat-ky.txt cho người bán."), ToolTipIcon.Error);
 			});
 		}
 		catch
@@ -542,7 +548,7 @@ internal class LauncherContext : ApplicationContext
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("Không mở được trình duyệt: " + ex.Message + "\n\nHãy tự mở trình duyệt và vào địa chỉ:\n" + dc, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			MessageBox.Show(AppLanguage.T("Không mở được trình duyệt: ") + ex.Message + AppLanguage.T("\n\nHãy tự mở trình duyệt và vào địa chỉ:\n") + dc, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 	}
 
@@ -563,7 +569,7 @@ internal class LauncherContext : ApplicationContext
 		catch
 		{
 		}
-		mucTrangThai.Text = "Phiên bản   ·  " + (flag ? ("đang chạy ở cổng " + cong) : (banKhacDangChay ? ("bản khác đang chạy ở cổng " + cong) : "máy chủ đang dừng, sẽ tự chạy lại"));
+		mucTrangThai.Text = (flag ? (AppLanguage.T("đang chạy ở cổng ") + cong) : (banKhacDangChay ? (AppLanguage.T("bản khác đang chạy ở cổng ") + cong) : AppLanguage.T("máy chủ đang dừng, sẽ tự chạy lại")));
 	}
 
 	private void DoiChayCungWindows()
@@ -576,29 +582,29 @@ internal class LauncherContext : ApplicationContext
 			}
 			else
 			{
-				Shortcuts.Tao(AppConstants.LoiTatKhoiDong, Application.ExecutablePath, "--no-open", goc, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO (chạy ngầm khi mở máy)");
+				Shortcuts.Tao(AppConstants.LoiTatKhoiDong, Application.ExecutablePath, "--no-open", goc, AppLanguage.T("LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO (chạy ngầm khi mở máy)"));
 			}
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("Không đổi được: " + ex.Message, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			MessageBox.Show(AppLanguage.T("Không đổi được: ") + ex.Message, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 	}
 
 	private void ChoPhepTuongLua()
 	{
 		bool flag = Firewall.DaCoLuat(nodeExe);
-		string text = (flag ? "Máy này đã có luật tường lửa cho phép điện thoại kết nối.\n\nNếu điện thoại vẫn không vào được: bấm Yes (Có) để đặt lại luật. Windows sẽ hỏi quyền quản trị." : "Thêm luật tường lửa của Windows để điện thoại cùng Wi-Fi gửi được video vào máy tính này?\n\nWindows sẽ hỏi quyền quản trị, bấm Yes (Có) ở hộp đó.");
+		string text = (flag ? AppLanguage.T("Máy này đã có luật tường lửa cho phép điện thoại kết nối.\n\nNếu điện thoại vẫn không vào được: bấm Yes (Có) để đặt lại luật. Windows sẽ hỏi quyền quản trị.") : AppLanguage.T("Thêm luật tường lửa của Windows để điện thoại cùng Wi-Fi gửi được video vào máy tính này?\n\nWindows sẽ hỏi quyền quản trị, bấm Yes (Có) ở hộp đó."));
 		DialogResult dialogResult = MessageBox.Show(text, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.YesNo, flag ? MessageBoxIcon.Asterisk : MessageBoxIcon.Question, flag ? MessageBoxDefaultButton.Button2 : MessageBoxDefaultButton.Button1);
 		if (dialogResult == DialogResult.Yes)
 		{
 			if (Firewall.ThemLuat(nodeExe, out var loi))
 			{
-				MessageBox.Show("Đã cho phép.\n\nĐiện thoại bắt cùng Wi-Fi với máy tính, quét mã QR là kết nối được.", "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				MessageBox.Show(AppLanguage.T("Đã cho phép.\n\nĐiện thoại bắt cùng Wi-Fi với máy tính, quét mã QR là kết nối được."), "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			}
 			else
 			{
-				MessageBox.Show("Chưa thêm được luật tường lửa: " + loi + "\n\nCách làm tay: mở Windows Security > Firewall & network protection > Allow an app through firewall > Allow another app, chọn file:\n" + nodeExe, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				MessageBox.Show(AppLanguage.T("Chưa thêm được luật tường lửa: ") + loi + AppLanguage.T("\n\nCách làm tay: mở Windows Security > Firewall & network protection > Allow an app through firewall > Allow another app, chọn file:\n") + nodeExe, "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 		}
 	}
@@ -719,7 +725,7 @@ internal class LauncherContext : ApplicationContext
 
 	private void HoiThoat()
 	{
-		DialogResult dialogResult = MessageBox.Show("Thoát LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO?\n\nKhi thoát, điện thoại không gửi được video vào máy tính và bài đang đăng dở sẽ dừng lại.", "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
+		DialogResult dialogResult = MessageBox.Show(AppLanguage.T("Thoát LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO?\n\nKhi thoát, điện thoại không gửi được video vào máy tính và bài đang đăng dở sẽ dừng lại."), "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
 		if (dialogResult == DialogResult.Yes)
 		{
 			ThoatHan();
@@ -728,8 +734,21 @@ internal class LauncherContext : ApplicationContext
 
 	private void ThoatHan()
 	{
+		if(dangThoat)return;
+		// A stuck renderer or child process must not leave the tray app alive.
+		var watchdog=new Thread(()=>{Thread.Sleep(12000);try{Process.GetCurrentProcess().Kill();}catch{}}){IsBackground=true};
+		watchdog.Start();
 		DonDep();
 		ExitThread();
+	}
+	private bool YeuCauMayChuThoat()
+	{
+		try {
+			var request=(HttpWebRequest)WebRequest.Create("http://127.0.0.1:"+cong+"/api/desktop/shutdown");
+			request.Proxy=null;request.Timeout=1500;request.Method="POST";request.ContentLength=0;
+			request.Headers["X-LDH-Desktop"]=DesktopSession.Token;
+			using(var response=(HttpWebResponse)request.GetResponse())return response.StatusCode==HttpStatusCode.OK;
+		}catch{return false;}
 	}
 
 	private void DonDep()
@@ -740,6 +759,7 @@ internal class LauncherContext : ApplicationContext
 		}
 		daDon = true;
 		dangThoat = true;
+		try{MainWindow.CloseForExit();}catch{}
 		try
 		{
 			henChay.Stop();
@@ -763,7 +783,8 @@ internal class LauncherContext : ApplicationContext
 			{
 				if (!process.HasExited)
 				{
-					bool flag = Processes.GuiCtrlC(process, 4000);
+					bool flag = YeuCauMayChuThoat() && process.WaitForExit(2500);
+					if(!flag)flag=Processes.GuiCtrlC(process,1000);
 					if (!flag)
 					{
 						try
@@ -773,7 +794,7 @@ internal class LauncherContext : ApplicationContext
 						catch
 						{
 						}
-						process.WaitForExit(3000);
+					process.WaitForExit(1500);
 					}
 					GhiNhatKy("[bo chay] Dung may chu: " + (flag ? "may chu tu luu roi thoat" : "phai tat ngang"));
 				}
@@ -798,6 +819,7 @@ internal class LauncherContext : ApplicationContext
 		try
 		{
 			khay.Dispose();
+			MainWindow.ExitRequested=null;
 		}
 		catch
 		{

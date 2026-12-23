@@ -32,7 +32,7 @@ export function giay(s) {
 }
 export function luc(ms) {
   const d = new Date(ms);
-  const gio = d.toLocaleTimeString('vi-VN', {
+  const gio = d.toLocaleTimeString(window.LDH_I18N?.language === 'en' ? 'en-GB' : 'vi-VN', {
     hour: '2-digit',
     minute: '2-digit',
   });
