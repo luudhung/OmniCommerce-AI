@@ -69,7 +69,8 @@ export function banCfg() {
 // ---------- Cài đặt của người dùng ----------
 const FILE_CAI_DAT = path.join(DU_LIEU, 'cai-dat.json');
 const CAI_DAT_MAC_DINH = {
-  cong: 7799,
+  cong: 7899,
+  studio_provider: 'chatgpt',
   ip_lan: '',
   ten_may: os.hostname(),
   // Bản cài (có LDH_DATA_DIR) lưu video ngoài thư mục chương trình, để cập nhật / gỡ cài không mất video

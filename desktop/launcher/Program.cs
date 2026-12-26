@@ -37,6 +37,16 @@ internal static class Program
 				flag = true;
 			}
 		}
+		string directoryName = Path.GetDirectoryName(Application.ExecutablePath);
+		// A source checkout keeps generated executables under desktop/build.
+		if (!Directory.Exists(Path.Combine(directoryName, "app"))) {
+			var candidate=Path.GetFullPath(Path.Combine(directoryName,"..",".."));
+			if(File.Exists(Path.Combine(candidate,"app","server.mjs")) && File.Exists(Path.Combine(candidate,"node","node.exe"))) directoryName=candidate;
+		}
+		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LDH_DATA_DIR")))
+			Environment.SetEnvironmentVariable("LDH_DATA_DIR", Path.Combine(directoryName, "data"));
+		if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("LDH_VIDEO_DIR")))
+			Environment.SetEnvironmentVariable("LDH_VIDEO_DIR", Path.Combine(directoryName, "videos"));
 		if(exit)return Processes.BaoSuKien(AppConstants.SK_THOAT) ? 0 : 2;
 		bool createdNew;
 		using Mutex mutex = new Mutex(initiallyOwned: true, AppConstants.MUTEX, out createdNew);
@@ -52,12 +62,6 @@ internal static class Program
 		{
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(defaultValue: false);
-			string directoryName = Path.GetDirectoryName(Application.ExecutablePath);
-			// A source checkout keeps generated executables under desktop/build.
-			if (!Directory.Exists(Path.Combine(directoryName, "app"))) {
-				var candidate=Path.GetFullPath(Path.Combine(directoryName,"..",".."));
-				if(File.Exists(Path.Combine(candidate,"app","server.mjs")) && File.Exists(Path.Combine(candidate,"node","node.exe"))) directoryName=candidate;
-			}
 			string text = Path.Combine(directoryName, "node", "node.exe");
 			string text2 = Path.Combine(directoryName, "app");
 			if (!File.Exists(text) || !File.Exists(Path.Combine(text2, "server.mjs")))

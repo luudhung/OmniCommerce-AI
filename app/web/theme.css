@@ -2706,7 +2706,7 @@ body.inbox-active #chan {
 }
 @media (max-width: 720px) {
   .app-sidebar .tab-chinh {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
   .app-sidebar .tab-chinh button span {
     font-size: 7px;
@@ -2742,4 +2742,32 @@ body.inbox-active #chan {
   .dau-phai .app-exit span {
     display: none;
   }
+}
+
+.studio-page:not([hidden]) {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.studio-page iframe {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+.studio-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  background: var(--the, #fff);
+  border-bottom: 1px solid var(--vien, #dedede);
+}
+.studio-toolbar label {
+  font-weight: 600;
+}
+.studio-toolbar .o-nhap {
+  width: auto;
+  min-width: 145px;
+  margin: 0;
 }

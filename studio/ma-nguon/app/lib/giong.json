@@ -1,0 +1,38 @@
+{
+  "giong": [
+    {"id": "vn-truc-ly", "ten": "Trúc Ly", "gioi": "nữ", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Trúc Ly", "hay": true},
+    {"id": "vn-ngoc-huyen", "ten": "Ngọc Huyền", "gioi": "nữ", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Ngọc Huyền", "hay": true},
+    {"id": "vn-mai-anh", "ten": "Mai Anh", "gioi": "nữ", "vung": "Bắc", "phong_cach": "tin tức", "engine": "vieneu", "preset": "Mai Anh", "hay": true},
+    {"id": "vn-thuy-dung", "ten": "Thùy Dung", "gioi": "nữ", "vung": "Nam", "phong_cach": "tin tức", "engine": "vieneu", "preset": "Thùy Dung", "hay": true},
+    {"id": "vn-ngoc-tran", "ten": "Ngọc Trân", "gioi": "nữ", "vung": "Trung", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Ngọc Trân", "hay": true},
+    {"id": "vn-doan-trang", "ten": "Đoan Trang", "gioi": "nữ", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Đoan Trang"},
+    {"id": "vn-ngoc-linh", "ten": "Ngọc Linh", "gioi": "nữ", "vung": "Bắc", "phong_cach": "kể chuyện", "engine": "vieneu", "preset": "Ngọc Linh"},
+    {"id": "vn-thuc-doan", "ten": "Thục Đoan", "gioi": "nữ", "vung": "Nam", "phong_cach": "kể chuyện", "engine": "vieneu", "preset": "Thục Đoan"},
+    {"id": "vn-my-duyen", "ten": "Mỹ Duyên", "gioi": "nữ", "vung": "Nam", "phong_cach": "đọc truyện", "engine": "vieneu", "preset": "Mỹ Duyên"},
+    {"id": "vn-quynh-anh", "ten": "Quỳnh Anh", "gioi": "nữ", "vung": "Bắc", "phong_cach": "đọc truyện", "engine": "vieneu", "preset": "Quỳnh Anh"},
+    {"id": "vn-kim-thanh", "ten": "Kim Thanh", "gioi": "nữ", "vung": "Nam", "phong_cach": "đọc truyện", "engine": "vieneu", "preset": "Kim Thanh"},
+    {"id": "vn-adam-bua", "ten": "Adam bựa", "gioi": "nam", "vung": "Bắc", "phong_cach": "tự nhiên, vui", "engine": "vieneu", "preset": "Adam bựa", "hay": true},
+    {"id": "vn-hai-dang", "ten": "Hải Đăng", "gioi": "nam", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Hải Đăng", "hay": true},
+    {"id": "vn-thien-minh", "ten": "Thiện Minh", "gioi": "nam", "vung": "Bắc", "phong_cach": "kể chuyện", "engine": "vieneu", "preset": "Thiện Minh", "hay": true},
+    {"id": "vn-thien-tam-duc", "ten": "Thiền Tâm Đức", "gioi": "nam", "vung": "Bắc", "phong_cach": "kể chuyện", "engine": "vieneu", "preset": "Thiền Tâm Đức", "hay": true},
+    {"id": "vn-quang-son", "ten": "Quang Sơn", "gioi": "nam", "vung": "Trung", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Quang Sơn", "hay": true},
+    {"id": "vn-minh-duc", "ten": "Minh Đức", "gioi": "nam", "vung": "Bắc", "phong_cach": "tin tức", "engine": "vieneu", "preset": "Minh Đức"},
+    {"id": "vn-pham-tuyen", "ten": "Phạm Tuyên", "gioi": "nam", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Phạm Tuyên"},
+    {"id": "vn-thai-son", "ten": "Thái Sơn", "gioi": "nam", "vung": "Nam", "phong_cach": "kể chuyện", "engine": "vieneu", "preset": "Thái Sơn"},
+    {"id": "vn-xuan-vinh", "ten": "Xuân Vĩnh", "gioi": "nam", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Xuân Vĩnh"},
+    {"id": "vn-thanh-binh", "ten": "Thanh Bình", "gioi": "nam", "vung": "Bắc", "phong_cach": "kể chuyện", "engine": "vieneu", "preset": "Thanh Bình"},
+    {"id": "vn-minh-triet", "ten": "Minh Triết", "gioi": "nam", "vung": "Nam", "phong_cach": "tin tức", "engine": "vieneu", "preset": "Minh Triết"},
+    {"id": "vn-duc-tri", "ten": "Đức Trí", "gioi": "nam", "vung": "Nam", "phong_cach": "đọc truyện", "engine": "vieneu", "preset": "Đức Trí"},
+    {"id": "vn-adam", "ten": "Adam", "gioi": "nam", "vung": "Nam", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Adam"},
+    {"id": "vn-quoc-tuan", "ten": "Quốc Tuấn", "gioi": "nam", "vung": "Bắc", "phong_cach": "tự nhiên", "engine": "vieneu", "preset": "Quốc Tuấn"},
+    {"id": "nu-trong", "ten": "Nữ trong trẻo (nhẹ)", "gioi": "nữ", "engine": "piper", "model": "vi_VN-vais1000-medium", "speaker": null, "nguon": "Piper vais1000 · dữ liệu VAIS-1000 (CC BY 4.0)"}
+  ],
+  "kieu_doc": [
+    {"id": "binh-thuong", "ten": "Bình thường", "toc_do": 1.0, "cao_do": 0},
+    {"id": "ban-hang", "ten": "Bán hàng nhanh, sôi nổi", "toc_do": 0.87, "cao_do": 0},
+    {"id": "ke-chuyen", "ten": "Kể chuyện chậm rãi", "toc_do": 1.12, "cao_do": 0},
+    {"id": "tram-am", "ten": "Trầm ấm, tin cậy", "toc_do": 1.05, "cao_do": -2},
+    {"id": "tre-trung", "ten": "Trẻ trung, tươi", "toc_do": 0.93, "cao_do": 2}
+  ],
+  "ghi_chu": "Giọng VieNeu-TTS v3 (Apache-2.0) chạy trên CPU, có watermark AI. Giọng (nhẹ) là Piper, dùng khi máy yếu: chỉ còn vais1000 (dữ liệu VAIS-1000, CC BY 4.0); 3 giọng Piper vivos (CC BY-NC-SA, cấm thương mại) và 25hours_single (không rõ giấy phép) đã gỡ 29/11/2026, dự án cũ dùng chúng tự đổi giọng (tao-video.mjs GIONG_DOI). Giọng riêng học từ ghi âm nằm trong app/giong-rieng. Giấy phép: app/giay-phep."
+}

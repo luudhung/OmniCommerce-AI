@@ -198,7 +198,7 @@ internal class LauncherContext : ApplicationContext
 			processStartInfo.StandardErrorEncoding = Encoding.UTF8;
 			processStartInfo.EnvironmentVariables["LDH_DATA_DIR"] = duLieu;
 			processStartInfo.EnvironmentVariables["LDH_DESKTOP_TOKEN"] = DesktopSession.Token;
-			processStartInfo.EnvironmentVariables["LDH_VIDEO_DIR"] = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "LuuDinhHungVideo");
+			processStartInfo.EnvironmentVariables["LDH_VIDEO_DIR"] = Environment.GetEnvironmentVariable("LDH_VIDEO_DIR") ?? Path.Combine(goc, "videos");
 			processStartInfo.EnvironmentVariables.Remove("NODE_OPTIONS");
 			Process p = new Process();
 			p.StartInfo = processStartInfo;
@@ -398,7 +398,8 @@ internal class LauncherContext : ApplicationContext
 			httpWebRequest.KeepAlive = false;
 			using HttpWebResponse httpWebResponse = (HttpWebResponse)httpWebRequest.GetResponse();
 			using StreamReader streamReader = new StreamReader(httpWebResponse.GetResponseStream(), Encoding.UTF8);
-			return streamReader.ReadToEnd().IndexOf("luu-dinh-hung-video", StringComparison.Ordinal) >= 0;
+			string response = streamReader.ReadToEnd();
+			return response.Contains("luu-dinh-hung-video") && response.Contains("\"tich_hop\":true");
 		}
 		catch
 		{
@@ -425,7 +426,7 @@ internal class LauncherContext : ApplicationContext
 		catch
 		{
 		}
-		return 7799;
+		return AppConstants.CONG_MAC_DINH;
 	}
 
 	private void MoGiaoDien()

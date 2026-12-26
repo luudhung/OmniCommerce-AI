@@ -105,7 +105,7 @@ internal class MainWindow : Form
 	{
 		MainWindow cuaSoApp = this;
 		goc = dc.TrimEnd('/');
-		Text = "LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO";
+		Text = AppConstants.TEN;
 		BackColor = NEN;
 		base.StartPosition = FormStartPosition.CenterScreen;
 		base.AutoScaleMode = AutoScaleMode.Dpi;

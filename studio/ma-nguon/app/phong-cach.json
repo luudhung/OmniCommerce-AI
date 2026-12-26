@@ -1,0 +1,280 @@
+{
+  "phien_ban": "2026-11-12",
+  "kieu_video": [
+    {
+      "id": "review-san-pham", "ten": "Review / Đập hộp", "icon": "📦",
+      "mo_ta": "Cầm sản phẩm thật, mở hộp, thử tận tay, nói thật cảm nhận.",
+      "do_dai": "30-60s", "hop_voi": "Mọi ngành có sản phẩm cầm được",
+      "kich_ban": [
+        "0-3s HOOK: cận sản phẩm + câu gây tò mò (\"Món này 99k mà làm được vậy?\"), chữ hook to phối 2 font",
+        "3-8s: mở hộp nhanh (3-4 cú cắt), tiếng xé/bóc + woosh",
+        "8-30s: 3 điểm nổi bật, mỗi điểm 1 nhãn số + cận chi tiết + zoom giật",
+        "30-45s: dùng thử thực tế, phụ đề theo lời, từ khoá đổi màu",
+        "45-60s: chốt ưu/nhược thật lòng + giá + CTA"
+      ],
+      "chu": "Nhãn số khối vàng/trắng viền đen; thông số kỹ thuật dạng thẻ bo góc bật ra cạnh sản phẩm",
+      "chuyen_canh": "Whip pan giữa các cảnh mở hộp, flash trắng khi lộ sản phẩm",
+      "am_thanh": "Nhạc nền nhịp vừa, ASMR tiếng bóc hộp, pop cho mỗi nhãn",
+      "cta": "\"Link ở giỏ hàng\" + mũi tên chỉ xuống góc trái"
+    },
+    {
+      "id": "affiliate", "ten": "Affiliate TikTok Shop", "icon": "🛒",
+      "mo_ta": "Bán hộ hưởng hoa hồng: đánh vào nỗi đau, chứng minh nhanh, đẩy bấm giỏ hàng.",
+      "do_dai": "15-35s", "hop_voi": "Gia dụng, mỹ phẩm, thời trang, phụ kiện, đồ ăn vặt",
+      "kich_ban": [
+        "0-2s HOOK nỗi đau: cảnh vấn đề thật (bếp bẩn, tóc rối...) + chữ \"Ai còn khổ vì...\"",
+        "2-6s: sản phẩm xuất hiện giải quyết ngay (trước-sau trong 1 cảnh)",
+        "6-20s: 2-3 lợi ích, cắt nhanh 1.5s/cảnh, phụ đề word-pop",
+        "20-28s: bằng chứng: số đã bán, đánh giá 5 sao dạng thẻ bình luận bật lên",
+        "28-35s: giá gạch + giá sale nhấp nháy + \"bấm giỏ hàng góc trái\""
+      ],
+      "chu": "Giá dạng sticker đỏ/vàng, giá cũ gạch ngang; thẻ đánh giá giả giao diện TikTok Shop",
+      "chuyen_canh": "Cắt nhảy liên tục, punch-in 1.15x mỗi câu, flash khi hiện giá",
+      "am_thanh": "Nhạc trend nhanh, tiếng \"ting\" tiền khi hiện giá, pop cho mỗi lợi ích",
+      "cta": "Mũi tên động chỉ giỏ hàng + \"Số lượng có hạn\" (chỉ khi đúng thật)"
+    },
+    {
+      "id": "vlog", "ten": "Vlog đời thường", "icon": "🎥",
+      "mo_ta": "Một ngày của chủ shop/nhân vật, gần gũi, sản phẩm lồng tự nhiên.",
+      "do_dai": "45-90s", "hop_voi": "Cafe, spa, thời trang, du lịch, thương hiệu cá nhân",
+      "kich_ban": [
+        "0-3s: cảnh đẹp nhất của ngày + chữ viết tay \"1 ngày làm chủ quán...\"",
+        "3-60s: chuỗi cảnh 2-3s theo thời gian, mỗi chặng 1 nhãn giờ (\"7:00 AM\")",
+        "Giữa video: lồng sản phẩm/dịch vụ như một phần cuộc sống, không chào hàng",
+        "Cuối: cảnh hoàng hôn/đóng cửa + câu suy nghĩ nhẹ"
+      ],
+      "chu": "Chữ serif xếp tầng tên địa điểm, chữ viết tay cho cảm xúc, nhãn giờ nhỏ góc trên",
+      "chuyen_canh": "Match cut theo chuyển động, film burn nhẹ, cross-dissolve 0.3s",
+      "am_thanh": "Nhạc lo-fi/acoustic, âm thanh môi trường giữ lại 20-30%",
+      "cta": "\"Follow để xem ngày mai\" nhẹ nhàng"
+    },
+    {
+      "id": "chuyen-gia", "ten": "Chuyên gia chia sẻ", "icon": "🎓",
+      "mo_ta": "Người nói nhìn camera chia sẻ mẹo/kiến thức, xây uy tín.",
+      "do_dai": "30-75s", "hop_voi": "Spa, giáo dục, sức khoẻ, bất động sản, tài chính, kỹ thuật",
+      "kich_ban": [
+        "0-3s HOOK: câu khẳng định gây bất ngờ / sai lầm phổ biến",
+        "3-10s: giới thiệu nhanh mình là ai (lower-third tên + chức danh)",
+        "10-55s: 3 ý, mỗi ý 1 nhãn số + B-roll/ảnh minh hoạ chèn góc",
+        "Cuối: tóm 1 câu + mời bình luận câu hỏi"
+      ],
+      "chu": "Phụ đề 2-4 chữ word-pop dưới cằm; lower-third tên; từ khoá phóng to",
+      "chuyen_canh": "Jump cut bỏ khoảng lặng, zoom giật ở câu nhấn mạnh, không lạm dụng hiệu ứng",
+      "am_thanh": "Nhạc nền rất nhỏ (-24 LUFS), tiếng pop nhẹ cho nhãn số",
+      "cta": "\"Comment câu hỏi, mình trả lời video sau\""
+    },
+    {
+      "id": "top-n", "ten": "Top N / N mẹo", "icon": "🔢",
+      "mo_ta": "Danh sách đánh số, người xem ở lại đến hết để xem mục cuối.",
+      "do_dai": "20-50s", "hop_voi": "Mọi ngành",
+      "kich_ban": [
+        "0-2s: tiêu đề \"5 món... số 5 bất ngờ nhất\"",
+        "Mỗi mục 4-7s: nhãn số to trên đầu (cùng 1 kiểu chữ) + cảnh minh hoạ",
+        "Mục cuối mạnh nhất, có black-out trước khi lộ",
+        "Kết: \"Bạn thích số mấy?\""
+      ],
+      "chu": "Nhãn \"1. TÊN MỤC\" khối Impact vàng viền đen, cố định vị trí",
+      "chuyen_canh": "Black-out + tiêu đề chương giữa các mục, flash cho mục cuối",
+      "am_thanh": "Nhạc nhịp đều, woosh mỗi lần đổi mục",
+      "cta": "Lưu video + follow để xem phần 2"
+    },
+    {
+      "id": "truoc-sau", "ten": "Trước – Sau", "icon": "✨",
+      "mo_ta": "So sánh rõ kết quả trước và sau khi dùng sản phẩm/dịch vụ.",
+      "do_dai": "10-30s", "hop_voi": "Nội thất, vệ sinh, sửa chữa, tóc, xe, thú cưng (mỹ phẩm/giảm cân: xem lưu ý ngành)",
+      "kich_ban": [
+        "0-2s: cảnh TRƯỚC tệ nhất + nhãn \"TRƯỚC\"",
+        "2-4s: quá trình tua nhanh (timelapse 8x)",
+        "Biến hình: khớp cùng góc máy, chuyển bằng vuốt/flash đúng nhịp nhạc",
+        "Cuối: màn chia đôi trước|sau + tên dịch vụ"
+      ],
+      "chu": "Nhãn TRƯỚC/SAU góc trên, chữ kết quả lấp lánh bụi vàng",
+      "chuyen_canh": "Swipe/wipe theo nhịp beat, flash trắng ở khoảnh khắc biến hình",
+      "am_thanh": "Nhạc có nhịp drop rõ, đặt biến hình đúng drop; magic reveal",
+      "cta": "\"Inbox để đặt lịch\" / giỏ hàng"
+    },
+    {
+      "id": "live-cut", "ten": "Cắt highlight livestream", "icon": "🔴",
+      "mo_ta": "Cắt đoạn hay nhất từ phiên live thành video ngắn kéo người vào live sau.",
+      "do_dai": "20-45s", "hop_voi": "Shop bán qua live mọi ngành",
+      "kich_ban": [
+        "0-3s: khoảnh khắc sôi động nhất (chốt đơn, deal sốc) + chữ \"Live hôm qua...\"",
+        "3-35s: 3-4 đoạn ngắn có deal/tương tác, phụ đề đầy đủ",
+        "Lồng thẻ bình luận khách thật (đã che tên) bật lên",
+        "Cuối: lịch live tiếp theo"
+      ],
+      "chu": "Nhãn \"🔴 LIVE\" góc, giá deal sticker, thẻ comment",
+      "chuyen_canh": "Cắt thẳng nhanh, flash ở deal",
+      "am_thanh": "Giữ âm thanh live, thêm ting/pop ở deal",
+      "cta": "\"Live 8h tối mai, bấm nhắc lịch\""
+    },
+    {
+      "id": "pov-ke-chuyen", "ten": "POV / Kể chuyện", "icon": "🎭",
+      "mo_ta": "Tình huống/mẩu chuyện có cảm xúc, sản phẩm là lời giải.",
+      "do_dai": "20-60s", "hop_voi": "Mẹ & bé, thời trang, quà tặng, đồ ăn, dịch vụ",
+      "kich_ban": [
+        "0-2s: chữ \"POV: khi bạn...\" trên cảnh tình huống",
+        "Thắt nút: vấn đề/khó xử (2-3 cảnh)",
+        "Mở nút: sản phẩm xuất hiện xoay chuyển tình huống",
+        "Kết: cảm xúc (cười, bất ngờ) + câu chốt"
+      ],
+      "chu": "\"POV:\" chữ thường trắng nền đen mờ; thoại dạng bong bóng chat",
+      "chuyen_canh": "Tiny planet hoặc whip pan khi chuyển bước ngoặt",
+      "am_thanh": "Nhạc/âm thanh trend theo cảm xúc, SFX hài (boing) nếu vui",
+      "cta": "Tag người bạn \"giống ai đó\""
+    },
+    {
+      "id": "slideshow-anh", "ten": "Slideshow ảnh sản phẩm", "icon": "🖼️",
+      "mo_ta": "Không cần quay: dựng từ ảnh có sẵn, chữ động + nhạc. Làm nhanh số lượng lớn.",
+      "do_dai": "10-25s", "hop_voi": "Shop có sẵn ảnh: thời trang, trang sức, nội thất, BĐS",
+      "kich_ban": [
+        "0-2s: ảnh đẹp nhất + tên bộ sưu tập",
+        "Mỗi ảnh 1-1.5s theo beat, Ken Burns (zoom chậm 1.0->1.08)",
+        "Chèn 1-2 khung chữ: giá, chất liệu, size",
+        "Kết: logo + CTA"
+      ],
+      "chu": "Chữ serif sang hoặc sans tối giản theo ngành; khung viền ảnh",
+      "chuyen_canh": "Cắt đúng beat, zoom-through, slide",
+      "am_thanh": "Nhạc trend có beat rõ",
+      "cta": "Giỏ hàng / inbox"
+    },
+    {
+      "id": "tvc-15s", "ten": "Quảng cáo thương hiệu 15s", "icon": "🏆",
+      "mo_ta": "Ngắn, chỉn chu, cảm giác thương hiệu lớn; dùng chạy quảng cáo.",
+      "do_dai": "15s", "hop_voi": "Mọi ngành muốn làm thương hiệu",
+      "kich_ban": [
+        "0-2s: hình ảnh mạnh nhất, không chữ thừa",
+        "2-10s: 3 cảnh = 3 lợi ích, mỗi cảnh 1 dòng chữ ngắn",
+        "10-13s: sản phẩm hero xoay/ánh sáng quét",
+        "13-15s: logo + slogan + CTA"
+      ],
+      "chu": "1 font thương hiệu, chữ ít, căn giữa, animation mượt (ease out)",
+      "chuyen_canh": "Match cut, light leak, không dùng hiệu ứng rẻ tiền",
+      "am_thanh": "Nhạc thương mại có bản quyền (thư viện thương mại TikTok), whoosh tinh tế",
+      "cta": "Nút CTA + logo"
+    },
+    {
+      "id": "hau-truong", "ten": "Hậu trường / Quy trình", "icon": "🏭",
+      "mo_ta": "Cho xem cách làm ra sản phẩm, tạo tin tưởng.",
+      "do_dai": "20-50s", "hop_voi": "Đồ ăn, thủ công, thời trang may đo, nội thất, xưởng sản xuất",
+      "kich_ban": [
+        "0-2s: kết quả cuối cùng đẹp nhất + \"Để làm ra cái này mất...\"",
+        "Quy trình 5-8 bước, mỗi bước 2-4s, nhãn bước nhỏ",
+        "Cận tay, chất liệu, ASMR",
+        "Kết: sản phẩm hoàn thiện + giao khách"
+      ],
+      "chu": "Nhãn bước đánh số nhỏ, chữ tối giản",
+      "chuyen_canh": "Match cut theo động tác tay, timelapse",
+      "am_thanh": "ASMR là chính, nhạc nhỏ",
+      "cta": "Đặt làm / inbox"
+    },
+    {
+      "id": "feedback-khach", "ten": "Feedback khách hàng", "icon": "💬",
+      "mo_ta": "Ghép đánh giá, tin nhắn, video khách thật để chứng minh.",
+      "do_dai": "15-40s", "hop_voi": "Mọi ngành",
+      "kich_ban": [
+        "0-2s: con số (\"1.200 khách đã quay lại\") hoặc feedback mạnh nhất",
+        "Chuỗi ảnh chụp tin nhắn/đánh giá bật lên, che tên khách",
+        "Xen video khách dùng sản phẩm",
+        "Kết: cảm ơn + CTA"
+      ],
+      "chu": "Thẻ tin nhắn/bình luận bật lên, sao vàng lấp lánh",
+      "chuyen_canh": "Pop-in từng thẻ, cắt nhanh",
+      "am_thanh": "Tiếng thông báo tin nhắn mỗi thẻ, nhạc vui",
+      "cta": "\"Đến lượt bạn\" + giỏ hàng"
+    },
+    {
+      "id": "khuyen-mai", "ten": "Khuyến mãi / Flash sale", "icon": "⚡",
+      "mo_ta": "Thông báo ưu đãi có hạn, gấp gáp, rõ con số.",
+      "do_dai": "8-20s", "hop_voi": "Mọi ngành, dịp sale 11.11, 12.12, Tết",
+      "kich_ban": [
+        "0-1s: con số giảm giá cực to (\"-50%\") nổ ra",
+        "1-10s: sản phẩm chạy nhanh kèm giá",
+        "Đồng hồ đếm ngược thời gian sale",
+        "Kết: ngày giờ + nơi mua"
+      ],
+      "chu": "Số khổng lồ đỏ/vàng, rung nhẹ; đồng hồ đếm ngược",
+      "chuyen_canh": "Flash, rung khung hình, zoom giật theo beat",
+      "am_thanh": "Nhạc nhanh, tiếng còi/ting, tích tắc đồng hồ",
+      "cta": "\"Chỉ đến 23h59 hôm nay\" (đúng sự thật)"
+    }
+  ],
+  "nganh_hang": [
+    {"id": "my-pham", "ten": "Mỹ phẩm / Làm đẹp", "icon": "💄", "mau": ["#F7D6E0", "#E8A0B4", "#3B2A30"], "font": "Serif thanh lịch + script mảnh", "khong_khi": "Mềm mại, sạch, ánh sáng trong",
+     "canh_quay": ["Texture kem/son quẹt cận cảnh", "Thoa lên da, ánh sáng cửa sổ", "Bao bì xoay trên nền pastel", "Gương mặt tự nhiên sau khi dùng"],
+     "hook_mau": ["Da dầu mụn thử ngay món này", "Son 1 cây đánh được 3 kiểu", "Mình đã bỏ 5 bước skincare nhờ..."],
+     "luu_y": "Không khẳng định chữa/trị mụn, nám, bệnh da; hạn chế trước–sau trên da và giảm cân; dùng lời \"hỗ trợ, cảm nhận\"."},
+    {"id": "thoi-trang", "ten": "Thời trang", "icon": "👗", "mau": ["#111111", "#F2EFEA", "#C8A27A"], "font": "Sans hiện đại in hoa giãn chữ", "khong_khi": "Năng động hoặc tối giản sang",
+     "canh_quay": ["Biến hình đổi đồ theo beat", "Cận chất vải, đường may", "Đi bộ ngoài phố", "Mix 1 món 3 cách phối"],
+     "hook_mau": ["1 chiếc áo, 5 cách phối", "Nấm lùn mặc vậy cao hơn 5cm", "Outfit đi làm dưới 300k"],
+     "luu_y": "Ghi size người mẫu (cao/nặng) để giảm đổi trả."},
+    {"id": "do-an", "ten": "Đồ ăn / F&B", "icon": "🍜", "mau": ["#FF6B2C", "#FFD166", "#2B1B0E"], "font": "Sans tròn đậm, vui", "khong_khi": "Thèm, nóng hổi, nhộn nhịp",
+     "canh_quay": ["Cận khói bốc, nước sốt rưới", "Cắn/kéo sợi phô mai", "Tay làm món nhanh", "Khách ăn ngon miệng"],
+     "hook_mau": ["Quán này 20 năm vẫn xếp hàng", "Món 30k mà đầy topping vậy", "Công thức nước chấm gia truyền"],
+     "luu_y": "Đồ ăn đóng gói: ghi rõ hạn dùng, không nói chữa bệnh."},
+    {"id": "gia-dung", "ten": "Gia dụng / Đồ nhà bếp", "icon": "🏠", "mau": ["#2EC4B6", "#FFFFFF", "#22313F"], "font": "Sans rõ ràng, nhãn kiểu hướng dẫn", "khong_khi": "Tiện lợi, giải quyết vấn đề",
+     "canh_quay": ["Vấn đề trước khi dùng", "Thao tác 1 tay dễ dàng", "Kết quả sạch/gọn", "So sánh với cách cũ"],
+     "hook_mau": ["Mẹ đảm nào cũng cần món này", "Bếp chật? Thử cái này", "Đồ gia dụng đáng tiền nhất năm"],
+     "luu_y": "Demo phải thật, không tua nhanh gây hiểu sai hiệu quả."},
+    {"id": "cong-nghe", "ten": "Công nghệ / Phụ kiện", "icon": "📱", "mau": ["#0A0F1E", "#25F4EE", "#7C5CFF"], "font": "Sans kỹ thuật / mono cho thông số", "khong_khi": "Hiện đại, sắc nét, tối",
+     "canh_quay": ["Đập hộp trên nền tối, đèn viền", "Cận cổng, nút, vật liệu", "Đo test (pin, tốc độ) có số", "Setup bàn làm việc"],
+     "hook_mau": ["Tai nghe 300k đáng mua nhất?", "Phụ kiện iPhone ít ai biết", "Test thật pin 24h"],
+     "luu_y": "Thông số phải đúng nhà sản xuất; ghi rõ hàng chính hãng hay không."},
+    {"id": "me-be", "ten": "Mẹ & Bé", "icon": "🍼", "mau": ["#BDE0FE", "#FFE5EC", "#5A4A42"], "font": "Sans tròn mềm", "khong_khi": "Ấm áp, an toàn, dễ thương",
+     "canh_quay": ["Bé dùng sản phẩm (có sự đồng ý của phụ huynh)", "Tay mẹ thao tác", "Chất liệu an toàn cận", "Khoảnh khắc gia đình"],
+     "hook_mau": ["Mẹ bỉm nào cũng hỏi món này", "Bé nhà mình hết quấy nhờ...", "Đồ sơ sinh nên mua - không nên mua"],
+     "luu_y": "Không khẳng định công dụng y tế; quần áo/đồ chơi ghi độ tuổi; tôn trọng quyền riêng tư của trẻ."},
+    {"id": "suc-khoe", "ten": "Sức khoẻ / TPCN", "icon": "💊", "mau": ["#2D6A4F", "#D8F3DC", "#1B1B1B"], "font": "Sans đáng tin, sạch", "khong_khi": "Tin cậy, khoa học, nhẹ nhàng",
+     "canh_quay": ["Chuyên gia/dược sĩ nói", "Thành phần dạng đồ hoạ", "Thói quen lành mạnh hằng ngày"],
+     "hook_mau": ["3 thói quen buổi sáng giúp...", "Đọc nhãn TPCN thế nào cho đúng"],
+     "luu_y": "TPCN không phải thuốc, không thay thế thuốc chữa bệnh: phải có câu này; không nói chữa khỏi; không trước–sau giảm cân."},
+    {"id": "bat-dong-san", "ten": "Bất động sản", "icon": "🏢", "mau": ["#0B2545", "#C9A227", "#F4F4F4"], "font": "Serif sang + sans mảnh", "khong_khi": "Sang trọng, rộng rãi, đáng đầu tư",
+     "canh_quay": ["Flycam/toàn cảnh", "Đi xuyên căn hộ một mạch (walkthrough)", "View ban công", "Tiện ích xung quanh"],
+     "hook_mau": ["Căn 2PN view sông giá chỉ...", "Đi 5 phút tới trung tâm", "Đừng mua nhà trước khi xem..."],
+     "luu_y": "Giá, pháp lý, diện tích phải đúng; ghi rõ ảnh minh hoạ hay thực tế."},
+    {"id": "du-lich", "ten": "Du lịch / Khách sạn", "icon": "🏝️", "mau": ["#00A6FB", "#FFD60A", "#FFFFFF"], "font": "Serif xếp tầng tên địa điểm + script", "khong_khi": "Bay bổng, khám phá, chill",
+     "canh_quay": ["Cảnh rộng đẹp nhất", "POV đi vào phòng/resort", "Ăn uống địa phương", "Hoàng hôn"],
+     "hook_mau": ["Resort 1 triệu/đêm mà đẹp vậy", "Lịch trình 3N2Đ chi tiết", "Chỗ này chưa ai biết"],
+     "luu_y": "Giá theo mùa phải ghi thời điểm."},
+    {"id": "giao-duc", "ten": "Giáo dục / Khoá học", "icon": "📚", "mau": ["#3A86FF", "#FFBE0B", "#1D1D1D"], "font": "Sans rõ, nhấn từ khoá bằng màu", "khong_khi": "Rõ ràng, truyền cảm hứng",
+     "canh_quay": ["Giảng viên nói thẳng camera", "Màn hình/bảng minh hoạ", "Học viên trước–sau (kết quả học)"],
+     "hook_mau": ["Sai lầm 90% người học... mắc", "Học cái này 5 phút mỗi ngày", "Mình từ 0 đến..."],
+     "luu_y": "Không cam kết kết quả tuyệt đối (đảm bảo đậu, thu nhập)."},
+    {"id": "xe", "ten": "Ô tô / Xe máy", "icon": "🚗", "mau": ["#111111", "#E63946", "#F1FAEE"], "font": "Sans đậm nghiêng tốc độ", "khong_khi": "Mạnh mẽ, tốc độ, chất",
+     "canh_quay": ["Xe lướt qua máy quay", "Cận đèn, mâm, nội thất", "Tiếng pô/khởi động", "Rửa xe/độ xe trước–sau"],
+     "hook_mau": ["Độ xe 2 triệu mà khác hẳn", "Xe cũ 300 triệu nên mua con nào"],
+     "luu_y": "Không quay hành vi lái nguy hiểm/vi phạm luật giao thông."},
+    {"id": "rieng-xe-dap", "ten": "Xe đạp", "icon": "🚲", "mau": ["#13272D", "#40DEC1", "#F4FCF9"], "font": "Sans rõ nét, chữ kỹ thuật gọn", "khong_khi": "Rõ chi tiết, thực tế, theo nhịp thao tác",
+     "canh_quay": ["Toàn xe nhìn ngang", "Cận phuộc trước gần bánh trước", "Cận yên và cọc yên", "Cận đĩa phanh và heo phanh", "Cận xích, líp và củ đề phía truyền động", "Thao tác thực tế trên đúng bộ phận"],
+     "hook_mau": ["Nhìn kỹ từng chi tiết của chiếc xe này", "Cùng xem chiếc xe này từ tổng thể đến cận cảnh", "Bộ phận nào đang nằm trong khung hình?"],
+     "luu_y": "Mỗi câu gắn đúng bộ phận nhìn thấy. Chỉ nêu tên mẫu, hãng, số tốc độ, loại phanh và thông số khi có căn cứ từ nguồn."},
+    {"id": "noi-that", "ten": "Nội thất / Decor", "icon": "🛋️", "mau": ["#E9E4DA", "#8B6F47", "#2F2F2F"], "font": "Serif mảnh tối giản", "khong_khi": "Ấm cúng, tinh tế",
+     "canh_quay": ["Trước–sau căn phòng", "Ánh nắng qua cửa", "Cận chất gỗ/vải", "Lắp đặt tua nhanh"],
+     "hook_mau": ["Phòng 12m² thành studio", "Decor dưới 1 triệu"],
+     "luu_y": "Kích thước sản phẩm ghi rõ."},
+    {"id": "spa", "ten": "Spa / Salon / Nail", "icon": "💅", "mau": ["#F1E3D3", "#B08968", "#FFFFFF"], "font": "Script + serif", "khong_khi": "Thư giãn, chăm sóc, sang",
+     "canh_quay": ["Không gian spa", "Tay kỹ thuật viên cận", "Khách thư giãn", "Kết quả tóc/móng"],
+     "hook_mau": ["Bộ nail này làm mất 2 tiếng", "Gội đầu dưỡng sinh có gì?"],
+     "luu_y": "Dịch vụ thẩm mỹ xâm lấn có quy định quảng cáo riêng; không trước–sau y khoa."},
+    {"id": "cafe", "ten": "Quán cafe / Nhà hàng", "icon": "☕", "mau": ["#6F4E37", "#EED9C4", "#1E1E1E"], "font": "Serif ấm + chữ viết tay", "khong_khi": "Chill, ấm, góc sống ảo",
+     "canh_quay": ["Pha chế cận (rót sữa, latte art)", "Góc ngồi đẹp", "Khách check-in", "Menu nổi bật"],
+     "hook_mau": ["Quán cafe có góc này ai cũng chụp", "Đồ uống mới tháng này"],
+     "luu_y": "Ghi địa chỉ, giờ mở cửa ở cuối."},
+    {"id": "trang-suc", "ten": "Trang sức / Phụ kiện", "icon": "💍", "mau": ["#0D0D0D", "#D4AF37", "#FAFAFA"], "font": "Serif cao cấp, chữ giãn", "khong_khi": "Lấp lánh, cao cấp",
+     "canh_quay": ["Macro lấp lánh xoay", "Đeo lên tay/cổ", "Hộp quà mở ra", "Ánh đèn quét"],
+     "hook_mau": ["Quà tặng cô ấy không thể chê", "Bạc 925 thật hay giả?"],
+     "luu_y": "Ghi rõ chất liệu (vàng, bạc, mạ)."},
+    {"id": "thu-cung", "ten": "Thú cưng", "icon": "🐶", "mau": ["#FFB703", "#8ECAE6", "#023047"], "font": "Sans tròn vui nhộn", "khong_khi": "Dễ thương, hài hước",
+     "canh_quay": ["Phản ứng của thú cưng", "Dùng sản phẩm (ăn, chơi)", "Trước–sau tắm/cắt tỉa"],
+     "hook_mau": ["Boss nhà mình phát cuồng món này", "Mèo kén ăn thử ngay"],
+     "luu_y": "Không quay cảnh làm thú cưng sợ hãi/bị đau."}
+  ],
+  "tong_cam_xuc": [
+    {"id": "sang-trong", "ten": "Sang trọng", "icon": "🥂", "nhac": "Piano/strings, R&B chậm", "nhip_cat": "2.5-4s/cảnh", "chu": "Serif mảnh, chữ giãn, ít chữ", "chuyen_canh": "Cross-dissolve, light leak, match cut"},
+    {"id": "nang-dong", "ten": "Năng động", "icon": "⚡", "nhac": "EDM/hip-hop trend nhanh", "nhip_cat": "0.8-1.5s/cảnh", "chu": "Sans khối đậm, nghiêng", "chuyen_canh": "Whip pan, flash, zoom giật theo beat"},
+    {"id": "vui-nhon", "ten": "Vui nhộn", "icon": "😆", "nhac": "Nhạc meme, ukulele", "nhip_cat": "1-2s/cảnh", "chu": "Sans tròn nhiều màu, sticker, emoji", "chuyen_canh": "Pop, nảy, boing, tiny planet"},
+    {"id": "nhe-nhang", "ten": "Nhẹ nhàng / Chill", "icon": "🌿", "nhac": "Lo-fi, acoustic", "nhip_cat": "2-3s/cảnh", "chu": "Viết tay + serif nhỏ", "chuyen_canh": "Dissolve, film burn nhẹ"},
+    {"id": "chuyen-nghiep", "ten": "Chuyên nghiệp", "icon": "💼", "nhac": "Corporate nhẹ, gần như không có", "nhip_cat": "2-3s/cảnh", "chu": "Sans sạch, lower-third", "chuyen_canh": "Cắt thẳng, slide gọn"},
+    {"id": "cam-xuc", "ten": "Cảm xúc / Truyền cảm hứng", "icon": "🥹", "nhac": "Cinematic build-up", "nhip_cat": "Chậm rồi nhanh dần đến cao trào", "chu": "Serif lớn, chữ hiện từng dòng", "chuyen_canh": "Black-out, slow motion, match cut"}
+  ]
+}

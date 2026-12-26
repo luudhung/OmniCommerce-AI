@@ -1,0 +1,25 @@
+Shotcraft integration in Dinh Hung Luu Studio
+
+Upstream: https://github.com/Vincentwei1021/video-shotcraft
+Revision: 71d8bb7baa8c06a1bf74e2b6b6ce25169f314dc1
+Code and documentation license: Apache-2.0.
+A copy is included at vendor/shotcraft/LICENSE and Apache-2.0.txt.
+Shot recipe attributions: vendor/shotcraft/references/shots/ATTRIBUTION.md.
+BGM credits: vendor/shotcraft/assets/audio/ATTRIBUTION.md.
+Historical template audio: vendor/shotcraft/template/public/audio/ATTRIBUTION.md.
+
+Studio adds local persistence, media integration, editable product cards,
+Vietnamese interface strings, embedded Workbench, AI planning and export.
+Upstream demonstration cards retain their original sample text and screenshots.
+Use Studio product cards or your own media for product-specific content.
+
+Remotion and its packages have separate licensing terms. Bundling Shotcraft
+under Apache-2.0 does not grant a Remotion commercial/distribution license.
+Review the applicable terms before distributing the integrated application:
+https://www.remotion.dev/docs/license
+
+Rebuild after copying source to another machine:
+Use Studio's Shotcraft setup command (lib/shotcraft-setup.mjs). It restores
+the library junction, installs the pinned dependencies, builds the Workbench
+and prepares Chrome Headless Shell. Generated files, node_modules and user
+projects are not source files for redistribution.

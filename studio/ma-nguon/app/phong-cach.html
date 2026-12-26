@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chọn phong cách video</title>
+<style>
+:root{--bg:#0e1014;--panel:#161920;--panel2:#1d2129;--line:#2a2f3a;--text:#e8eaef;--muted:#8a92a2;--accent:#ff3b5c;--accent2:#25f4ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:15px}.logo b{color:var(--accent)}
+header a{color:var(--muted);text-decoration:none;margin-left:auto;font-size:13px}
+header a:hover{color:var(--text)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;max-width:1400px;margin:0 auto;padding:20px 16px 60px}
+h2{font-size:16px;margin:26px 0 4px}
+h2:first-child{margin-top:4px}
+h2 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;margin-right:8px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;text-align:left;color:inherit;font:inherit;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#454c5b;transform:translateY(-1px)}
+.card.on{border-color:var(--accent2);box-shadow:0 0 0 1px var(--accent2);background:#18242a}
+.card .ic{font-size:22px}
+.card .t{font-weight:600;margin:4px 0 2px}
+.card .d{color:var(--muted);font-size:12px}
+.card .sw{display:flex;gap:4px;margin-top:8px}
+.card .sw i{width:18px;height:18px;border-radius:5px;border:1px solid rgba(255,255,255,.15)}
+.side{position:sticky;top:70px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;max-height:calc(100vh - 90px);overflow:auto}
+.side h3{margin:0 0 10px;font-size:15px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px}
+.chip.empty{color:var(--muted);border-style:dashed}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 4px}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:inherit;font:inherit}
+textarea{resize:vertical;min-height:60px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent2)}
+button.primary{width:100%;margin-top:14px;background:var(--accent);border:0;border-radius:10px;padding:11px;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{width:100%;margin-top:8px;background:none;border:1px solid var(--line);border-radius:10px;padding:9px;color:inherit;font:inherit;cursor:pointer}
+.plan{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.plan b{color:var(--accent2)}
+.plan ol{padding-left:18px;margin:6px 0}
+.plan li{margin-bottom:4px}
+.warn{background:#2a2112;border:1px solid #5c4513;color:#ffcf70;border-radius:8px;padding:8px 10px;font-size:12px;margin-top:10px}
+.ok{background:#11261c;border:1px solid #1f5c3d;color:#7ee2a8;border-radius:8px;padding:8px 10px;font-size:13px;margin-top:10px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.side{position:static;max-height:none}}
+</style>
+<link rel="stylesheet" href="/studio-ui.css">
+</head>
+<body class="style-picker">
+<header>
+  <div class="logo">Chọn phong cách <b>video</b></div>
+  <a href="/">← Về trình dựng video</a>
+</header>
+
+<div class="wrap">
+  <main>
+    <h2><span>1</span>Kiểu video</h2>
+    <p class="sub">Video dùng để làm gì? Chọn 1 kiểu.</p>
+    <div class="grid" id="g-kieu"></div>
+
+    <h2><span>2</span>Ngành hàng</h2>
+    <p class="sub">Màu sắc, font chữ và cảnh quay sẽ theo ngành.</p>
+    <div class="grid" id="g-nganh"></div>
+
+    <h2><span>3</span>Tông cảm xúc</h2>
+    <p class="sub">Quyết định nhạc, nhịp cắt và kiểu chuyển cảnh.</p>
+    <div class="grid" id="g-tong"></div>
+  </main>
+
+  <aside class="side">
+    <h3>Phiếu yêu cầu</h3>
+    <div class="pick" id="pick"></div>
+    <label for="shop">Tên shop / thương hiệu</label>
+    <input id="shop" placeholder="VD: Techmind">
+    <label for="sp">Sản phẩm / dịch vụ</label>
+    <input id="sp" placeholder="VD: Máy hút bụi cầm tay X1">
+    <label for="gia">Giá (nếu có)</label>
+    <input id="gia" placeholder="VD: 590.000đ, sale còn 390.000đ">
+    <label for="noibat">Điểm nổi bật muốn nói</label>
+    <textarea id="noibat" placeholder="Mỗi dòng 1 ý"></textarea>
+    <label for="dodai">Độ dài mong muốn</label>
+    <select id="dodai"><option value="">Theo gợi ý của kiểu video</option><option>15 giây</option><option>30 giây</option><option>45 giây</option><option>60 giây</option></select>
+    <label for="ghichu">Ghi chú thêm (cảnh đã có, link sản phẩm...)</label>
+    <textarea id="ghichu"></textarea>
+    <button class="primary" id="send" disabled>Gửi yêu cầu dựng video</button>
+    <button class="ghost" id="copy">Sao chép yêu cầu</button>
+    <div id="msg"></div>
+    <div class="plan" id="plan"></div>
+  </aside>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D = null;
+const sel = {kieu: null, nganh: null, tong: null};
+// mở trong app (lớp phủ của bảng ⚡ AI ATD edit, ?trong-app=1): gửi phiếu xong báo bảng điền luôn; bỏ link về Studio (lớp phủ có nút ✕)
+const TRONG_APP = new URLSearchParams(location.search).get('trong-app') === '1' && window.parent !== window;
+if (TRONG_APP) document.querySelector('header a').hidden = true;
+
+function card(type, x) {
+  const d = type === 'kieu' ? `${esc(x.mo_ta)}<br>⏱ ${esc(x.do_dai)}`
+    : type === 'nganh' ? esc(x.khong_khi)
+    : `${esc(x.nhac)} · ${esc(x.nhip_cat)}`;
+  const sw = type === 'nganh' ? `<div class="sw">${x.mau.map(c => `<i style="background:${c}"></i>`).join('')}</div>` : '';
+  return `<button class="card ${sel[type] === x.id ? 'on' : ''}" data-type="${type}" data-id="${x.id}">
+    <div class="ic">${x.icon}</div><div class="t">${esc(x.ten)}</div><div class="d">${d}</div>${sw}</button>`;
+}
+function render() {
+  $('#g-kieu').innerHTML = D.kieu_video.map(x => card('kieu', x)).join('');
+  $('#g-nganh').innerHTML = D.nganh_hang.map(x => card('nganh', x)).join('');
+  $('#g-tong').innerHTML = D.tong_cam_xuc.map(x => card('tong', x)).join('');
+  const k = get('kieu'), n = get('nganh'), t = get('tong');
+  $('#pick').innerHTML = [['kieu', k, 'Kiểu video'], ['nganh', n, 'Ngành hàng'], ['tong', t, 'Tông']]
+    .map(([_, x, lb]) => x ? `<span class="chip">${x.icon} ${esc(x.ten)}</span>` : `<span class="chip empty">${lb}?</span>`).join('');
+  $('#send').disabled = !(k && n && t);
+  $('#plan').innerHTML = k ? `
+    <b>Kịch bản khung (${esc(k.do_dai)})</b>
+    <ol>${k.kich_ban.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div><b>Chữ:</b> ${esc(k.chu)}${t ? '; ' + esc(t.chu) : ''}</div>
+    <div><b>Chuyển cảnh:</b> ${esc(k.chuyen_canh)}${t ? '; ' + esc(t.chuyen_canh) : ''}</div>
+    <div><b>Âm thanh:</b> ${esc(k.am_thanh)}${t ? '; nhạc ' + esc(t.nhac) : ''}</div>
+    ${n ? `<div><b>Cảnh nên quay:</b> ${n.canh_quay.map(esc).join(' · ')}</div>
+           <div><b>Câu mở gợi ý:</b> ${n.hook_mau.map(h => '“' + esc(h) + '”').join(' · ')}</div>
+           <div class="warn">⚠ ${esc(n.luu_y)}</div>` : ''}` : '<span class="sub">Chọn kiểu video để xem kịch bản khung.</span>';
+}
+const get = type => {
+  const list = {kieu: D.kieu_video, nganh: D.nganh_hang, tong: D.tong_cam_xuc}[type];
+  return list.find(x => x.id === sel[type]) || null;
+};
+document.addEventListener('click', e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  sel[c.dataset.type] = c.dataset.id; $('#msg').innerHTML = ''; render();
+});
+
+function phieu() {
+  const k = get('kieu'), n = get('nganh'), t = get('tong');
+  return {
+    kieu_video: sel.kieu, nganh_hang: sel.nganh, tong_cam_xuc: sel.tong,
+    ten: {kieu: k && k.ten, nganh: n && n.ten, tong: t && t.ten},
+    shop: $('#shop').value.trim(), san_pham: $('#sp').value.trim(), gia: $('#gia').value.trim(),
+    diem_noi_bat: $('#noibat').value.split('\n').map(s => s.trim()).filter(Boolean),
+    do_dai: $('#dodai').value, ghi_chu: $('#ghichu').value.trim()
+  };
+}
+function phieuText(p) {
+  return `Dựng video ${p.ten.kieu} – ngành ${p.ten.nganh} – tông ${p.ten.tong} (skill video-phong-cach + tiktok-edit-viral).
+Shop: ${p.shop || '(chưa ghi)'}
+Sản phẩm: ${p.san_pham || '(chưa ghi)'}
+Giá: ${p.gia || '(không)'}
+Điểm nổi bật:
+${p.diem_noi_bat.map(s => '- ' + s).join('\n') || '- (chưa ghi)'}
+Độ dài: ${p.do_dai || 'theo gợi ý'}
+Ghi chú: ${p.ghi_chu || '(không)'}`;
+}
+$('#send').onclick = async () => {
+  const p = phieu();
+  try {
+    const r = await (await fetch('/api/phieu', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(p)})).json();
+    if (r.ok === false) throw new Error(r.error);
+    if (TRONG_APP) { $('#msg').innerHTML = '<div class="ok">✓ Đã điền vào AI ATD edit</div>'; parent.postMessage({loai: 'phieu-atd', phieu: p}, location.origin); return; }
+    $('#msg').innerHTML = `<div class="ok">✓ Đã lưu phiếu <b>${esc(r.file)}</b>.<br>Nhắn Claude: “dựng video theo phiếu mới nhất”.</div>`;
+  } catch (err) { $('#msg').innerHTML = `<div class="warn">Không lưu được: ${esc(err.message)}. Bấm “Sao chép yêu cầu” rồi dán cho Claude.</div>`; }
+};
+$('#copy').onclick = async () => {
+  const txt = phieuText(phieu());
+  try { await navigator.clipboard.writeText(txt); $('#msg').innerHTML = '<div class="ok">✓ Đã sao chép, dán vào chat cho Claude.</div>'; }
+  catch { $('#msg').innerHTML = `<div class="warn">Trình duyệt chặn sao chép, chép tay đoạn này:<br><pre style="white-space:pre-wrap">${esc(txt)}</pre></div>`; }
+};
+
+(async () => {
+  try { D = await (await fetch('/phong-cach.json')).json(); render(); }
+  catch (err) { document.querySelector('main').innerHTML = '<p class="warn">Không đọc được danh sách phong cách: ' + esc(err.message) + '</p>'; }
+})();
+</script>
+<script src="/lib/i18n-en.js"></script>
+<script src="/lib/i18n.js"></script>
+</body>
+</html>

@@ -1,6 +1,8 @@
 // Danh sách file nhận được + hàng đợi xử lý (AI) + hàng đợi đăng (mỗi nền tảng 1 luồng) + lịch hẹn giờ đăng.
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import { DU_LIEU, caiDat, luuCaiDat, docJson, ghiJson } from './config.mjs';
 import { tuyChonCua, lamSachTuyChon, dsPhat } from './publish-options.mjs';
@@ -9,6 +11,7 @@ export { tuyChonCua };
 import * as XL from './media.mjs';
 import * as TVB from './cover-library.mjs';
 import * as AI from './ai.mjs';
+import { editAndExport, studioProject } from './studio-integration.mjs';
 import * as DANG from './publisher.mjs';
 import * as CB from './browser-automation.mjs';
 import * as LICH from './schedule.mjs';
@@ -94,6 +97,11 @@ export function sanPhamDaGhim(kid, tuKhoa = '') {
 // Thanh % lúc xử lý: mỗi bước chiếm 1 khoảng; trong bước, % tăng dần theo thời gian (chậm dần, không bao giờ tự đầy)
 // vì không biết trước nghe lời nói / AI viết mất bao lâu. t = số giây thường mất của bước đó.
 const KHOANG_BUOC = [
+  [/^Đưa clip/, 2, 7, 12],
+  [/^AI (ChatGPT|Claude) đang phân tích clip/, 7, 32, 60],
+  [/^Đang dựng timeline/, 32, 46, 40],
+  [/^Đang xuất MP4/, 46, 62, 75],
+  [/^Đưa MP4 về thư viện đăng/, 62, 65, 10],
   [/^Đọc video/, 0, 5, 3],
   [/^Tạo ảnh bìa/, 5, 10, 3],
   [/^Cắt khung/, 10, 20, 6],
@@ -110,7 +118,8 @@ export function tienDo(job) {
   if (/^Nghe lời nói/.test(job.buoc))
     giay = Math.max(15, Math.min(240, (job.thong_tin?.giay || 60) * 0.6));
   const qua = Math.max(0, (Date.now() - (job.buoc_luc || Date.now())) / 1000);
-  return Math.round(tu + (den - tu) * (1 - Math.exp(-qua / giay)));
+  const pct = tu + (den - tu) * (1 - Math.exp(-qua / giay));
+  return Math.round(job.studio?.xong ? 65 + pct * 0.35 : pct);
 }
 
 // Đang có việc không nên cắt ngang (nhận file, AI xử lý, đăng bài): tự nâng cấp chờ xong mới làm
@@ -173,17 +182,21 @@ export function dangNhanThat(j) {
   if (j.trang_thai !== 'dang-tai' || j.tam_dung) return false;
   return Date.now() - lanCuoiNhan(j) < 3 * 60e3;
 }
-export function dangBan() {
-  return DS.some(
-    (j) => dangNhanThat(j) || ['cho-xu-ly', 'dang-xu-ly', 'dang-dang'].includes(j.trang_thai),
+function dangXuLyViec(job) {
+  return (
+    job.trang_thai === 'dang-xu-ly' ||
+    (job.trang_thai === 'cho-xu-ly' && (!job.studio || job.studio.xong || studioReady(job, false)))
   );
+}
+
+export function dangBan() {
+  return DS.some((j) => dangNhanThat(j) || j.trang_thai === 'dang-dang' || dangXuLyViec(j));
 }
 // Đang bận việc gì (để giao diện ghi "sẽ nâng cấp khi xong việc")
 export function viecDangBan() {
   if (DS.some((j) => j.trang_thai === 'dang-dang')) return 'đang đăng video';
   if (DS.some((j) => dangNhanThat(j))) return 'đang nhận video';
-  if (DS.some((j) => ['cho-xu-ly', 'dang-xu-ly'].includes(j.trang_thai)))
-    return 'AI đang xử lý video';
+  if (DS.some(dangXuLyViec)) return 'AI đang xử lý video';
   return '';
 }
 
@@ -280,15 +293,67 @@ export function thuMucNhan(hs, luc) {
   fs.mkdirSync(t, { recursive: true });
   return t;
 }
+let downloadDir;
+function thuMucDownloads() {
+  if (downloadDir) return downloadDir;
+  let folder = process.env.LDH_DOWNLOADS_DIR;
+  if (!folder && process.platform === 'win32') {
+    try {
+      const output = execFileSync(
+        'reg.exe',
+        [
+          'query',
+          'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\User Shell Folders',
+          '/v',
+          '{374DE290-123F-4565-9164-39C4925E467B}',
+        ],
+        { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] },
+      );
+      folder = output
+        .match(/REG_(?:EXPAND_)?SZ\s+([^\r\n]+)/)?.[1]
+        .trim()
+        .replace(/%([^%]+)%/g, (whole, name) => process.env[name] || whole);
+    } catch {
+      // Windows uses the regular Downloads path if no override exists.
+    }
+  }
+  const dir = path.resolve(folder || path.join(os.homedir(), 'Downloads'));
+  fs.mkdirSync(dir, { recursive: true });
+  return (downloadDir = dir);
+}
+
+export const KIEU_CHUYEN = {
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.png': 'image/png',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.heic': 'image/heic',
+  '.heif': 'image/heif',
+  '.avif': 'image/avif',
+  '.bmp': 'image/bmp',
+  '.tif': 'image/tiff',
+  '.tiff': 'image/tiff',
+  '.mp4': 'video/mp4',
+  '.m4v': 'video/mp4',
+  '.mov': 'video/quicktime',
+  '.webm': 'video/webm',
+  '.mkv': 'video/x-matroska',
+  '.avi': 'video/x-msvideo',
+  '.3gp': 'video/3gpp',
+  '.mpeg': 'video/mpeg',
+  '.mpg': 'video/mpeg',
+};
+
 export function xepThuMuc() {
   let doi = false;
   const luuGoc = path.resolve(caiDat().thu_muc_luu).toLowerCase();
   for (const job of DS) {
-    if (!job.file || !fs.existsSync(job.file)) continue;
+    if (job.tai_xuong || job.gui_den || !job.file || !fs.existsSync(job.file)) continue;
     if (!path.resolve(job.file).toLowerCase().startsWith(luuGoc)) continue; // file khách để chỗ khác: không đụng
     const hs = HS.lay(job.ho_so) || HS.dangChon();
     let dich;
-    if (job.chi_chuyen) {
+    if (job.chi_chuyen || (job.studio && !job.studio.xong)) {
       if (job.trang_thai === 'dang-tai') continue;
       dich = thuMucNhan(hs, job.tao_luc); // đổi tên shop: file đã nhận theo sang thư mục shop mới, không lạc
     } else {
@@ -372,17 +437,38 @@ export function taoHoacTiepTuc(o) {
   const kichThuoc = Math.max(0, Math.floor(Number(o.kich_thuoc) || 0));
   if (kichThuoc > 20 * 1024 ** 3) throw new Error('File lớn hơn 20 GB');
   const dau = /^[0-9a-f]{16}$/.test(o.dau || '') ? o.dau : '';
+  const guiDen = o.gui_den || '';
+  const chiChuyen = Boolean(guiDen) || o.sau_ai === 'chi-chuyen';
+  const taiXuong = chiChuyen && o.nguon === 'dien-thoai';
+  const kieuChuyen = KIEU_CHUYEN[path.extname(String(o.ten)).toLowerCase()];
+  if (guiDen && (!kieuChuyen || !kichThuoc)) throw new Error('Chọn ảnh hoặc video có dữ liệu');
+  const loai = guiDen ? phanLoai(String(o.ten), kieuChuyen) : phanLoai(String(o.ten), o.loai);
+  const studio = loai === 'video' && !chiChuyen ? studioUpload(o.studio) : null;
+  const duyetDienThoai = Boolean(studio && o.nguon === 'dien-thoai' && studio.thu === 1);
   const cu = DS.find(
     (j) =>
-      j.trang_thai === 'dang-tai' &&
-      j.kich_thuoc === kichThuoc &&
+      (j.trang_thai === 'dang-tai' || Boolean(studio)) &&
+      (j.gui_den || '') === guiDen &&
+      Boolean(j.chi_chuyen) === chiChuyen &&
+      (studio ? j.studio && j.studio.id === studio.id && j.studio.thu === studio.thu : !j.studio) &&
+      (j.kich_thuoc_goc || j.kich_thuoc) === kichThuoc &&
       j.thiet_bi === (o.thiet_bi || '') &&
       ((dau && j.dau === dau) ||
         (j.ten_goc === o.ten && j.sua_luc === (o.sua_luc || 0) && (!dau || !j.dau))),
   );
   if (cu) return cu;
+  if (
+    studio &&
+    DS.some(
+      (j) =>
+        j.thiet_bi === o.thiet_bi &&
+        j.studio?.id === studio.id &&
+        (j.studio.thu === studio.thu || j.studio.tong !== studio.tong),
+    )
+  ) {
+    throw new Error('Danh sách clip của lượt dựng đã thay đổi. Hãy tạo lượt gửi mới');
+  }
   const hs = HS.lay(o.ho_so) || HS.dangChon();
-  const chiChuyen = o.sau_ai === 'chi-chuyen';
   // Lượt gửi nhiều file 1 lần (điện thoại chọn 5 file): để máy tính hiện "Đang nhận file 2/5" + thanh tổng
   const l =
     o.lo && typeof o.lo === 'object' && /^[a-z0-9]{6,24}$/.test(String(o.lo.id || ''))
@@ -399,7 +485,13 @@ export function taoHoacTiepTuc(o) {
     : null;
   if (chiChuyen && kichThuoc > 2 * 1024 ** 3)
     throw new Error('Chỉ chuyển file: mỗi file tối đa 2 GB');
-  const thuMuc = chiChuyen ? thuMucNhan(hs) : path.join(damBaoThuMucShop(hs), MUC_TT.cho);
+  let thuMuc;
+  if (guiDen) {
+    thuMuc = path.join(DU_LIEU, 'gui-dien-thoai', guiDen);
+    fs.mkdirSync(thuMuc, { recursive: true });
+  } else if (taiXuong) thuMuc = thuMucDownloads();
+  else if (chiChuyen || studio) thuMuc = thuMucNhan(hs);
+  else thuMuc = path.join(damBaoThuMucShop(hs), MUC_TT.cho);
   const ten = tenKhongTrung(thuMuc, tenAnToan(o.ten));
   const file = path.join(thuMuc, ten);
   fs.writeFileSync(file + '.dang-tai', '');
@@ -407,13 +499,13 @@ export function taoHoacTiepTuc(o) {
   let sauAi = md.sau_ai;
   if (SAU_AI.includes(o.sau_ai)) sauAi = o.sau_ai;
   else if (typeof o.tu_dang === 'boolean') sauAi = o.tu_dang ? 'dang-ngay' : 'cho-duyet';
-  if (chiChuyen) sauAi = 'cho-duyet';
+  if (chiChuyen || duyetDienThoai) sauAi = 'cho-duyet';
   const job = {
     id: Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
     ten_goc: String(o.ten || ten).slice(0, 200),
     file,
     file_tam: file + '.dang-tai',
-    loai: phanLoai(ten, o.loai),
+    loai,
     kich_thuoc: kichThuoc,
     sua_luc: o.sua_luc || 0,
     dau,
@@ -425,11 +517,15 @@ export function taoHoacTiepTuc(o) {
     buoc: '',
     ghi_chu: String(o.ghi_chu || '').slice(0, 2000),
     ho_so: hs.id,
-    nen_tang: chiChuyen ? {} : nenTangMoi(hs, o.nen_tang),
+    nen_tang: chiChuyen || (studio && studio.thu !== 1) ? {} : nenTangMoi(hs, o.nen_tang),
     sau_ai: sauAi,
     dang: {},
     ...(chiChuyen ? { chi_chuyen: true } : {}),
+    ...(taiXuong ? { tai_xuong: true } : {}),
+    ...(guiDen ? { gui_den: guiDen } : {}),
+    ...(duyetDienThoai ? { dt_cho_duyet: true } : {}),
     ...(lo ? { lo } : {}),
+    ...(studio ? { studio } : {}),
   };
   DS.unshift(job);
   luu();
@@ -437,25 +533,98 @@ export function taoHoacTiepTuc(o) {
   return job;
 }
 
+function studioUpload(input) {
+  if (!input) return null;
+  const { id, thu, tong } = input;
+  if (
+    !/^[a-z0-9]{8,40}$/.test(id) ||
+    !Number.isInteger(thu) ||
+    !Number.isInteger(tong) ||
+    thu < 1 ||
+    thu > tong ||
+    tong > 500
+  )
+    throw new Error('Thông tin lượt dựng không hợp lệ');
+  return { id, thu, tong, provider: caiDat().studio_provider === 'claude' ? 'claude' : 'chatgpt' };
+}
+
+function studioBatch(job) {
+  return DS.filter((j) => j.studio?.id === job.studio.id && j.thiet_bi === job.thiet_bi).sort(
+    (a, b) => a.studio.thu - b.studio.thu,
+  );
+}
+
+function studioReady(job, enqueue = true) {
+  const batch = studioBatch(job);
+  const lead = batch[0];
+  if (lead.studio.thu !== 1 || lead.trang_thai !== 'cho-xu-ly') return false;
+  const count = batch.filter((j) => j.nhan_xong_luc).length;
+  if (count !== lead.studio.tong) {
+    lead.buoc = `Chờ nhận clip nguồn (${count}/${lead.studio.tong})`;
+    return false;
+  }
+  lead.buoc = 'Chờ AI dựng video';
+  if (enqueue) themXuLy(lead.id);
+  return true;
+}
+
+async function xuLyStudio(job, thuMuc, buoc) {
+  const hs = HS.lay(job.ho_so) || HS.dangChon();
+  const sources = studioBatch(job).map((j) => ({ id: j.id, file: j.file_goc || j.file }));
+  if (sources.length !== job.studio.tong || sources.some((source) => !fs.existsSync(source.file)))
+    throw new Error('Thiếu clip nguồn của lượt dựng');
+  const output = path.join(damBaoThuMucShop(hs), MUC_TT.cho, `Video-dung-${job.id}.mp4`);
+  const name = path.parse(job.ten_goc).name;
+  const size = await editAndExport({
+    id: job.id,
+    sources,
+    dir: thuMuc,
+    output,
+    provider: job.studio.provider,
+    name,
+    shop: hs.ten,
+    industry: hs.ai?.nganh_hang,
+    notes: job.ghi_chu,
+    progress: buoc,
+  });
+  const info = await XL.thongTin(output);
+  if (!info.giay || !info.rong) throw new Error('Không đọc được MP4 từ trình dựng');
+  job.file_goc = job.file;
+  job.kich_thuoc_goc = job.kich_thuoc;
+  job.file = output;
+  job.kich_thuoc = size;
+  job.thong_tin = info;
+  job.studio.xong = true;
+  // Ghi nhận đường dẫn MP4 trước khi chuyển sang bước viết và đăng.
+  luuNgay();
+}
+
 export function taiXong(job) {
   fs.renameSync(job.file_tam, job.file);
   delete job.file_tam;
   job.nhan_xong_luc = Date.now();
-  job.trang_thai = job.loai === 'video' && !job.chi_chuyen ? 'cho-xu-ly' : 'da-luu';
+  job.trang_thai =
+    job.loai === 'video' && !job.chi_chuyen && (!job.studio || job.studio.thu === 1)
+      ? 'cho-xu-ly'
+      : 'da-luu';
+  if (job.studio) {
+    luuNgay();
+    studioReady(job);
+  } else if (job.loai === 'video' && !job.chi_chuyen) themXuLy(job.id);
   luu();
-  if (job.loai === 'video' && !job.chi_chuyen) themXuLy(job.id);
 }
 
 // Video đã "chỉ chuyển" về máy: bấm "Đăng video này" thì cho AI xem, viết rồi chờ duyệt như video thường
 export function dangFileDaNhan(id) {
   const job = lay(id);
   if (!job) throw new Error('Không thấy file này');
-  if (!job.chi_chuyen || job.loai !== 'video' || job.trang_thai !== 'da-luu')
+  if (job.gui_den || !job.chi_chuyen || job.loai !== 'video' || job.trang_thai !== 'da-luu')
     throw new Error('File này không phải video chỉ chuyển về máy');
   if (!job.file || !fs.existsSync(job.file))
     throw new Error('Không thấy file trên máy (đã bị xóa / chuyển chỗ khác)');
   const hs = HS.lay(job.ho_so) || HS.dangChon();
   delete job.chi_chuyen;
+  delete job.tai_xuong;
   job.nen_tang = nenTangMoi(hs);
   job.sau_ai = 'cho-duyet';
   job.trang_thai = 'cho-xu-ly';
@@ -468,14 +637,24 @@ export function xoa(id) {
   const i = DS.findIndex((j) => j.id === id);
   if (i < 0) return;
   const job = DS[i];
-  if (['dang-xu-ly', 'dang-dang'].includes(job.trang_thai))
+  if (
+    ['dang-xu-ly', 'dang-dang'].includes(job.trang_thai) ||
+    (job.studio && studioBatch(job)[0]?.trang_thai === 'dang-xu-ly')
+  )
     throw new Error('Video đang xử lý / đang đăng, chờ xong rồi xóa');
   if (job.trang_thai === 'dang-tai' && job.file_tam) {
     fs.rmSync(job.file_tam, { force: true });
     xoaPhanPhu(job);
   }
+  if (job.gui_den && job.file) fs.rmSync(job.file, { force: true });
   fs.rmSync(path.join(THU_MUC_VIEC, job.id), { recursive: true, force: true });
+  const lead = job.studio && studioBatch(job)[0];
   DS.splice(i, 1);
+  if (lead && lead !== job && lead.trang_thai === 'cho-xu-ly' && !lead.studio.xong) {
+    lead.trang_thai = 'loi';
+    lead.loi = 'Lượt dựng thiếu clip nguồn. Hãy gửi lại lượt clip.';
+    lead.buoc = '';
+  }
   luu();
 }
 
@@ -575,7 +754,7 @@ export function capNhat(id, b) {
   }
   if (Number.isInteger(b.bia_chon) && b.bia_chon >= -1 && b.bia_chon < 3) job.bia_chon = b.bia_chon;
   if (typeof b.ghi_chu === 'string') job.ghi_chu = b.ghi_chu.slice(0, 2000);
-  if (SAU_AI.includes(b.sau_ai)) job.sau_ai = b.sau_ai;
+  if (!canDuyetDt(job) && SAU_AI.includes(b.sau_ai)) job.sau_ai = b.sau_ai;
   luu();
   return job;
 }
@@ -610,6 +789,16 @@ export function aiVietLai(id, yeuCauThem = '', phan = '') {
   if (job.loai !== 'video') throw new Error('Chỉ video mới có AI viết nội dung');
   if (['dang-tai', 'cho-xu-ly', 'dang-xu-ly', 'dang-dang'].includes(job.trang_thai))
     throw new Error('Video đang xử lý hoặc đang đăng, chờ xong đã');
+  if (job.studio && !job.studio.xong) {
+    if (job.studio.thu !== 1) throw new Error('Chọn video chính của lượt dựng');
+    if (studioBatch(job).filter((j) => j.nhan_xong_luc).length !== job.studio.tong)
+      throw new Error('Lượt dựng vẫn thiếu clip nguồn');
+    job.studio.provider = caiDat().studio_provider === 'claude' ? 'claude' : 'chatgpt';
+    job.trang_thai = 'cho-xu-ly';
+    luuNgay();
+    studioReady(job);
+    return;
+  }
   if (!PHAN_VIET[phan] || !job.noi_dung) phan = '';
   job.trang_thai = 'cho-xu-ly';
   job.buoc = phan ? `Chờ AI viết lại ${PHAN_VIET[phan]}` : 'Chờ AI';
@@ -628,6 +817,7 @@ async function chayXuLy() {
       const { id, yeuCauThem, chiPhanTich, phan } = hangXuLy.shift();
       const job = lay(id);
       if (!job) continue;
+      if (job.studio && !job.studio.xong && !studioReady(job, false)) continue;
       try {
         await xuLy(job, yeuCauThem, chiPhanTich, phan || '');
       } catch (e) {
@@ -1117,6 +1307,7 @@ async function xuLy(job, yeuCauThem, chiPhanTich = false, phan = '') {
   };
   if (!fs.existsSync(job.file))
     throw new Error('File không còn trong thư mục lưu (đã bị xóa hoặc chuyển đi)');
+  if (job.studio && !job.studio.xong) await xuLyStudio(job, thuMuc, buoc);
   if (!job.thong_tin?.giay) {
     buoc('Đọc video');
     job.thong_tin = await XL.thongTin(job.file);
@@ -1331,9 +1522,48 @@ const dangChay = {};
 const dangChuyenFile = new Map();
 const DANG_BAN = ['xong', 'dang', 'cho']; // nền tảng đã đăng / đang đăng thì không đụng tới nữa
 
-function kiemTruocKhiDang(job) {
+const canDuyetDt = (job) => Boolean(job.dt_cho_duyet && !job.dt_duyet_luc);
+
+export function banDuyetDt(job) {
+  if (
+    !canDuyetDt(job) ||
+    job.trang_thai !== 'cho-duyet' ||
+    !job.studio?.xong ||
+    !job.noi_dung ||
+    !job.file ||
+    !fs.existsSync(job.file) ||
+    !duongAnhBia(job) ||
+    !fs.existsSync(duongAnhBia(job))
+  )
+    return '';
+  const video = fs.statSync(job.file);
+  const bia = fs.statSync(biaDangChon(job) || duongAnhBia(job));
+  return crypto
+    .createHash('sha256')
+    .update(
+      JSON.stringify([
+        job.noi_dung,
+        job.tuy_chon,
+        job.nen_tang,
+        job.xl_luc,
+        job.bia_chon,
+        video.size,
+        video.mtimeMs,
+        bia.size,
+        bia.mtimeMs,
+      ]),
+    )
+    .digest('hex');
+}
+
+function kiemTruocKhiDang(job, duyetDt = false) {
   if (!job) throw new Error('Không thấy video');
   if (job.loai !== 'video') throw new Error('Chỉ đăng được video');
+  if (job.chi_chuyen || (job.studio && job.studio.thu !== 1))
+    throw new Error('Đây là file chuyển riêng hoặc clip nguồn');
+  if (canDuyetDt(job) && !duyetDt)
+    throw new Error('Mở bản dựng trên điện thoại và duyệt video, ảnh bìa, caption trước khi đăng');
+  if (job.studio && !job.studio.xong) throw new Error('Lượt dựng chưa có MP4 hoàn chỉnh để đăng');
   if (['dang-tai', 'cho-xu-ly', 'dang-xu-ly'].includes(job.trang_thai))
     throw new Error('Video chưa xử lý xong');
   // Nội dung kiểu "Chưa xác định được nội dung video" (AI không xem được video): không đăng lên mạng
@@ -1709,12 +1939,13 @@ function henTimLink(id, kid, lan = 0) {
   ).unref?.();
 }
 
-export function dang(id, chon) {
+export function dang(id, chon, duyetDt = false) {
   const job = lay(id);
-  kiemTruocKhiDang(job);
+  kiemTruocKhiDang(job, duyetDt);
   const can = ntCanLam(job, chon, true);
 
   for (const nt of can) kiemChu(job, nt);
+  if (duyetDt) job.dt_duyet_luc = Date.now();
   job.dang = job.dang || {};
   for (const nt of can) {
     const nhap = job.dang[nt]?.trang_thai === 'loi' ? job.dang[nt].yt_nhap : '';
@@ -2189,6 +2420,7 @@ const tuXepDuoc = (j) =>
   j.loai === 'video' &&
   j.trang_thai === 'cho-duyet' &&
   Boolean(j.noi_dung) &&
+  !canDuyetDt(j) &&
   j.nguon_ai !== 'mau' &&
   !j.canh_bao &&
   j.kiem_tra?.dat_yeu_cau !== false;
@@ -2327,6 +2559,18 @@ const GUI_DO_TOI_DA = 12 * 3600000; // file gửi dở không nhận thêm byte 
 function donGuiDo() {
   for (const job of [...DS]) {
     if (job.trang_thai !== 'dang-tai') continue;
+    if (
+      job.studio &&
+      job.file_tam &&
+      !fs.existsSync(job.file_tam) &&
+      fs.existsSync(job.file) &&
+      fs.statSync(job.file).size === job.kich_thuoc
+    ) {
+      delete job.file_tam;
+      job.nhan_xong_luc = Date.now();
+      job.trang_thai = job.studio.thu === 1 ? 'cho-xu-ly' : 'da-luu';
+      continue;
+    }
     let luc = job.tao_luc;
     try {
       luc = fs.statSync(job.file_tam).mtimeMs;
@@ -2368,7 +2612,8 @@ export function khoiDong() {
     if (!job.sau_ai) job.sau_ai = job.tu_dang ? 'dang-ngay' : 'cho-duyet';
     if (['dang-xu-ly', 'cho-xu-ly'].includes(job.trang_thai)) {
       job.trang_thai = 'cho-xu-ly';
-      hangXuLy.push({ id: job.id, yeuCauThem: '' });
+      if (!job.studio || job.studio.xong || studioReady(job, false))
+        hangXuLy.push({ id: job.id, yeuCauThem: '' });
     }
     for (const [nt, d] of Object.entries(job.dang || {})) {
       if (d.trang_thai === 'cho') {
@@ -2524,6 +2769,17 @@ export function xem(job, choDienThoai = false, thietBi = '', bang = HS.bangKenh(
         }
       : null,
     buoc: job.buoc || '',
+    ...(job.studio
+      ? {
+          studio: {
+            nguon: job.studio.thu !== 1,
+            tong: job.studio.tong,
+            provider: job.studio.provider,
+            xong: Boolean(job.studio.xong),
+            ...(!choDienThoai && job.studio.thu === 1 ? { project: studioProject(job.id) } : {}),
+          },
+        }
+      : {}),
     tien_do: tienDo(job),
     xl_luc: job.xl_luc || 0,
     huy_luc: job.huy_luc || {},
@@ -2549,6 +2805,9 @@ export function xem(job, choDienThoai = false, thietBi = '', bang = HS.bangKenh(
     sau_ai: job.sau_ai || 'cho-duyet',
     tu_dang: job.sau_ai === 'dang-ngay',
     chi_chuyen: Boolean(job.chi_chuyen),
+    ...(job.gui_den && !choDienThoai ? { gui_den: job.gui_den } : {}),
+    dt_cho_duyet: canDuyetDt(job),
+    ...(choDienThoai ? { ban_duyet: banDuyetDt(job) } : {}),
     vi_pham: viPhamCho(job),
     ghi_chu: job.ghi_chu || '',
     dang: themChoSau(job),

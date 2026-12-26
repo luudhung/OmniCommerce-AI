@@ -1,0 +1,192 @@
+﻿GIẤY PHÉP BÊN THỨ BA – Dinh Hung Luu
+==================================
+
+Cập nhật: 29/11/2026 (bản 2.3.143).
+
+Dinh Hung Luu dùng các phần mềm, mô hình AI, giọng đọc, font chữ và âm thanh dưới đây theo đúng giấy phép của tác giả.
+Các chương trình mã nguồn mở (FFmpeg, Piper, whisper.cpp, llama.cpp, HyperFrames…) là chương trình riêng:
+Dinh Hung Luu chạy chúng như công cụ bên ngoài và không sửa mã nguồn của chúng.
+
+Toàn văn giấy phép nằm cạnh file này (thư mục app\giay-phep):
+- GPL-3.0.txt     : GNU General Public License phiên bản 3 (FFmpeg, espeak-ng, piper-tts trên Mac)
+- GPL-2.0-Git.txt : GNU General Public License phiên bản 2 (Git for Windows / MinGit)
+- Apache-2.0.txt  : Apache License 2.0 (VieNeu-TTS, MOSS, Qwen3-VL, HyperFrames, OpenCV, Codex CLI, Anthropic SDK)
+- MIT.txt         : MIT License (mẫu chuẩn SPDX; dòng bản quyền của từng phần ở cuối file này)
+- CC-BY-4.0.txt   : Creative Commons Attribution 4.0 (giọng VAIS-1000, kho nhạc Kevin MacLeod)
+- CC0-1.0.txt     : Creative Commons CC0 1.0 (tiếng động Kenney, một số giọng nước ngoài)
+- THANH-PHAN-NPM-PYTHON.txt : danh sách gói npm / Python đi kèm, kèm giấy phép từng gói
+- Font chữ        : app\fonts\OFL.txt (SIL Open Font License 1.1, kèm dòng bản quyền của từng font)
+- Âm thanh        : app\sfx\GIAY-PHEP-AM-THANH.txt
+
+Với thành phần theo giấy phép GPL (FFmpeg, eSpeak NG, piper-tts, Git): mã nguồn tương ứng có tại các địa chỉ ghi bên dưới.
+Dinh Hung Luu gọi các thành phần này như chương trình riêng; chúng giữ nguyên giấy phép GPL của mình.
+
+Claude, Anthropic, ChatGPT, OpenAI, Qwen, Google Fonts là nhãn hiệu của chủ sở hữu tương ứng.
+
+
+1. PHẦN MỀM ĐI KÈM / BỘ CÀI TẢI VỀ
+-----------------------------------
+
+FFmpeg
+- Dùng để: dựng, đổi định dạng, nén video và âm thanh.
+- Windows: bản 9.0.2 "essentials" của gyan.dev (tải từ https://github.com/GyanD/codexffmpeg/releases/tag/9.0.2 hoặc https://www.gyan.dev/ffmpeg/builds/).
+- Mac: bản dựng của https://ffmpeg.martin-riedl.de (macOS arm64).
+- Giấy phép: GNU GPL phiên bản 3 (GPL-3.0.txt). Bản dựng có kèm các thư viện như x264, x265, libvpx, LAME, Opus…,
+  mỗi thư viện theo giấy phép riêng (xem README.txt trong thư mục FFmpeg trên máy: tools\ffmpeg-…).
+- Mã nguồn: https://ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz · https://github.com/FFmpeg/FFmpeg
+
+Piper (đọc giọng nhẹ, chạy trên máy)
+- Windows: piper.exe bản 2023.11.14-2, https://github.com/rhasspy/piper
+  Giấy phép MIT. Copyright (c) 2022 Michael Hansen.
+  Gói Piper có kèm:
+  · espeak-ng (espeak-ng.dll, espeak-ng-data): GNU GPL phiên bản 3 trở lên (GPL-3.0.txt).
+    Mã nguồn: https://github.com/espeak-ng/espeak-ng (bản Piper dùng: https://github.com/rhasspy/espeak-ng).
+  · ONNX Runtime (onnxruntime.dll): giấy phép MIT. Copyright (c) Microsoft Corporation. https://github.com/microsoft/onnxruntime
+  · piper-phonemize, libtashkeel: giấy phép MIT. https://github.com/rhasspy/piper-phonemize
+- Mac: gói Python piper-tts (https://github.com/OHF-Voice/piper1-gpl): GNU GPL phiên bản 3 trở lên (GPL-3.0.txt).
+
+whisper.cpp (nghe tiếng Việt, làm phụ đề)
+- https://github.com/ggml-org/whisper.cpp, bản 1.7.6.
+- Giấy phép MIT. Copyright (c) 2023-2026 The ggml authors.
+- Mô hình Whisper large-v3-turbo (OpenAI), bản ggml https://huggingface.co/ggerganov/whisper.cpp: giấy phép MIT.
+
+llama.cpp (chạy AI trên máy cho 🧠 Trợ Lý AI Edit)
+- https://github.com/ggml-org/llama.cpp, bản b12490.
+- Giấy phép MIT. Copyright (c) 2023-2026 The ggml authors.
+- Kèm thư viện LLVM OpenMP: Apache License 2.0 with LLVM Exceptions (file LICENSE-LLVM-OpenMP cạnh llama.cpp trong tools\ai-may).
+
+HyperFrames (dựng và xuất video)
+- https://github.com/heygen-com/hyperframes, bản 0.9.37.
+- Giấy phép Apache 2.0 (Apache-2.0.txt).
+- Các thư viện npm đi kèm theo giấy phép của từng gói (tools\node\node_modules).
+
+Node.js
+- https://nodejs.org. Giấy phép MIT, kèm giấy phép các thư viện bên trong (tools\node\LICENSE).
+
+Python
+- Windows: bản chính hãng của python.org. Mac: python-build-standalone (https://github.com/astral-sh/python-build-standalone).
+- Python Software Foundation License (tools\python\LICENSE.txt).
+- Các gói Python cài thêm (VieNeu-TTS, PyTorch, Transformers, NumPy, OpenCV, yt-dlp…) theo giấy phép của từng gói
+  (tools\python\Lib\site-packages\<gói>.dist-info).
+
+Git for Windows (MinGit)
+- https://gitforwindows.org. GNU GPL phiên bản 2 (GPL-2.0-Git.txt).
+- Chỉ dùng để tải skill video mã nguồn mở.
+
+yt-dlp (lấy video từ link)
+- https://github.com/yt-dlp/yt-dlp. The Unlicense (tặng công chúng, https://unlicense.org).
+
+OpenCV + mô hình dò mặt YuNet (để chữ không đè lên mặt)
+- OpenCV (opencv-python-headless): Apache License 2.0 (Apache-2.0.txt). https://opencv.org
+- YuNet (face_detection_yunet_2023mar.onnx): giấy phép MIT. Copyright (c) 2020 Shiqi Yu. https://github.com/opencv/opencv_zoo
+- NumPy: BSD 3-Clause. https://numpy.org
+
+Anthropic SDK (@anthropic-ai/sdk, bản 1.8.0 trong app\node_modules)
+- https://github.com/anthropics/anthropic-sdk-typescript. Giấy phép Apache 2.0 (Apache-2.0.txt).
+
+Electron (cửa sổ Dinh Hung Luu trên Mac)
+- https://www.electronjs.org. Giấy phép MIT.
+
+Microsoft Edge WebView2 (cửa sổ Dinh Hung Luu trên Windows) và thư viện Visual C++ (app\vc-runtime)
+- Phần mềm của Microsoft, được phân phối lại kèm ứng dụng theo giấy phép của Microsoft.
+
+Claude Code (Anthropic)
+- Bộ cài tải bản chính hãng từ Anthropic. Khách đăng nhập bằng tài khoản Claude của chính mình
+  và dùng theo điều khoản của Anthropic (https://www.anthropic.com/legal).
+
+Codex CLI (OpenAI)
+- https://github.com/openai/codex. Giấy phép Apache 2.0 (Apache-2.0.txt).
+- Chỉ cài (gói npm @openai/codex) khi khách nối ✦ AI ChatGPT edit bằng gói ChatGPT của chính mình.
+
+Skill video mã nguồn mở (HyperFrames, Remotion, TikTok, ghost-editor)
+- Chỉ tải từ GitHub khi khách chọn cài. Mỗi kho theo giấy phép riêng ghi trong kho đó.
+
+
+2. MÔ HÌNH AI VÀ GIỌNG ĐỌC
+---------------------------
+
+VieNeu-TTS v3 Turbo (25 giọng đọc hay + học giọng của tôi)
+- https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo và gói Python vieneu.
+- Giấy phép Apache 2.0 (Apache-2.0.txt). Nhà phát triển ghi rõ các giọng có sẵn được dùng thương mại.
+
+MOSS-Audio-Tokenizer-Nano-ONNX (bộ mã hoá âm thanh của VieNeu-TTS)
+- https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX. Giấy phép Apache 2.0 (Apache-2.0.txt).
+
+Qwen3-VL-4B-Instruct (AI xem hình chạy trên máy)
+- https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct (bản GGUF chạy bằng llama.cpp). Giấy phép Apache 2.0 (Apache-2.0.txt).
+
+Giọng Piper tiếng Việt "Nữ trong trẻo (nhẹ)": vi_VN-vais1000-medium
+- Dữ liệu: VAIS-1000 Vietnamese Speech Synthesis Corpus,
+  https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+  Giấy phép CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ghi nguồn: "VAIS-1000".
+- Mô hình: https://huggingface.co/rhasspy/piper-voices (bản 20/11/2026, commit e929968c3761),
+  huấn luyện tiếp từ mô hình gốc hifi_tts_92 (bộ dữ liệu Hi-Fi TTS, người đọc số 92, CC BY 4.0).
+- Từ bản 2.3.143, Dinh Hung Luu không còn tải và không cho chọn 2 giọng Piper:
+  vi_VN-vivos-x_low (dữ liệu VIVOS, CC BY-NC-SA 4.0: cấm dùng thương mại)
+  và vi_VN-25hours_single-low (chưa rõ giấy phép).
+
+Giọng Piper nước ngoài (chỉ tải khi khách chọn trong 🎙 Giọng đọc AI)
+- Nguồn: https://huggingface.co/rhasspy/piper-voices, giấy phép ghi trong MODEL_CARD của từng giọng:
+  en_US kristin (public domain), en_US kathleen (CC0), en_GB cori (public domain), en_US john (public domain),
+  en_US joe (CC0), es_AR daniela (CC BY-SA 4.0), es_ES davefx (CC0), fr_FR siwis (CC BY 4.0),
+  de_DE thorsten (CC0), pt_BR faber (CC0), ru_RU dmitri (CC0), it_IT paola (CC0).
+
+
+3. FONT CHỮ
+-----------
+
+- 46 font của Google Fonts trong app\fonts: SIL Open Font License 1.1.
+- Dòng bản quyền của từng font và toàn văn giấy phép: app\fonts\OFL.txt.
+- Font dùng tự do trong video, kể cả video bán hàng; không bán riêng font.
+
+
+4. ÂM THANH
+-----------
+
+- Tiếng động tên bắt đầu bằng "k-" (k-tada-…, k-bam-…): Kenney.nl (https://kenney.nl), CC0 1.0 (tặng công chúng).
+- Các tiếng động còn lại trong app\sfx và 3 bản nhạc trong app\nhac (chill-1, soi-dong-1, vui-1):
+  ATD tự tạo bằng máy (tổng hợp từ công thức âm thanh), thuộc về ATD, không dùng mẫu của bên thứ ba.
+- Kho nhạc nền app\nhac\kho (60 bài): Kevin MacLeod (https://incompetech.com), CC BY 4.0.
+  Khi video dùng 1 bài trong kho, Dinh Hung Luu tự thêm dòng ghi công vào caption, ví dụ:
+  Nhạc: "Sergio's Magic Dustbin" Kevin MacLeod (incompetech.com) - CC BY 4.0
+- Chi tiết: app\sfx\GIAY-PHEP-AM-THANH.txt và app\nhac\kho\danh-sach.json.
+
+
+5. NỘI DUNG TẠO BẰNG AI
+------------------------
+
+- Video / âm thanh xuất ra có giọng đọc AI, AI edit hoặc chữ AI viết được Dinh Hung Luu gắn dấu nhận biết AI dạng máy đọc được
+  (siêu dữ liệu: comment "Nội dung được tạo hoặc chỉnh sửa bằng AI – Dinh Hung Luu", ai_generated = true, ai_system, ai_provider,
+  mã IPTC Digital Source Type; GIF: khối chú thích), theo Luật Trí tuệ nhân tạo số 134/2025/QH15 và Nghị định 142/2026/NĐ-CP.
+- Khi đăng: nếu video giả giọng nói, ngoại hình của người thật hoặc dựng lại sự việc có thật,
+  người đăng phải ghi rõ "Nội dung có sử dụng AI" trên video hoặc ở phần mô tả.
+
+
+6. GIẤY PHÉP MIT (toàn văn)
+---------------------------
+
+Áp dụng cho các phần ghi "giấy phép MIT" ở trên, mỗi phần kèm dòng bản quyền đã ghi:
+- Piper: Copyright (c) 2022 Michael Hansen
+- whisper.cpp, llama.cpp: Copyright (c) 2023-2026 The ggml authors
+- ONNX Runtime: Copyright (c) Microsoft Corporation
+- YuNet: Copyright (c) 2020 Shiqi Yu
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

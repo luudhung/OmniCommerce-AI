@@ -1242,3 +1242,43 @@ div.dt-hs {
   color: #2563eb;
   font-weight: 800;
 }
+
+.video-duyet video,
+.file-nhan video {
+  display: block;
+  width: 100%;
+  max-height: 58vh;
+  border-radius: 12px;
+  background: #111;
+}
+.duyet-dt {
+  margin: 14px 0;
+  border: 1px solid var(--vien, #596579);
+  border-radius: 12px;
+  padding: 12px;
+}
+.duyet-dt label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.bia-duyet-goc {
+  display: block;
+  max-width: min(100%, 210px);
+  border-radius: 10px;
+}
+.file-nhan {
+  display: grid;
+  grid-template-columns: minmax(70px, 105px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.file-nhan img {
+  width: 100%;
+  border-radius: 10px;
+}
+.file-nhan b {
+  overflow-wrap: anywhere;
+}

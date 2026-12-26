@@ -1,0 +1,278 @@
+[
+    {
+        "name":  "Lexend",
+        "group":  "Khối đậm",
+        "file":  "Lexend_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Anton",
+        "group":  "Khối đậm",
+        "file":  "Anton-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Kanit",
+        "group":  "Khối đậm",
+        "file":  "Kanit-ExtraBold.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Barlow Condensed",
+        "group":  "Khối đậm",
+        "file":  "BarlowCondensed-ExtraBold.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Paytone One",
+        "group":  "Khối đậm",
+        "file":  "PaytoneOne-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Montserrat",
+        "group":  "Khối đậm",
+        "file":  "Montserrat_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Be Vietnam Pro",
+        "group":  "Khối đậm",
+        "file":  "BeVietnamPro-Black.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Oswald",
+        "group":  "Khối đậm",
+        "file":  "Oswald_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Plus Jakarta Sans",
+        "group":  "Hiện đại",
+        "file":  "PlusJakartaSans_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Mulish",
+        "group":  "Hiện đại",
+        "file":  "Mulish_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Space Grotesk",
+        "group":  "Hiện đại",
+        "file":  "SpaceGrotesk_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Josefin Sans",
+        "group":  "Hiện đại",
+        "file":  "JosefinSans_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Roboto",
+        "group":  "Hiện đại",
+        "file":  "Roboto_wdth-wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Quicksand",
+        "group":  "Hiện đại",
+        "file":  "Quicksand_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Inter",
+        "group":  "Hiện đại",
+        "file":  "Inter_opsz-wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Nunito",
+        "group":  "Hiện đại",
+        "file":  "Nunito_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Itim",
+        "group":  "Vui nhộn",
+        "file":  "Itim-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Grandstander",
+        "group":  "Vui nhộn",
+        "file":  "Grandstander_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Playpen Sans",
+        "group":  "Vui nhộn",
+        "file":  "PlaypenSans_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Bangers",
+        "group":  "Vui nhộn",
+        "file":  "Bangers-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Coiny",
+        "group":  "Vui nhộn",
+        "file":  "Coiny-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Mali",
+        "group":  "Vui nhộn",
+        "file":  "Mali-Bold.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Sriracha",
+        "group":  "Vui nhộn",
+        "file":  "Sriracha-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Bungee",
+        "group":  "Vui nhộn",
+        "file":  "Bungee-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Baloo 2",
+        "group":  "Vui nhộn",
+        "file":  "Baloo2_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Comfortaa",
+        "group":  "Vui nhộn",
+        "file":  "Comfortaa_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Exo 2",
+        "group":  "Công nghệ",
+        "file":  "Exo2_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Tektur",
+        "group":  "Công nghệ",
+        "file":  "Tektur_wdth_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Bai Jamjuree",
+        "group":  "Công nghệ",
+        "file":  "BaiJamjuree-Bold.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Saira",
+        "group":  "Công nghệ",
+        "file":  "Saira_wdth_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Chakra Petch",
+        "group":  "Công nghệ",
+        "file":  "ChakraPetch-Bold.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Playfair Display",
+        "group":  "Sang trọng",
+        "file":  "PlayfairDisplay_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Cormorant Garamond",
+        "group":  "Sang trọng",
+        "file":  "CormorantGaramond_wght_.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Noto Serif",
+        "group":  "Sang trọng",
+        "file":  "NotoSerif_wdth-wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Lora",
+        "group":  "Sang trọng",
+        "file":  "Lora_wght.ttf",
+        "variable":  true
+    },
+    {
+        "name":  "Prata",
+        "group":  "Sang trọng",
+        "file":  "Prata-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Borel",
+        "group":  "Viết tay",
+        "file":  "Borel-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Alex Brush",
+        "group":  "Viết tay",
+        "file":  "AlexBrush-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Great Vibes",
+        "group":  "Viết tay",
+        "file":  "GreatVibes-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Allura",
+        "group":  "Viết tay",
+        "file":  "Allura-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Charm",
+        "group":  "Viết tay",
+        "file":  "Charm-Bold.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Lobster",
+        "group":  "Viết tay",
+        "file":  "Lobster-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Patrick Hand",
+        "group":  "Viết tay",
+        "file":  "PatrickHand-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Pacifico",
+        "group":  "Viết tay",
+        "file":  "Pacifico-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Pangolin",
+        "group":  "Viết tay",
+        "file":  "Pangolin-Regular.ttf",
+        "variable":  false
+    },
+    {
+        "name":  "Dancing Script",
+        "group":  "Viết tay",
+        "file":  "DancingScript_wght.ttf",
+        "variable":  true
+    }
+]

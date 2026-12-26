@@ -49,6 +49,20 @@
             <path d="M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5" /></svg
           ><span>Gửi video</span></button
         >
+        <button type="button" data-tab="nhan">
+          <svg
+            class="mobile-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          ><span>Nhận file</span>
+        </button>
         <button type="button" data-tab="lich" class=""
           ><svg
             class="mobile-icon"
@@ -275,6 +289,11 @@
           <div id="ds"></div>
           <div class="goi-y-nho giua-chu" hidden="" id="trong"> Chưa có video nào. </div>
         </div>
+        <section class="the" id="p-nhan" hidden aria-labelledby="nhan-file-title">
+          <h2 id="nhan-file-title">Ảnh và video từ máy tính</h2>
+          <p id="nhan-file-trong" class="goi-y-nho">Chưa có ảnh hoặc video gửi đến máy này.</p>
+          <div id="nhan-file-list"></div>
+        </section>
         <div class="phan" hidden="" id="p-lich">
           <div class="the khoi-dt">
             <div class="dau-khoi">

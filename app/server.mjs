@@ -20,6 +20,7 @@ import {
 } from './src/config.mjs';
 
 import * as V from './src/jobs.mjs';
+import { datCongStudio, openStudio, stopStudio } from './src/studio-integration.mjs';
 import * as TVB from './src/cover-library.mjs';
 import * as BD from './src/cover-design.mjs';
 import * as DT from './src/competitors.mjs';
@@ -191,10 +192,31 @@ function guiTinh(res, ten) {
   });
   res.end(b);
 }
-function guiFile(req, res, file) {
-  if (!file || !fs.existsSync(file)) return json(res, 404, { loi: 'Không thấy file' });
-  const st = fs.statSync(file);
-  const kieu = KIEU[path.extname(file).toLowerCase()] || 'application/octet-stream';
+function guiFile(req, res, file, { ten, riengTu } = {}) {
+  const st = file && fs.statSync(file, { throwIfNoEntry: false });
+  if (!st?.isFile()) return json(res, 404, { loi: 'Không thấy file' });
+  const ext = path.extname(file).toLowerCase();
+  const kieu = KIEU[ext] || V.KIEU_CHUYEN[ext] || 'application/octet-stream';
+  const headers = {
+    'Content-Type': kieu,
+    'Cache-Control': riengTu ? 'private, no-store' : 'private, max-age=60',
+    ...(ten
+      ? {
+          'Content-Disposition':
+            "attachment; filename*=UTF-8''" +
+            encodeURIComponent(ten.toWellFormed()).replace(
+              /['()*]/g,
+              (c) => '%' + c.charCodeAt(0).toString(16),
+            ),
+        }
+      : {}),
+  };
+  const stream = (options) => {
+    const input = fs.createReadStream(file, options);
+    res.once('close', () => input.destroy());
+    input.once('error', (error) => res.destroy(error));
+    return input.pipe(res);
+  };
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
   if (m && (m[1] || m[2])) {
     let dau = m[1] ? Number(m[1]) : Math.max(0, st.size - Number(m[2]));
@@ -205,20 +227,19 @@ function guiFile(req, res, file) {
       return res.end();
     }
     res.writeHead(206, {
-      'Content-Type': kieu,
+      ...headers,
       'Content-Length': cuoi - dau + 1,
       'Content-Range': `bytes ${dau}-${cuoi}/${st.size}`,
       'Accept-Ranges': 'bytes',
     });
-    return fs.createReadStream(file, { start: dau, end: cuoi }).pipe(res);
+    return stream({ start: dau, end: cuoi });
   }
   res.writeHead(200, {
-    'Content-Type': kieu,
+    ...headers,
     'Content-Length': st.size,
     'Accept-Ranges': 'bytes',
-    'Cache-Control': 'private, max-age=60',
   });
-  fs.createReadStream(file).pipe(res);
+  stream();
 }
 function trangThongBao(res, ok, thongBao) {
   const esc = (s) =>
@@ -301,22 +322,29 @@ async function batDauTaiLen(req, res, nguon, tb) {
       huy: true,
       huy_lo: true,
     });
-  const job = V.taoHoacTiepTuc({
-    ten: String(b.ten),
-    kich_thuoc: b.kich_thuoc,
-    loai: String(b.loai || ''),
-    sua_luc: Number(b.sua_luc) || 0,
-    dau: String(b.dau || ''),
-    ghi_chu: b.ghi_chu,
-    ho_so: b.ho_so,
-    nen_tang: b.nen_tang,
-    sau_ai: b.sau_ai,
-    tu_dang: b.tu_dang,
-    nguon,
-    thiet_bi: tb?.id || 'may-tinh',
-    ten_thiet_bi: tb?.ten || 'Máy tính',
-    lo: b.lo,
-  });
+  const guiDen = nguon === 'may-tinh' ? String(b.gui_den || '') : '';
+  if (guiDen && !THIET_BI.some((x) => x.id === guiDen))
+    throw loi(404, 'Điện thoại nhận chưa kết nối');
+  const job = thu(() =>
+    V.taoHoacTiepTuc({
+      ten: String(b.ten),
+      kich_thuoc: b.kich_thuoc,
+      loai: String(b.loai || ''),
+      sua_luc: Number(b.sua_luc) || 0,
+      dau: String(b.dau || ''),
+      ghi_chu: b.ghi_chu,
+      ho_so: b.ho_so,
+      nen_tang: b.nen_tang,
+      sau_ai: b.sau_ai,
+      tu_dang: b.tu_dang,
+      nguon,
+      thiet_bi: tb?.id || 'may-tinh',
+      ten_thiet_bi: tb?.ten || 'Máy tính',
+      lo: b.lo,
+      studio: b.studio,
+      gui_den: guiDen,
+    }),
+  );
   // Đường gửi: qua đường hầm Internet hay gửi thẳng trong Wi-Fi nhà (hiện ở khung Đang nhận để biết vì sao nhanh / chậm)
   job.duong = TX.quaDuongHam(req) ? 'internet' : laLoopback(req) ? 'may-nay' : 'lan';
   json(res, 200, {
@@ -565,14 +593,26 @@ function thu(lam) {
 async function apiViec(req, res, url, phan, choDt, tb) {
   const [, id, viec] = phan; // viec/<id>/<viec>
   const job = V.lay(id);
-  if (!job) throw loi(404, 'Không thấy file này');
+  if (!job || (choDt && job.gui_den)) throw loi(404, 'Không thấy file này');
   const xem = () => V.xem(job, choDt, tb?.id);
   if (req.method === 'GET' && viec === 'anh-bia') return guiFile(req, res, V.duongAnhBia(job));
   if (req.method === 'GET' && viec === 'bia-mau') {
     const i = Number(new URL(req.url, 'http://x').searchParams.get('i') || 0);
     return guiFile(req, res, V.biaMau(job)[i] || '');
   }
-  if (req.method === 'GET' && viec === 'video' && !choDt) return guiFile(req, res, job.file);
+  if (req.method === 'GET' && viec === 'video') {
+    if (
+      choDt &&
+      (job.loai !== 'video' ||
+        job.chi_chuyen ||
+        (job.studio && !job.studio.xong) ||
+        !['cho-duyet', 'dang-dang', 'da-hen', 'xong', 'loi'].includes(job.trang_thai) ||
+        !job.noi_dung ||
+        !V.KIEU_CHUYEN[path.extname(job.file || '').toLowerCase()])
+    )
+      throw loi(404, 'Video xem trước chưa sẵn sàng');
+    return guiFile(req, res, job.file, { riengTu: choDt });
+  }
   // Ảnh chụp cửa sổ đăng lúc lỗi của 1 kênh
   if (req.method === 'GET' && viec === 'anh-loi' && !choDt) {
     const p =
@@ -665,6 +705,19 @@ async function apiViec(req, res, url, phan, choDt, tb) {
         loi: `Còn ${tim.length} từ dễ bị gỡ`,
         vi_pham: [...new Set(tim)].slice(0, 8),
       });
+  }
+  if (viec === 'duyet-va-dang' && choDt) {
+    const ban = V.banDuyetDt(job);
+    if (!ban || ban !== b.ban_duyet)
+      throw loi(409, 'Bản duyệt đã thay đổi. Hãy mở lại video, ảnh bìa và caption để kiểm tra');
+    if (job.bia_chon === -1) throw loi(400, 'Chọn ảnh bìa cho bản duyệt');
+    if (!['video', 'bia', 'caption'].every((muc) => b.duyet?.[muc] === true))
+      throw loi(400, 'Xác nhận đủ video, ảnh bìa và caption trước khi đăng');
+    const ds = thu(() => {
+      luuTruoc();
+      return V.dang(id, b.chon, true);
+    });
+    return json(res, 200, { ok: true, dang: ds, viec: xem() });
   }
   if (viec === 'dang') {
     const ds = thu(() => {
@@ -1114,6 +1167,26 @@ async function apiPc(req, res, url, duong) {
   const phan = duong.split('/').filter(Boolean);
   const G = req.method === 'GET';
   const P = req.method === 'POST';
+
+  if (G && duong === 'studio/provider')
+    return json(res, 200, { provider: caiDat().studio_provider });
+  if (P && duong === 'studio/provider') {
+    const body = await docThan(req);
+    if (!['chatgpt', 'claude'].includes(body.provider)) throw loi(400, 'Chọn ChatGPT hoặc Claude');
+    luuCaiDat({ studio_provider: body.provider });
+    return json(res, 200, { provider: body.provider });
+  }
+  if (P && duong === 'studio/session') {
+    const body = await docThan(req);
+    const project = /^tich-hop-[a-z0-9]+$/.test(body.project) ? body.project : '';
+    const { port, token } = await openStudio(CONG);
+    const address = new URL('http://' + req.headers.host);
+    address.port = port;
+    address.pathname = '/phien-tich-hop';
+    address.searchParams.set('ma', token);
+    if (project) address.searchParams.set('du_an', project);
+    return json(res, 200, { url: address.href });
+  }
 
   if (G && duong === 'runtime')
     return json(res, 200, {
@@ -2119,8 +2192,40 @@ async function apiDt(req, res, url, duong) {
   }
   if (G && duong === 'viec')
     return json(res, 200, {
-      viec: V.xemNhieu(V.ds().slice(0, 100), true, tb.id),
+      viec: V.xemNhieu(
+        V.ds()
+          .filter((job) => !job.gui_den)
+          .slice(0, 100),
+        true,
+        tb.id,
+      ),
     });
+  if (G && duong === 'file-da-gui')
+    return json(res, 200, {
+      files: V.ds()
+        .filter((j) => j.gui_den === tb.id && j.trang_thai === 'da-luu')
+        .slice(0, 100)
+        .map((j) => ({
+          id: j.id,
+          ten: j.ten_goc,
+          loai: j.loai,
+          byte: j.kich_thuoc,
+          luc: j.nhan_xong_luc,
+        })),
+    });
+  if (G && phan[0] === 'file-da-gui' && phan[1]) {
+    const job = V.lay(phan[1]);
+    if (job?.gui_den !== tb.id || job.trang_thai !== 'da-luu')
+      throw loi(404, 'Không thấy file này');
+    return guiFile(req, res, job.file, {
+      riengTu: true,
+      ...(url.searchParams.has('tai') ? { ten: job.ten_goc } : {}),
+    });
+  }
+  if (phan[0] === 'tai-len' && phan[1] && phan[1] !== 'bat-dau') {
+    const job = V.lay(phan[1]);
+    if (job && (job.gui_den || job.thiet_bi !== tb.id)) throw loi(404, 'Không thấy lượt gửi này');
+  }
   if (phan[0] === 'viec' && phan[1]) return apiViec(req, res, url, phan, true, tb);
   if (phan[0] === 'kich-ban')
     return apiKichBan(req, res, phan, {
@@ -2180,7 +2285,7 @@ async function xuLyYeuCau(req, res) {
       V.luuNgay();
       KB.luuNgay();
       json(res, 200, { ok: true });
-      setTimeout(() => process.exit(0), 100);
+      setTimeout(tat, 100);
       return;
     }
     if (req.method === 'GET' && p === '/api/desktop/next')
@@ -2194,7 +2299,7 @@ async function xuLyYeuCau(req, res) {
     return json(res, 404, { loi: 'Không có thao tác này' });
   }
 
-  if (p === '/api/ping') return json(res, 200, { ung_dung: 'luu-dinh-hung-video' });
+  if (p === '/api/ping') return json(res, 200, { ung_dung: 'luu-dinh-hung-video', tich_hop: true });
   if (req.method === 'GET' && p === '/')
     return guiTinh(res, mayNay ? 'desktop.html' : 'mobile.html');
   if (req.method === 'GET' && (p === '/dt' || p === '/dt/')) return guiTinh(res, 'mobile.html');
@@ -2251,7 +2356,7 @@ async function dangChayRoi(cong) {
       signal: AbortSignal.timeout(1500),
     });
     const j = await r.json();
-    return j.ung_dung === 'luu-dinh-hung-video';
+    return j.ung_dung === 'luu-dinh-hung-video' && j.tich_hop;
   } catch {
     return false;
   }
@@ -2295,6 +2400,7 @@ if (!CONG) {
   process.exit(1);
 }
 fs.mkdirSync(caiDat().thu_muc_luu, { recursive: true });
+datCongStudio(CONG);
 V.khoiDong();
 KB.khoiDong();
 LX.khoiDong();
@@ -2315,10 +2421,14 @@ console.log(`  Điện thoại: ${urlDt()}  (quét mã QR trên giao diện máy
 console.log(`  Lưu file:   ${caiDat().thu_muc_luu}`);
 if (!KHONG_MO) moTrinhDuyet(`http://localhost:${CONG}/`);
 
-const tat = () => {
+let dangTat = false;
+async function tat() {
+  if (dangTat) return;
+  dangTat = true;
   V.luuNgay();
   KB.luuNgay();
+  await stopStudio();
   process.exit(0);
-};
+}
 process.on('SIGINT', tat);
 process.on('SIGTERM', tat);

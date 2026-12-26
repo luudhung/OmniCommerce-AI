@@ -26,5 +26,13 @@ Build-Project -Name 'launcher' -Exe 'LuuDinhHungVideo.exe' -Extra @("/reference:
 Build-Project -Name 'uninstaller' -Exe 'Uninstall.exe'
 Copy-Item -LiteralPath $config -Destination "$output\LuuDinhHungVideo.exe.config" -Force
 Copy-Item -LiteralPath "$webview\Microsoft.Web.WebView2.Core.dll", "$webview\Microsoft.Web.WebView2.WinForms.dll", "$webview\WebView2Loader.dll" -Destination $output -Force
+$studioSource = Join-Path $root 'studio\ma-csharp\LDH-he-thong'
+$studioBin = Join-Path $root 'studio\ma-nguon\app\bin'
+New-Item -ItemType Directory -Path $studioBin -Force | Out-Null
+$studioFiles = @(Get-ChildItem -LiteralPath $studioSource -Filter '*.cs' -File)
+$studioFiles += @(Get-ChildItem -LiteralPath (Join-Path $studioSource 'Properties') -Filter '*.cs' -File)
+$studioPaths = @($studioFiles | ForEach-Object { $_.FullName })
+& $csc @common '/unsafe+' '/reference:Microsoft.CSharp.dll' "/win32icon:$studioSource\app.ico" "/out:$studioBin\LDH-he-thong.exe" @studioPaths
+if ($LASTEXITCODE -ne 0) { throw "Build failed: Studio Windows helper (exit $LASTEXITCODE)" }
 Write-Output "Build OK: $output"
 exit 0

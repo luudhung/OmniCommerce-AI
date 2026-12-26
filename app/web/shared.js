@@ -418,7 +418,7 @@ export function chuXemTruoc(n, ntId, job) {
 }
 
 // ---------- Bộ soạn nội dung 3 nền tảng: tiêu đề, hook, mô tả, hashtag + đăng ngay / hẹn giờ ----------
-export function boSoan(job, goi, urlBia = null) {
+export function boSoan(job, goi, urlBia = null, { xemVideo, xemBia } = {}) {
   const el = document.createElement('div');
   el.className = 'soan';
   let nd = structuredClone(job.noi_dung || {});
@@ -437,6 +437,11 @@ export function boSoan(job, goi, urlBia = null) {
     `<button type="button" class="nut nho" data-chep="${o}" title="Chép ${ten}">📋</button>`;
 
   el.innerHTML = `
+    <div class="video-duyet" hidden>
+      <label class="nhan">Video xem trước</label>
+      <video controls playsinline preload="metadata" aria-label="Phát bản video đang duyệt"></video>
+      <p class="hop-loi loi-video-duyet" hidden>Chưa mở được video. Kiểm tra kết nối với máy tính và thử mở lại bản duyệt.</p>
+    </div>
     <div class="tab-nt"></div>
     <label class="nhan">Tiêu đề <span class="goi-y-nho">(video nói về gì, có từ khóa)</span> <span class="dem-ky-tu dem-td"></span></label>
     <div class="o-kem"><input class="o-nhap td" maxlength="300">${nutChep('td', 'tiêu đề')}</div>
@@ -460,11 +465,54 @@ export function boSoan(job, goi, urlBia = null) {
       <button type="button" class="nut n-luu">Lưu nội dung</button>
       <button type="button" class="nut nhe n-ai">✨ AI viết lại</button>
     </div>
+    <fieldset class="duyet-dt" hidden>
+      <legend>Duyệt bài đăng</legend>
+      <label><input type="checkbox" name="video"> Đã xem video</label>
+      <label><input type="checkbox" name="bia"> Đồng ý ảnh bìa đã chọn</label>
+      <label><input type="checkbox" name="caption"> Đồng ý tiêu đề, caption và hashtag của các kênh đã chọn</label>
+      <button type="button" class="nut chinh n-duyet-dang">Duyệt và đăng</button>
+    </fieldset>
     <div class="hen-gio" hidden></div>
     <div class="ai-lai" hidden style="margin-top:10px">
       <input class="o-nhap yc" placeholder="Muốn AI viết khác thế nào? vd: vui hơn, nhấn mạnh freeship, ngắn gọn hơn">
       <div class="hang-nut" style="margin-top:8px"><button type="button" class="nut chinh nho n-ai-gui">Viết lại</button><button type="button" class="nut nho n-ai-huy">Thôi</button></div>
     </div>`;
+
+  const duyet = $('.duyet-dt', el);
+  const player = $('.video-duyet video', el);
+  const duyetVideo = $('input[name="video"]', duyet);
+  const duyetBia = $('input[name="bia"]', duyet);
+  const duyetCaption = $('input[name="caption"]', duyet);
+  function hienDuyet() {
+    const canDuyet = jobHienTai.dt_cho_duyet;
+    const coBan = Boolean(jobHienTai.ban_duyet && xemVideo);
+    duyet.hidden = !canDuyet || !coBan;
+    for (const selector of ['.n-dang', '.n-tu-dong', '.n-hen']) $(selector, el).hidden = canDuyet;
+    if (canDuyet) {
+      moHen = false;
+      $('.hen-gio', el).hidden = true;
+    }
+    const src =
+      xemVideo && (coBan || (jobHienTai.studio?.xong && !canDuyet)) ? xemVideo(jobHienTai) : '';
+    $('.video-duyet', el).hidden = !src;
+    if (src && player.getAttribute('src') !== src) {
+      duyetVideo.disabled = true;
+      duyetVideo.checked = false;
+      $('.loi-video-duyet', el).hidden = true;
+      player.src = src;
+    }
+  }
+  player.addEventListener('loadedmetadata', () => {
+    duyetVideo.disabled = false;
+  });
+  player.addEventListener('error', () => {
+    duyetVideo.checked = false;
+    duyetVideo.disabled = true;
+    $('.loi-video-duyet', el).hidden = false;
+  });
+  el.addEventListener('input', (e) => {
+    if (!e.target.closest('.duyet-dt')) duyetCaption.checked = false;
+  });
 
   const td = $('.td', el);
   const hk = $('.hk', el);
@@ -610,12 +658,17 @@ export function boSoan(job, goi, urlBia = null) {
     if (!hop) return;
     const so = jobHienTai.bia_mau || 0;
     if (!so || !urlBia) {
-      hop.innerHTML = '';
+      hop.innerHTML =
+        xemBia && jobHienTai.co_anh_bia
+          ? '<span class="nhan">Ảnh bìa</span><img class="bia-duyet-goc" src="' +
+            esc(xemBia(jobHienTai)) +
+            '" alt="Ảnh bìa của bài đăng">'
+          : '';
       return;
     }
     const o = (i, noi) =>
       `<button type="button" data-bia="${i}" title="${i === 0 ? 'Mẫu AI chấm tốt nhất' : i < 0 ? 'Không dùng ảnh bìa' : 'Mẫu ' + (i + 1)}" style="position:relative;padding:0;border:3px solid ${biaChon === i ? '#3b82f6' : 'transparent'};border-radius:10px;background:#eee;cursor:pointer;overflow:hidden;width:86px;flex:none">${noi}${biaChon === i ? '<span style="position:absolute;top:3px;right:3px;background:#3b82f6;color:#fff;border-radius:99px;font-size:11px;padding:0 6px">✓</span>' : ''}${i === 0 ? '<span style="position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.65);color:#fff;border-radius:6px;font-size:10px;padding:0 5px">Đề xuất</span>' : ''}</button>`;
-    hop.innerHTML = `<div style="font-size:12px;font-weight:600;margin:8px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">🖼️ Ảnh bìa (AI làm 3 mẫu, đã chọn sẵn mẫu tốt nhất)<button type="button" class="nut nho" data-bia-khac style="margin-left:auto">🎲 Làm 3 mẫu khác</button></div><div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">${[...Array(so).keys()].map((i) => o(i, `<img src="${urlBia(jobHienTai, i)}" alt="" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover">`)).join('')}${o(-1, '<span style="display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;font-size:11px;color:#666;padding:4px;text-align:center">Không dùng<br>(nền tảng tự chọn)</span>')}</div>`;
+    hop.innerHTML = `<div style="font-size:12px;font-weight:600;margin:8px 0 4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">🖼️ Ảnh bìa (AI làm 3 mẫu, đã chọn sẵn mẫu tốt nhất)<button type="button" class="nut nho" data-bia-khac style="margin-left:auto">🎲 Làm 3 mẫu khác</button></div><div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">${[...Array(so).keys()].map((i) => o(i, `<img src="${urlBia(jobHienTai, i)}" alt="" style="display:block;width:100%;aspect-ratio:9/16;object-fit:cover">`)).join('')}${jobHienTai.dt_cho_duyet ? '' : o(-1, '<span style="display:flex;align-items:center;justify-content:center;aspect-ratio:9/16;font-size:11px;color:#666;padding:4px;text-align:center">Không dùng<br>(nền tảng tự chọn)</span>')}</div>`;
   }
   function veTuyChon() {
     const hop = $('.tuy-chon-nt', el);
@@ -965,6 +1018,7 @@ export function boSoan(job, goi, urlBia = null) {
     }
   });
   $('.bia-mau', el).addEventListener('click', async (e) => {
+    if (e.target.closest('button')) duyetBia.checked = false;
     const k = e.target.closest('[data-bia-khac]');
     if (k) {
       k.disabled = true;
@@ -990,7 +1044,13 @@ export function boSoan(job, goi, urlBia = null) {
     biaChon = Number(b.dataset.bia);
     veBia();
     try {
-      await goi(`viec/${job.id}/luu`, { bia_chon: biaChon });
+      const result = await goi(`viec/${job.id}/luu`, { bia_chon: biaChon });
+      if (result.viec?.ban_duyet)
+        jobHienTai = {
+          ...jobHienTai,
+          bia_chon: result.viec.bia_chon,
+          ban_duyet: result.viec.ban_duyet,
+        };
     } catch (er) {
       thongBao(er.message, true);
     }
@@ -1114,6 +1174,25 @@ export function boSoan(job, goi, urlBia = null) {
     });
     ban = false;
     thongBao('Đã lưu nội dung');
+  });
+  bat($('.n-duyet-dang', el), async () => {
+    if (!duyetVideo.checked || !duyetBia.checked || !duyetCaption.checked)
+      throw new Error('Xác nhận đủ video, ảnh bìa và caption');
+    docO();
+    const chon = ntChon();
+    if (!chon.length) throw new Error('Chọn ít nhất 1 kênh để đăng');
+    const result = await goi('viec/' + job.id + '/duyet-va-dang', {
+      ban_duyet: jobHienTai.ban_duyet,
+      duyet: { video: true, bia: true, caption: true },
+      noi_dung: nd,
+      nen_tang: nenTangGui(),
+      tuy_chon: tuyChon,
+      chon,
+    });
+    ban = false;
+    jobHienTai = result.viec;
+    hienDuyet();
+    thongBao('Đã duyệt. Đang đăng lên ' + result.dang.map(tenK).join(', '));
   });
   bat($('.n-dang', el), async () => {
     docO();
@@ -1287,13 +1366,17 @@ export function boSoan(job, goi, urlBia = null) {
   veGoiY();
   veChonNt();
   veBia();
+  hienDuyet();
 
   return {
     el,
     capNhat(jobMoi) {
+      if (jobMoi.ban_duyet !== jobHienTai.ban_duyet)
+        for (const input of [duyetVideo, duyetBia, duyetCaption]) input.checked = false;
       const doiNd = JSON.stringify(jobMoi.noi_dung) !== JSON.stringify(jobHienTai.noi_dung);
       const doiDang = JSON.stringify(jobMoi.dang) !== JSON.stringify(jobHienTai.dang);
       jobHienTai = jobMoi;
+      hienDuyet();
       const dangXuLy = ['cho-xu-ly', 'dang-xu-ly', 'dang-tai'].includes(jobMoi.trang_thai);
       $$('button', el).forEach((b) => {
         if (!b.closest('.tab-nt') && !b.closest('.goi-y-td')) b.disabled = dangXuLy;
@@ -1306,7 +1389,7 @@ export function boSoan(job, goi, urlBia = null) {
       hoSoCu = jobMoi.ho_so;
       veGoiY();
       if (!ban) tuyChon = structuredClone(jobMoi.tuy_chon || {});
-      if (jobMoi.bia_v !== soBiaCu) {
+      if (jobMoi.bia_v !== soBiaCu || jobMoi.bia_chon !== biaChon) {
         biaChon = jobMoi.bia_chon || 0;
         soBiaCu = jobMoi.bia_v;
         veBia();
@@ -2108,6 +2191,27 @@ async function taiSongSong(file, { api, hdr, tienDo, batDau, id, tu, soLuong }) 
   }
   tienDo(file.size, file.size, 0, id, '');
   return id;
+}
+
+export function studioSelection(files, mode) {
+  const videos = files.filter(
+    (file) =>
+      /^video\//i.test(file.type) ||
+      /\.(mp4|mov|m4v|3gp|mkv|webm|avi|mts|m2ts|wmv|flv|hevc)$/i.test(file.name),
+  );
+  const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  const batch = id();
+  if (mode === 'dang' || !videos.length) return new Map();
+  if (mode !== 'rieng' && videos.length > 500)
+    throw new Error('Mỗi lượt dựng chung tối đa 500 clip');
+  return new Map(
+    videos.map((file, index) => [
+      file,
+      mode === 'rieng'
+        ? { id: id(), thu: 1, tong: 1 }
+        : { id: batch, thu: index + 1, tong: videos.length },
+    ]),
+  );
 }
 
 export async function taiLenFile(file, { api, hdr = {}, them = {}, tienDo = () => {} }) {

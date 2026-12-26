@@ -16,6 +16,7 @@ import {
   cauMoDau,
   boSoan,
   taiLenFile,
+  studioSelection,
   veSapDang,
   veGioVang,
   gianKichBan,
@@ -107,7 +108,7 @@ const SAU_AI_GHI = {
     'Máy tính nhận xong, AI viết xong là đăng luôn lên các kênh đã tích. AI viết lỗi thì không đăng, báo về đây để bấm Viết lại.',
   'len-lich': 'Máy tính tự xếp vào giờ vàng kế tiếp của từng kênh, các bài cách nhau đều.',
   'chi-chuyen':
-    'Chỉ chuyển file về máy tính, không đăng: video, ảnh, PDF, tài liệu… (mỗi file tối đa 2 GB). Lưu ở thư mục shop › Đã nhận › ngày hôm nay.',
+    'Giữ nguyên ảnh, video hoặc tài liệu và lưu vào Downloads trên máy tính. Mỗi file tối đa 2 GB.',
 };
 let sauAi = 'cho-duyet';
 function veSauAi() {
@@ -498,11 +499,13 @@ const docDo = () => {
   }
 };
 let ghiDoLuc = 0;
-function ghiDo(file, pt, epGhi = false) {
+function ghiDo(file, pt, epGhi = false, options) {
   if (!epGhi && Date.now() - ghiDoLuc < 2000) return;
   ghiDoLuc = Date.now();
   const d = docDo();
-  d[`${file.name}|${file.size}`] = {
+  const key = `${file.name}|${file.size}`;
+  d[key] = {
+    them: options || d[key]?.them,
     ten: file.name,
     co: file.size,
     sua: file.lastModified,
@@ -702,10 +705,12 @@ async function chayGui() {
       if (!LUOT.toc) LUOT.toc = file.size / Math.max(0.5, (performance.now() - t0) / 1000);
       $('.chi-tiet', el).textContent =
         them.sau_ai === 'chi-chuyen'
-          ? 'Máy tính đã nhận, lưu vào thư mục Đã nhận (không đăng).'
-          : /^video\//.test(file.type) || /\.(mp4|mov|m4v|3gp|webm|mkv)$/i.test(file.name)
-            ? 'Máy tính đã nhận. AI đang xem video và viết nội dung...'
-            : 'Máy tính đã nhận và lưu file.';
+          ? 'Máy tính đã nhận và lưu file gốc vào Downloads.'
+          : them.studio
+            ? 'Máy tính đã nhận clip nguồn cho lượt dựng.'
+            : /^video\//.test(file.type) || /\.(mp4|mov|m4v|3gp|webm|mkv)$/i.test(file.name)
+              ? 'Máy tính đã nhận. AI đang xem video và viết nội dung...'
+              : 'Máy tính đã nhận và lưu file.';
       setTimeout(() => el.remove(), 8000);
     } catch (e) {
       if (e instanceof LoiNoi) break;
@@ -762,7 +767,7 @@ function themVaoHang(file, them) {
   LUOT.tong++;
   LUOT.byteTong += file.size || 0;
   hangGui.push({ file, el: taoTheGui(file), them });
-  ghiDo(file, 0, true);
+  ghiDo(file, 0, true, them);
 }
 function themFile(files) {
   const bay = Date.now();
@@ -775,6 +780,22 @@ function themFile(files) {
   });
   if (truoc && !files.length)
     return thongBao('Video này vừa chọn rồi, đang gửi: không cần chọn lại');
+  if (!files.length) return;
+  const stored = docDo();
+  const remaining = [];
+  for (const file of files) {
+    const saved = stored[`${file.name}|${file.size}`];
+    if (saved?.them?.studio && Date.now() - saved.luc < 12 * 3600000) {
+      themVaoHang(file, saved.them);
+    } else {
+      remaining.push(file);
+    }
+  }
+  if (remaining.length < files.length) {
+    chayGui();
+    veBaoGui();
+  }
+  files = remaining;
   if (!files.length) return;
   // Chọn file xong luôn hiện hộp: 2 tab "Đăng video" (hồ sơ, kênh, cách đăng) | "Chỉ chuyển file sang máy tính". Trang chính không còn ô chọn hồ sơ / cách đăng.
   hoiGui(files.length).then((kq) => {
@@ -799,7 +820,7 @@ function themFile(files) {
     sauAi = kq.sau_ai;
     veSauAi();
     luuChon();
-    guiFiles(files);
+    guiFiles(files, { cachDung: kq.cachDung });
   });
 }
 // Kênh tích sẵn của 1 hồ sơ (giống veChon): lựa chọn đã nhớ trên điện thoại, rồi mặc định của shop, rồi mặc định chung. Kênh chưa nối thì không tích.
@@ -827,6 +848,7 @@ function hoiGui(soFile) {
     chuanBi(false);
     const ds = TT?.ho_so || [];
     let tab = 'dang';
+    let cachDung = 'ghep';
     let moHs = false;
     let hsId = hoSoNay()?.id || ds[0]?.id || '';
     let cach = ['cho-duyet', 'dang-ngay', 'len-lich'].includes(sauAi) ? sauAi : 'cho-duyet';
@@ -850,21 +872,31 @@ function hoiGui(soFile) {
           const cur = ds.find((x) => x.id === hsId) || ds[0];
           return `<button type="button" class="hg-hs-the dang-chon hg-hs-hien" data-hg-mo><b>${esc(cur?.ten || '')}</b><small>${dem(cur || {})}</small><em>${moHs ? '▲' : '▼'}</em></button>${moHs ? `<div class="hg-hs-sx">${ds.map((x) => `<button type="button" class="hg-hs-dong${x.id === hsId ? ' dang-chon' : ''}" data-hg-hs="${esc(x.id)}"><b>${esc(x.ten)}</b><small>${dem(x)}</small>${x.id === hsId ? '<i>✓</i>' : ''}</button>`).join('')}</div>` : ''}`;
         })()}</div>
+        <label class="nhan" for="hg-dung">Cách xử lý clip nguồn</label>
+        <select class="o-nhap" id="hg-dung">
+          <option value="ghep" ${cachDung === 'ghep' ? 'selected' : ''}>AI dựng chung thành một video</option>
+          <option value="rieng" ${cachDung === 'rieng' ? 'selected' : ''}>AI dựng từng video riêng</option>
+          <option value="dang" ${cachDung === 'dang' ? 'selected' : ''}>Video đã dựng · chuyển thẳng sang viết bài</option>
+        </select>
         <div class="hop-hs-y"><b>Đăng lên kênh</b></div>
         ${(h?.kenh || []).map((k) => `<label class="hop-hs-kenh ${k.ket_noi ? '' : 'khoa'}"><input type="checkbox" data-hg-k="${esc(k.id)}" ${tich[k.id] ? 'checked' : ''} ${k.ket_noi ? '' : 'disabled'}><span>${esc(tenNt(k.nt))} <small>${esc(k.tai_khoan || (k.ket_noi ? '' : 'phải đăng nhập ở máy tính'))}</small></span></label>`).join('') || '<div class="hop-hs-y phu">Hồ sơ này chưa có kênh.</div>'}
-        <div class="hop-hs-y"><b>Sau khi AI viết xong</b></div>
-        ${[
-          ['cho-duyet', 'Chờ tôi duyệt', 'AI viết xong thì dừng, bạn xem rồi mới đăng'],
-          ['dang-ngay', 'Đăng ngay', 'AI tự duyệt, viết xong đăng luôn'],
-          ['len-lich', 'Đăng giờ vàng', 'AI tự duyệt, tự xếp vào giờ vàng của từng kênh'],
-        ]
-          .map(
-            ([v, c, g]) =>
-              `<label class="hop-hs-kenh"><input type="radio" name="hg-cach" value="${v}" ${cach === v ? 'checked' : ''}><span>${c}<small>${g}</small></span></label>`,
-          )
-          .join('')}
-        <button type="button" class="hop-hs-nut chinh hg-nut-cuoi" data-hg-ok>${cach === 'dang-ngay' ? 'Đăng ngay' : cach === 'len-lich' ? 'Đăng giờ vàng' : 'Lưu, chờ duyệt'} cho ${esc(h?.ten || '')}</button>`;
-      const thanChi = `<div class="hop-hs-y phu">Chỉ chuyển file về máy tính, không đăng, không hồ sơ, không AI. Video, ảnh, PDF, tài liệu… (mỗi file tối đa 2 GB). Lưu ở thư mục shop › Đã nhận › ngày hôm nay.</div>
+        ${
+          cachDung !== 'dang'
+            ? '<p class="hop-hs-y phu">Dựng xong, điện thoại sẽ nhận bản xem trước để bạn duyệt video, ảnh bìa và caption.</p>'
+            : '<div class="hop-hs-y"><b>Sau khi AI viết xong</b></div>' +
+              [
+                ['cho-duyet', 'Chờ tôi duyệt', 'AI viết xong thì dừng, bạn xem rồi mới đăng'],
+                ['dang-ngay', 'Đăng ngay', 'AI tự duyệt, viết xong đăng luôn'],
+                ['len-lich', 'Đăng giờ vàng', 'AI tự duyệt, tự xếp vào giờ vàng của từng kênh'],
+              ]
+                .map(
+                  ([v, c, g]) =>
+                    `<label class="hop-hs-kenh"><input type="radio" name="hg-cach" value="${v}" ${cach === v ? 'checked' : ''}><span>${c}<small>${g}</small></span></label>`,
+                )
+                .join('')
+        }
+        <button type="button" class="hop-hs-nut chinh hg-nut-cuoi" data-hg-ok>${cachDung !== 'dang' ? 'Gửi để AI dựng' : cach === 'dang-ngay' ? 'Đăng ngay' : cach === 'len-lich' ? 'Đăng giờ vàng' : 'Lưu, chờ duyệt'} cho ${esc(h?.ten || '')}</button>`;
+      const thanChi = `<div class="hop-hs-y phu">Lưu file gốc vào Downloads trên máy tính. Chọn ảnh, video hoặc tài liệu, tối đa 2 GB mỗi file.</div>
         <button type="button" class="hop-hs-nut chinh hg-nut-cuoi" data-hg-chi>Gửi qua máy tính</button>`;
       hop.innerHTML = `<div class="hop-hs-the" role="dialog" aria-modal="true">
         <div class="hop-hs-td">${soFile > 1 ? soFile + ' video' : 'Video'} vừa chọn</div>
@@ -877,6 +909,9 @@ function hoiGui(soFile) {
       if (t.id === 'hg-hs') {
         hsId = t.value;
         tich = tichSanCua(ds.find((x) => x.id === hsId));
+        ve();
+      } else if (t.id === 'hg-dung') {
+        cachDung = t.value;
         ve();
       } else if (t.name === 'hg-cach') {
         cach = t.value;
@@ -906,9 +941,14 @@ function hoiGui(soFile) {
       if (e.target.closest('[data-hg-bo]')) return dong(null);
       if (e.target.closest('[data-hg-chi]')) return dong({ chi: true });
       if (e.target.closest('[data-hg-ok]')) {
-        if (!Object.values(tich).some(Boolean))
-          return thongBao('Tích ít nhất 1 kênh để đăng, hoặc chọn tab Chỉ chuyển sang máy', true);
-        dong({ ho_so: hsId, nen_tang: { ...tich }, sau_ai: cach });
+        if (cachDung === 'dang' && cach !== 'cho-duyet' && !Object.values(tich).some(Boolean))
+          return thongBao('Tích ít nhất 1 kênh để đăng, hoặc chọn Chờ tôi duyệt', true);
+        dong({
+          ho_so: hsId,
+          nen_tang: { ...tich },
+          sau_ai: cachDung !== 'dang' ? 'cho-duyet' : cach,
+          cachDung,
+        });
       }
     });
     ve();
@@ -970,13 +1010,20 @@ function hoiHoSo(soFile) {
   });
 }
 function guiFiles(files, rieng = null) {
+  const { cachDung, ...options } = rieng || {};
   const them = {
     ho_so: hoSoChon,
     nen_tang: kenhTich(),
     sau_ai: sauAi,
     ghi_chu: $('#ghi-chu').value.trim(),
-    ...(rieng || {}),
+    ...options,
   };
+  let studio;
+  try {
+    studio = studioSelection(files, them.sau_ai === 'chi-chuyen' ? 'dang' : cachDung || 'ghep');
+  } catch (error) {
+    return thongBao(error.message, true);
+  }
   if (rieng?.sau_ai === 'chi-chuyen') them.ghi_chu = '';
   const lo = {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -985,7 +1032,11 @@ function guiFiles(files, rieng = null) {
     ds: files.slice(0, 60).map((f) => f.name),
   };
   files.forEach((file, i) =>
-    themVaoHang(file, files.length > 1 ? { ...them, lo: { ...lo, thu: i + 1 } } : them),
+    themVaoHang(file, {
+      ...them,
+      studio: studio.get(file),
+      ...(files.length > 1 ? { lo: { ...lo, thu: i + 1 } } : {}),
+    }),
   );
   thongBao(`Đang gửi ${files.length} file lên máy tính`);
   // Thẻ vừa chọn nằm trên cùng khu "đang gửi": cuộn tới cho thấy ngay, không phải tự kéo xuống
@@ -1150,15 +1201,19 @@ function veThe(t, job) {
     !['dang-tai', 'cho-xu-ly', 'dang-xu-ly'].includes(job.trang_thai)
   ) {
     const conDang = kenhConDangDt(job);
-    if (conDang.length)
+    if (conDang.length && !job.dt_cho_duyet)
       html += `<div class="hang-nut"><button class="nut nho chinh" data-v="dang-nhanh" style="flex:1">Đăng ngay</button><button class="nut nho" data-v="hen-nhanh" style="flex:1">AI hẹn giờ</button></div>`;
     if (job.trang_thai !== 'dang-dang')
       html += `<div class="hang-nut" style="gap:4px;align-items:center"><span style="font-size:11px">AI viết lại:</span><button class="nut nho" data-v="ai-lai" data-phan="tieu_de">Tiêu đề</button><button class="nut nho" data-v="ai-lai" data-phan="mo_ta">Mô tả</button><button class="nut nho" data-v="ai-lai" data-phan="hashtag">Hashtag</button></div>`;
-    html += `<div class="hang-nut"><button class="nut nho ${t.soan || conDang.length ? '' : 'chinh'}" data-v="soan" style="flex:1">${t.soan ? 'Thu gọn' : conDang.length ? 'Xem nội dung, sửa' : 'Xem nội dung, đăng, hẹn giờ'}</button></div>`;
+    if (!job.dt_cho_duyet || t.soan)
+      html += `<div class="hang-nut"><button class="nut nho ${t.soan || conDang.length ? '' : 'chinh'}" data-v="soan" style="flex:1">${t.soan ? 'Thu gọn' : conDang.length ? 'Xem nội dung, sửa' : 'Xem nội dung, đăng, hẹn giờ'}</button></div>`;
   }
   if (job.trang_thai === 'dang-tai' && job.cua_toi !== false) {
     html += `<div class="hang-nut">${job.tam_dung ? '<button class="nut nho chinh" data-v="tiep">▶ Gửi tiếp</button>' : guiDo ? '' : '<button class="nut nho" data-v="dung">⏸ Tạm dừng</button>'}<button class="nut nho nguy" data-v="bo">Hủy gửi</button></div>`;
   }
+  if (job.dt_cho_duyet && job.ban_duyet && !t.soan)
+    html +=
+      '<div class="hang-nut"><button class="nut nho chinh" data-v="soan">Xem video và duyệt bài</button></div>';
   t.tomTat.innerHTML = html;
 }
 
@@ -1206,6 +1261,8 @@ function veDanhSach(ds) {
       job.kiem_tra,
       job.bia_chon,
       job.bia_v,
+      job.ban_duyet,
+      job.dt_cho_duyet,
       kenhConDangDt(job).length,
       Boolean(t.soan),
       idDangGui.has(job.id),
@@ -1327,6 +1384,10 @@ $('#ds').addEventListener('click', async (e) => {
       t.job,
       goi,
       (j, i) => `${API}viec/${j.id}/bia-mau?i=${i}&t=${encodeURIComponent(token)}&v=${j.bia_v}`,
+      {
+        xemVideo: (j) => `${API}viec/${j.id}/video?t=${encodeURIComponent(token)}&v=${j.xl_luc}`,
+        xemBia: (j) => `${API}viec/${j.id}/anh-bia?t=${encodeURIComponent(token)}&v=${j.xl_luc}`,
+      },
     );
     t.vungSoan.append(t.soan.el);
     t.soan.capNhat(t.job);
@@ -1342,7 +1403,8 @@ async function napViec() {
     DS_DT = (await goi('viec')).viec;
     DS_DT = [
       ...DS_DT.filter((j) => DANG_LAM_DT.includes(j.trang_thai)),
-      ...DS_DT.filter((j) => !DANG_LAM_DT.includes(j.trang_thai)),
+      ...DS_DT.filter((j) => !DANG_LAM_DT.includes(j.trang_thai) && j.ban_duyet),
+      ...DS_DT.filter((j) => !DANG_LAM_DT.includes(j.trang_thai) && !j.ban_duyet),
     ];
     veDanhSach(DS_DT.slice(0, 30));
   } catch {
@@ -1369,7 +1431,8 @@ function moTab(ten) {
     if (selected) b.setAttribute('aria-current', 'page');
     else b.removeAttribute('aria-current');
   });
-  for (const t of ['gui', 'lich', 'kich-ban', 'cai-dat']) $('#p-' + t).hidden = t !== ten;
+  for (const t of ['gui', 'nhan', 'lich', 'kich-ban', 'cai-dat']) $('#p-' + t).hidden = t !== ten;
+  if (ten === 'nhan') napFileNhan();
   if (ten === 'lich') napLich();
   if (ten === 'kich-ban') KB.nap();
   if (ten === 'cai-dat') napCaiDatDt();
@@ -1378,6 +1441,84 @@ function moTab(ten) {
 $('#tab-dt').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tab]');
   if (b) moTab(b.dataset.tab);
+});
+
+let filesNhanSig = '';
+async function napFileNhan() {
+  if (!token) return;
+  try {
+    const { files } = await goi('file-da-gui');
+    const sig = JSON.stringify([token, files]);
+    if (sig === filesNhanSig) return;
+    filesNhanSig = sig;
+    $('#nhan-file-trong').hidden = files.length > 0;
+    const chiaSe =
+      typeof navigator.canShare === 'function' && typeof navigator.share === 'function';
+    $('#nhan-file-list').innerHTML = files
+      .map((file) => {
+        const url = API + 'file-da-gui/' + file.id + '?t=' + encodeURIComponent(token);
+        const preview =
+          file.loai === 'anh'
+            ? '<img loading="lazy" src="' + url + '" alt="">'
+            : '<video controls playsinline preload="none" src="' +
+              url +
+              '" aria-label="Xem video"></video>';
+        return (
+          '<article class="file-nhan">' +
+          preview +
+          '<div><b>' +
+          esc(file.ten) +
+          '</b>' +
+          '<p class="goi-y-nho">' +
+          co(file.byte) +
+          ' · ' +
+          luc(file.luc) +
+          '</p>' +
+          '<div class="hang-nut"><a class="nut nho" href="' +
+          url +
+          '&tai=1" download>Tải xuống</a>' +
+          (chiaSe && file.byte <= 150 * 1024 ** 2
+            ? '<button type="button" class="nut nho" data-chia-se="' +
+              url +
+              '" data-ten="' +
+              esc(file.ten) +
+              '">Lưu vào ảnh / video</button>'
+            : '') +
+          '</div></div></article>'
+        );
+      })
+      .join('');
+  } catch {
+    // Poll again while the phone is connected.
+  }
+}
+const fileChiaSe = new WeakMap();
+$('#nhan-file-list').addEventListener('click', async (e) => {
+  const nut = e.target.closest('[data-chia-se]');
+  if (!nut) return;
+  try {
+    if (fileChiaSe.has(nut)) {
+      await navigator.share(fileChiaSe.get(nut));
+      return;
+    }
+    nut.disabled = true;
+    nut.textContent = 'Đang chuẩn bị…';
+    const res = await fetch(nut.dataset.chiaSe);
+    if (!res.ok) throw new Error('Chưa đọc được file từ máy tính');
+    const blob = await res.blob();
+    const data = { files: [new File([blob], nut.dataset.ten, { type: blob.type })] };
+    if (!navigator.canShare(data)) {
+      nut.hidden = true;
+      throw new Error('Hãy tải xuống rồi dùng mục Chia sẻ trong ứng dụng Tệp để lưu vào thư viện');
+    }
+    fileChiaSe.set(nut, data);
+    nut.textContent = 'Mở menu lưu vào thư viện';
+  } catch (error) {
+    if (error.name !== 'AbortError') thongBao(error.message, true);
+    if (!fileChiaSe.has(nut)) nut.textContent = 'Lưu vào ảnh / video';
+  } finally {
+    nut.disabled = false;
+  }
 });
 
 // ---------- Lịch sắp đăng + giờ vàng ----------
@@ -1723,6 +1864,7 @@ async function batDau() {
     if (!document.hidden) {
       napViec();
       if (tabDangMo === 'lich') napLich();
+      if (tabDangMo === 'nhan') napFileNhan();
     }
     setTimeout(vong, dangGui ? 5000 : 3000);
   })();

@@ -21,6 +21,7 @@ import {
   cauMoDau,
   boSoan,
   taiLenFile,
+  studioSelection,
   veSapDang,
   veGioVang,
   gianKichBan,
@@ -87,8 +88,52 @@ const TEN_SAU_AI = {
   'dang-ngay': 'Tự đăng ngay',
   'len-lich': 'Đăng giờ vàng',
 };
-const CAC_TAB = ['trang-chu', 'video', 'lich', 'kich-ban', 'kham-kenh', 'inbox', 'cai-dat'];
+const CAC_TAB = [
+  'trang-chu',
+  'video',
+  'lich',
+  'kich-ban',
+  'kham-kenh',
+  'studio',
+  'inbox',
+  'cai-dat',
+];
 let tabDangMo = 'video';
+
+let studioMo = false;
+let moStudioLan = 0;
+async function hienStudio(project = '') {
+  const status = $('#studio-status');
+  const provider = $('#studio-provider');
+  const lan = ++moStudioLan;
+  status.textContent = 'Đang mở trình dựng…';
+  try {
+    const [session, setting] = await Promise.all([
+      goi('studio/session', { project }),
+      goi('studio/provider'),
+    ]);
+    if (lan !== moStudioLan) return;
+    provider.value = setting.provider;
+    $('#studio-frame').src = session.url;
+    studioMo = true;
+    status.textContent = '';
+  } catch (error) {
+    if (lan === moStudioLan) status.textContent = error.message;
+  }
+}
+$('#studio-provider').addEventListener('change', async (event) => {
+  const select = event.target;
+  select.disabled = true;
+  try {
+    await goi('studio/provider', { provider: select.value });
+    $('#studio-status').textContent = 'Đã lưu cho lượt gửi mới';
+  } catch (error) {
+    $('#studio-status').textContent = error.message;
+    select.value = (await goi('studio/provider').catch(() => ({}))).provider || 'chatgpt';
+  } finally {
+    select.disabled = false;
+  }
+});
 
 // ---------- Tab ----------
 const KB = gianKichBan($('#khung-kb'), goi, () => ({ ho_so: TT?.ho_so_chon }));
@@ -101,10 +146,11 @@ const KHAM = gianKham($('#khung-kham'), {
   },
   denMuc: (s) => denMuc(s),
 });
-function moTab(ten) {
+function moTab(ten, project = '') {
   if (!CAC_TAB.includes(ten)) ten = 'trang-chu';
   tabDangMo = ten;
-  document.body.classList.toggle('inbox-active', ten === 'inbox');
+  document.body.classList.toggle('inbox-active', ten === 'inbox' || ten === 'studio');
+  if (ten === 'studio' && (!studioMo || project)) hienStudio(project);
   if (ten === 'inbox' && TT?.ho_so_chon)
     showInbox(TT.ho_so_chon).catch((e) => thongBao(e.message, true));
   if ($('#page-title'))
@@ -115,6 +161,7 @@ function moTab(ten) {
         lich: 'Lịch đăng',
         'kich-ban': 'Kịch bản',
         'kham-kenh': 'Khám kênh',
+        studio: 'Dựng video',
         inbox: 'Hộp thư',
         'cai-dat': 'Cài đặt',
       }[ten] || 'Tổng quan';
@@ -447,7 +494,7 @@ function veThe(t, job) {
   }
   t.goc.classList.toggle('gon', !t.soan);
   if (t.soan && t.ro) canBia(t); // mở thẻ: trả ảnh bìa về cỡ thường
-  const coTheChon = coTheChonViec(job);
+  const coTheChon = !job.studio?.nguon && coTheChonViec(job);
   t.oChon.disabled = !coTheChon;
   if (!coTheChon && CHON.has(job.id)) CHON.delete(job.id);
   t.oChon.checked = CHON.has(job.id);
@@ -461,6 +508,11 @@ function veThe(t, job) {
     const tieuDe = ndNt.tieu_de || job.ten;
     const meta0 = [tt0?.giay ? giay(tt0.giay) : '', luc(job.tao_luc)].filter(Boolean).join(' · ');
     let h = `<div class="dong-tt"><div class="ten">${esc(tieuDe)}</div><span class="mui">▾ Bấm để xem, sửa</span>${coTheChonViec(job) ? '<button class="nut-xoa-nhanh" data-v="xoa" title="Xóa video này khỏi danh sách">🗑</button>' : ''}</div><div class="meta gon-meta"><span>${esc(meta0)}</span>${nhanHoSoThe(job, nhieuHoSo())}${['cho-xu-ly', 'dang-xu-ly'].includes(job.trang_thai) ? '<span class="huy-hieu lam"><span class="cham-quay"></span> AI đang làm</span>' : nhanTrangThai(job, true)}</div>${bangTienTrinh(job)}`;
+    if (job.studio?.nguon) h += '<div class="goi-y-nho">Clip nguồn của lượt dựng</div>';
+    else if (job.studio && !job.studio.xong && job.buoc)
+      h += `<div class="goi-y-nho">${esc(job.buoc)}</div>`;
+    if (job.studio?.project)
+      h += '<button class="nut nho" data-v="mo-studio">Mở dự án dựng</button>';
     // thẻ gọn (lùn): trạng thái chung dòng giờ, mô tả + hashtag 1 dòng, lỗi 1 dòng chữ nhỏ (rê chuột xem đủ)
     const nd0 = ndNt;
     const moTa0 = [nd0.hook, nd0.mo_ta].filter(Boolean).join(' · ');
@@ -649,6 +701,8 @@ function veThe(t, job) {
   hop += loiNt(job, true);
   if (hop) html += `<div class="hop">${hop}</div>`;
   const nut = [];
+  if (job.studio?.project)
+    nut.push('<button class="nut nho" data-v="mo-studio">Mở dự án dựng</button>');
   if (job.loai === 'video' && job.noi_dung && !dangLam) {
     nut.push(
       `<button class="nut nho ${t.soan ? '' : 'chinh'}" data-v="soan">${t.soan ? 'Thu gọn' : '✏️ Xem, đăng, hẹn giờ'}</button>`,
@@ -703,6 +757,7 @@ function veDanhSach() {
       job.trang_thai,
       job.tam_dung,
       job.buoc,
+      job.studio,
       job.tien_do,
       job.da_nhan,
       job.loi,
@@ -760,6 +815,7 @@ function laChoDangLoat(job) {
   );
 }
 function coTheChonViec(job) {
+  if (job.studio && !job.studio.xong) return false;
   return (
     !DANG_XU_LY.includes(job.trang_thai) &&
     job.trang_thai !== 'dang-dang' &&
@@ -1047,7 +1103,9 @@ $('#ds').addEventListener('click', async (e) => {
   if (!nut) return;
   const v = nut.dataset.v;
   try {
-    if (v === 'soan') {
+    if (v === 'mo-studio' && job.studio?.project) {
+      moTab('studio', job.studio.project);
+    } else if (v === 'soan') {
       if (t.soan) dongThe(t);
       else moThe(t);
     } else if (v === 'huy-hen') {
@@ -1223,6 +1281,7 @@ function hoiCauHinhTai(ds) {
     if (!dsHs.length) return xong({ ho_so: TT?.ho_so_chon });
     let hsId = TT.ho_so_chon;
     let kieu = 'mac-dinh';
+    let cachDung = 'ghep';
     let sauAi = TT.sau_ai || 'cho-duyet';
     const layHs = () => dsHs.find((h) => h.id === hsId) || dsHs[0];
     let tich = { ...(layHs().tich || {}) };
@@ -1293,6 +1352,12 @@ function hoiCauHinhTai(ds) {
         <div class="goi-y-nho" style="margin-bottom:12px">${hienDs} · ${co(tong)}</div>
         <div style="font-weight:700;margin-bottom:4px">1. Hồ sơ</div>
         <select id="hoi-hs" style="width:100%;padding:8px;border-radius:10px;border:2px solid #3b82f6;font:inherit;font-weight:700">${dsHs.map((x) => `<option value="${esc(x.id)}" ${x.id === hsId ? 'selected' : ''}>${esc(x.ten)}</option>`).join('')}</select>
+        <label class="nhan" for="hoi-dung">Cách xử lý clip nguồn</label>
+        <select class="o-nhap" id="hoi-dung">
+          <option value="ghep" ${cachDung === 'ghep' ? 'selected' : ''}>AI dựng chung thành một video</option>
+          <option value="rieng" ${cachDung === 'rieng' ? 'selected' : ''}>AI dựng từng video riêng</option>
+          <option value="dang" ${cachDung === 'dang' ? 'selected' : ''}>Video đã dựng · chuyển thẳng sang viết bài</option>
+        </select>
         <div style="font-weight:700;margin:14px 0 4px">2. Đăng lên kênh nào</div>
         <label style="display:flex;gap:6px;align-items:center"><input type="radio" name="hoi-kieu" value="mac-dinh" ${kieu === 'mac-dinh' ? 'checked' : ''}> Theo cài đặt mặc định của hồ sơ này</label>
         <label style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input type="radio" name="hoi-kieu" value="tu-chon" ${kieu === 'tu-chon' ? 'checked' : ''}> Tự tích chọn kênh</label>
@@ -1312,7 +1377,8 @@ function hoiCauHinhTai(ds) {
         kieu = t.value;
         if (kieu === 'tu-chon') tich = { ...(layHs().tich || {}) };
         ve();
-      } else if (t.name === 'hoi-sau') sauAi = t.value;
+      } else if (t.id === 'hoi-dung') cachDung = t.value;
+      else if (t.name === 'hoi-sau') sauAi = t.value;
       else if (t.dataset?.kenh) tich[t.dataset.kenh] = t.checked;
     });
     lop.addEventListener('click', (e) => {
@@ -1326,6 +1392,7 @@ function hoiCauHinhTai(ds) {
       dong({
         ho_so: hsId,
         sau_ai: sauAi,
+        cachDung,
         ...(kieu === 'tu-chon' ? { nen_tang: tich } : {}),
       });
     });
@@ -1350,7 +1417,14 @@ async function themFile(ds) {
     if (them.ho_so && them.ho_so !== TT.ho_so_chon)
       thongBao('Đã thêm vào hồ sơ: ' + (TT.ho_so.find((h) => h.id === them.ho_so)?.ten || ''));
   }
-  for (const f of ds) hangTai.push({ f, them });
+  const { cachDung, ...options } = them;
+  let studio;
+  try {
+    studio = studioSelection(ds, cachDung || 'ghep');
+  } catch (error) {
+    return thongBao(error.message, true);
+  }
+  for (const f of ds) hangTai.push({ f, them: { ...options, studio: studio.get(f) } });
   thongBao(`Đang nhận ${ds.length} file...`);
   chayTai();
 }
@@ -2202,6 +2276,11 @@ async function napCaiDat() {
       `<option value="">Tự động (${esc(TT?.ip || '')})</option>` +
       ds.map((x) => `<option value="${esc(x.ip)}">${esc(x.ip)} · ${esc(x.ten)}</option>`).join('');
     $('#ip-lan').value = c.ip_lan || '';
+    const thietBiNhan = $('#gui-den-dt');
+    const daChon = thietBiNhan.value;
+    thietBiNhan.replaceChildren(...tb.thiet_bi.map((x) => new Option(x.ten, x.id)));
+    if (tb.thiet_bi.some((x) => x.id === daChon)) thietBiNhan.value = daChon;
+    $('#gui-file-dt').disabled = !tb.thiet_bi.length;
     $('#ds-thiet-bi').innerHTML = tb.thiet_bi.length
       ? tb.thiet_bi
           .map(
@@ -2215,6 +2294,42 @@ async function napCaiDat() {
     thongBao(e.message, true);
   }
 }
+$('#gui-file-dt').addEventListener('click', () => $('#chon-file-dt').click());
+$('#chon-file-dt').addEventListener('change', async (e) => {
+  const guiDen = $('#gui-den-dt').value;
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!guiDen || !files.length) return;
+  const nut = $('#gui-file-dt');
+  const thietBiNhan = $('#gui-den-dt');
+  const status = $('#gui-file-dt-trang-thai');
+  const errors = [];
+  nut.disabled = thietBiNhan.disabled = true;
+  try {
+    for (const [index, file] of files.entries()) {
+      const label = `${index + 1}/${files.length} · ${file.name}`;
+      status.textContent = label;
+      try {
+        await taiLenFile(file, {
+          api: API,
+          hdr: { 'X-LDH': '1' },
+          them: { gui_den: guiDen },
+          tienDo: (bytes, total) => {
+            status.textContent = `${label} · ${Math.round((bytes / Math.max(1, total)) * 100)}%`;
+          },
+        });
+      } catch (error) {
+        errors.push(file.name + ' · ' + error.message);
+      }
+    }
+    status.textContent =
+      `Đã gửi ${files.length - errors.length}/${files.length} file. ` +
+      (errors.length ? errors.join(' / ') : 'Mở tab Nhận file trên điện thoại.');
+  } finally {
+    thietBiNhan.disabled = false;
+    nut.disabled = !thietBiNhan.value;
+  }
+});
 $('#ds-thiet-bi').addEventListener('click', async (e) => {
   const b = e.target.closest('[data-go-tb]');
   if (!b || !(await hoiOk('Gỡ điện thoại này? Muốn dùng lại phải quét mã QR lại.'))) return;
@@ -2431,7 +2546,7 @@ async function napViec() {
     : [];
   if (tuDt.length) setTimeout(() => nhanTuDt(tuDt), 0);
   const xongChuyen = DS.filter(
-    (j) => j.chi_chuyen && j.trang_thai === 'da-luu' && !DA_BAO_CHUYEN.has(j.id),
+    (j) => j.chi_chuyen && !j.gui_den && j.trang_thai === 'da-luu' && !DA_BAO_CHUYEN.has(j.id),
   );
   for (const j of xongChuyen) DA_BAO_CHUYEN.add(j.id);
   if (daNapLanDau && xongChuyen.length) baoNhanFile(xongChuyen);

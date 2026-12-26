@@ -1,0 +1,25 @@
+﻿Tiếng động trong thư mục này (app\sfx) và nhạc nền trong app\nhac
+=================================================================
+Cập nhật 29/11/2026: đã dò nguồn từng file (checklist pháp lý mục 11).
+
+1. File tên bắt đầu bằng "k-" (k-tada-…, k-bam-…, k-tang-suc-…), 251 file:
+   lấy từ Kenney.nl (https://kenney.nl), đăng trên OpenGameArt.org, giấy phép CC0 1.0 (tặng công chúng):
+   dùng tự do, kể cả video bán hàng / thương mại, không cần ghi tên tác giả.
+
+2. 30 tiếng động còn lại (woosh, pop, ting, bùm, keng, tiếng tiền…): ATD STUDIO tự tạo bằng máy, không dùng mẫu âm thanh của ai.
+   - 12/11/2026: woosh, pop, ting, boing, glitch, go-phim, magic, chup-anh, bum, tick
+     tạo bằng FFmpeg (bộ phát tiếng anoisesrc / aevalsrc) theo tools\scripts\tao-sfx.ps1.
+   - 14/11/2026: woosh-nhanh, woosh-dai, swoosh-len, swish-mem, quet-nhanh, tang-dan, hut-nguoc, bum-tram, dam-manh,
+     bum-dien-anh, keng, ding-tb, click, bong-bong, laser, tich-tac, lap-lanh, glitch-dien, tieng-tien, chuyen-trang
+     tổng hợp bằng FFmpeg từ công thức (aevalsrc: sóng sin, tiếng ồn, đường bao âm lượng);
+     cùng ngày làm lại woosh, woosh-nhanh, woosh-dai, swish-mem, chuyen-trang, tich-tac từ tiếng ồn (anoisesrc).
+   Các file này thuộc về ATD, khách dùng tự do trong video của mình.
+
+3. Nhạc nền app\nhac (chill-1.mp3, soi-dong-1.mp3, vui-1.mp3):
+   ATD tự sáng tác bằng máy ngày 12/11/2026 (tools\scripts\tao-nhac.py: tổng hợp nốt nhạc và trống bằng NumPy), không dùng nhạc của ai.
+
+4. Kho nhạc nền app\nhac\kho (60 bài): Kevin MacLeod (https://incompetech.com), giấy phép CC BY 4.0.
+   Mỗi bài có dòng ghi công trong app\nhac\kho\danh-sach.json; video dùng bài nào thì ATD STUDIO tự thêm dòng ghi công vào caption.
+
+danh-sach.json: tên tiếng Việt + nhóm của từng file (Studio dùng để chia nhóm, tìm kiếm).
+Giấy phép đầy đủ của ATD STUDIO: app\giay-phep\GIAY-PHEP-BEN-THU-BA.txt

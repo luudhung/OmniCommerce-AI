@@ -8,6 +8,13 @@ if (![Environment]::Is64BitOperatingSystem -or $env:PROCESSOR_ARCHITECTURE -eq '
 $root = Split-Path $PSScriptRoot -Parent
 $cache = Join-Path $root 'tooling\downloads'
 New-Item -ItemType Directory -Path $cache -Force | Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+function Get-Sha256([string]$File) {
+    $hash = [Security.Cryptography.SHA256]::Create()
+    $stream = [IO.File]::OpenRead($File)
+    try { return [BitConverter]::ToString($hash.ComputeHash($stream)).Replace('-', '') }
+    finally { $stream.Dispose(); $hash.Dispose() }
+}
 function Get-Archive {
     param([string]$Name, [string]$Url, [string]$Sha256)
     $archive = Join-Path $cache "$Name.zip"
@@ -15,17 +22,23 @@ function Get-Archive {
         Write-Host "Downloading $Name..."
         $partial = "$archive.part"
         Invoke-WebRequest -Uri $Url -OutFile $partial -UseBasicParsing
-        if ((Get-FileHash -LiteralPath $partial -Algorithm SHA256).Hash -ne $Sha256) {
+        if ((Get-Sha256 $partial) -ne $Sha256) {
             throw "Checksum mismatch for $Name. The download was not installed."
         }
         Move-Item -LiteralPath $partial -Destination $archive -Force
     }
-    if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne $Sha256) {
+    if ((Get-Sha256 $archive) -ne $Sha256) {
         throw "Checksum mismatch for $Name. Move $archive aside and retry; do not run its contents."
     }
     $extracted = Join-Path $cache $Name
     if (!(Test-Path -LiteralPath (Join-Path $extracted '.complete'))) {
-        Expand-Archive -LiteralPath $archive -DestinationPath $extracted -Force
+        $unpack = "$extracted-" + [guid]::NewGuid().ToString('N')
+        [IO.Compression.ZipFile]::ExtractToDirectory($archive, $unpack)
+        New-Item -ItemType Directory -Path $extracted -Force | Out-Null
+        Get-ChildItem -LiteralPath $unpack -Force | ForEach-Object {
+            Copy-Item -LiteralPath $_.FullName -Destination $extracted -Recurse -Force
+        }
+        [IO.Directory]::Delete($unpack, $true)
         New-Item -ItemType File -Path (Join-Path $extracted '.complete') -Force | Out-Null
     }
     return $extracted
@@ -71,12 +84,27 @@ if (!(Test-Path -LiteralPath (Join-Path $root 'app\tools\ffmpeg\ffmpeg.exe')) -o
         Copy-Item -LiteralPath $_.FullName -Destination $destination -Force
     }
 }
+$studioTools = Join-Path $root 'studio\ma-nguon\tools'
+$studioFFmpeg = Join-Path $studioTools 'ffmpeg\bin'
+New-Item -ItemType Directory -Path $studioFFmpeg -Force | Out-Null
+foreach ($tool in @('ffmpeg.exe', 'ffprobe.exe')) {
+    Copy-Item -LiteralPath (Join-Path $root "app\tools\ffmpeg\$tool") -Destination $studioFFmpeg -Force
+}
 $previousPath = $env:PATH
 try {
     $env:PATH = (Join-Path $root 'node') + ';' + $env:PATH
     $npm = Join-Path $root 'node\npm.cmd'
     & $npm ci --prefix (Join-Path $root 'app') --no-audit --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'npm ci failed. Check your network and app/package-lock.json.' }
+    foreach ($project in @('studio\ma-nguon\app', 'studio\ma-nguon\tools\node')) {
+        & $npm ci --prefix (Join-Path $root $project) --no-audit --no-fund
+        if ($LASTEXITCODE -ne 0) { throw "npm ci failed for $project." }
+    }
+    $renderer = Join-Path $studioTools 'node\node_modules\hyperframes\bin\hyperframes.mjs'
+    & (Join-Path $root 'node\node.exe') $renderer browser ensure
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning 'Could not prepare the Studio rendering browser. See docs/INSTALL.md.'
+    }
     if (!(Test-Path -LiteralPath (Join-Path $root 'tooling\prettier\package\bin\prettier.cjs'))) {
         $destination = Join-Path $root 'tooling\prettier'
         & $npm install --prefix $destination --no-save --package-lock=false --no-audit --no-fund prettier@3.4.2

@@ -1,0 +1,1 @@
+https://github.com/Vincentwei1021/video-shotcraft commit 71d8bb7baa8c06a1bf74e2b6b6ce25169f314dc1. Studio integration modifies Workbench entry, persistence, assets, export, and adds editable product cards.

@@ -1,190 +1,114 @@
-# OmniCommerce AI
+# OmniCommerce AI · Quay video, dựng và đăng
 
-**One video. Every channel. One workspace.**
+OmniCommerce AI chạy trên máy tính Windows. Điện thoại gửi nhiều clip nguồn qua mã QR. Máy tính lấy mẫu khung hình và lời thoại, dùng ChatGPT hoặc Claude lên kế hoạch dựng, xuất MP4, rồi soạn tiêu đề, caption, hashtag và ảnh bìa. Bản AI dựng từ điện thoại xuất hiện trong danh sách chờ duyệt. Khi bạn duyệt đủ video, ảnh bìa và caption trên điện thoại, máy tính mới đưa bài vào hàng đăng của các kênh đã chọn.
 
-LUU DINH HUNG TRANFER / AUTO UPLOAD VIDEO is a Windows workspace for receiving videos from your phone, preparing content with AI, scheduling posts and working with customer chats alongside your videos.
-
-No application account, activation, subscription tier or app-imposed video quota. Bring your own platform accounts and AI provider. The interface supports **English and Vietnamese**.
-
-![English desktop workspace](docs/screenshots/workspace-en.jpg)
-
-*Actual screenshots captured in English with an isolated Demo Studio profile and synthetic videos. No customer messages, account sessions or API keys are included. QR codes and example network addresses are illustrative.*
-
-[Get started](#get-started) · [Walkthrough](#your-first-video) · [AI explained](#is-the-ai-local) · [Chat](#chat-in-your-workspace) · [Troubleshooting](#troubleshooting) · [Contributing](CONTRIBUTING.md)
-
-## What you can do
-
-| Area | Features |
+| Bạn muốn làm gì? | Thao tác |
 | --- | --- |
-| Receive | Desktop drag and drop; phone QR pairing; videos, photos and documents |
-| Prepare | Titles, hooks, descriptions, hashtags, cover templates and filming scripts |
-| Publish | TikTok, Facebook, YouTube and Shopee workflows; channel options and supported product links |
-| Schedule | Review first, publish now, or queue posts with spacing and suggested times |
-| Manage shops | Separate profiles, channels, shop details and local inbox data |
-| Chat | Embedded Facebook, Zalo, Shopee and TikTok web interfaces inside the main Windows workspace |
-| Keep notes | Local contacts, conversation notes, labels, reply templates, JSON backup and import |
-| Choose AI | Template-only mode, local Ollama, or configured online providers |
+| Dựng chung nhiều clip | Trên điện thoại chọn **Đăng video → AI dựng chung thành một video** |
+| Dựng từng clip thành từng bài | Chọn **AI dựng từng video riêng** |
+| Viết bài cho video đã tự dựng | Chọn **Video đã dựng · chuyển thẳng sang viết bài** |
+| Chuyển file gốc từ điện thoại sang PC | Chọn **Chỉ chuyển sang máy**. Tệp nằm trong **Downloads** của Windows |
+| Chuyển ảnh hoặc video từ PC sang điện thoại | Trên PC vào **Cài đặt → Điện thoại đã kết nối**. Trên điện thoại mở **Nhận file** |
 
-Platform features depend on account permissions, regional availability and the platform's current interface. A free application does not remove third-party limits or AI service costs.
+## 1. Tải và cài
 
-## Get started
+**Yêu cầu:** Windows 10 hoặc 11 x64, .NET Framework 4.7.2 trở lên, kết nối Internet để cài. [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) dùng cho cửa sổ Windows và các tính năng nhúng. Dành đủ dung lượng cho công cụ, clip gốc và bản xuất.
 
-### Requirements
+**Tải ZIP:** vào trang GitHub, chọn **Code → Download ZIP** rồi giải nén toàn bộ, ví dụ vào `C:\Apps\OmniCommerce-AI`.
 
-- Windows 10 or 11, **x64**, with .NET Framework 4.7.2 or newer.
-- [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) for the desktop workspace and chat. Many Windows PCs already have it.
-- Internet for initial setup and online services; disk space for tools, FFmpeg and videos. Ollama models need additional space and memory.
-
-### Download, set up, open
-
-Use **Code → Download ZIP** and extract it, or run:
+**Hoặc dùng Git:**
 
 ```powershell
 git clone https://github.com/luudhung/OmniCommerce-AI.git
 cd OmniCommerce-AI
 ```
 
-1. Double-click **`setup.cmd`** once. It downloads tools, checks archive SHA-256 values, installs dependencies and builds the Windows launcher.
-2. Wait for **Setup complete**, then double-click **`start.cmd`**.
-3. Choose **English** or **Tiếng Việt** in the top bar. Your choice is remembered on that device.
+Trong thư mục vừa tải:
 
-The GitHub download contains source and assets. Node.js, FFmpeg and build tools are downloaded by setup, not bundled in Git. Keep the prepared project folder together.
+1. Mở `setup.cmd`. Chờ tải Node.js, FFmpeg, các gói dựng video và biên dịch ứng dụng Windows.
+2. Khi thấy **Setup complete**, mở `start.cmd`.
+3. Mở **Tổng quan** và kiểm tra mã QR. Giao diện PC mặc định ở `http://localhost:7899`. Điện thoại dùng địa chỉ LAN hiện trên mã QR.
+4. Muốn kiểm thử chương trình dưới dạng web, chạy `.\start.cmd -Source`. Một số chức năng cần cửa sổ Windows, như cửa sổ chat nhúng, dùng `start.cmd` thông thường.
 
-If an installed Windows copy exists, `start.cmd` opens that copy to preserve its profiles and signed-in sessions. See [installation and update options](docs/INSTALL.md#running-and-updating) for running the downloaded source in the full desktop host.
+Chi tiết về thư mục tải, phụ thuộc, cấu hình thử và cập nhật có trong [hướng dẫn cài đặt](docs/INSTALL.md).
 
-**To quit:** click **Exit app** or the window's **X**. Both exit completely and stop background processes. Minimize keeps the app running. Finish or pause active work before exiting.
+## 2. Kết nối AI và kênh đăng
 
-## Your first video
+Ứng dụng có hai bước cài đặt AI. Cấu hình một bước không tự cấu hình bước kia.
 
-### 1. Create a shop profile
-
-Choose **New profile**, enter your shop name, then open **Settings → Profiles & channels**. Add channels you own and complete their sign-in or authorization flow. Each profile has separate channels and shop details.
-
-API-based connections, including YouTube, require approved OAuth application credentials in private configuration; no shared developer credentials are included in this public repository. See [private configuration](docs/INSTALL.md#private-configuration).
-
-Provide accurate product details, prices and a tone of voice. AI should use your supplied information; review its output before publishing.
-
-![English shop profiles and channel connections](docs/screenshots/profiles-channels-en.jpg)
-
-### 2. Configure content preparation
-
-In **Settings → AI writing**, choose a provider and save/test it. Choose **No AI (template content)** to try the workflow without credentials, **Ollama** for a model on your PC, or a configured online provider.
-
-For your first run, set **After AI finishes writing → Wait for my approval**.
-
-### 3. Add a video
-
-Drop a video into Overview or choose **Choose from computer**. On your phone:
-
-1. Connect your phone and PC to the same Wi-Fi.
-2. Scan the QR code in Overview with your phone camera.
-3. Open the link, choose a video and keep the page open until transfer completes.
-
-Use **Choose from Files** for longer videos or documents. iOS may need time to prepare a video from Photos: select once and wait. If switching apps interrupts a transfer, return to resume; the original file must remain available.
-
-<img src="docs/screenshots/mobile-upload-en.jpg" alt="English phone upload page" width="390">
-
-The PC must stay on with the app running. Same-Wi-Fi transfers do not need router port forwarding. Remote transfer is a separate optional mode. Treat pairing links as temporary access links and rotate them when no longer needed.
-
-### 4. Review the draft
-
-Open **Video library**. Expand a video to review its title, description, hashtags, cover, selected channels and publishing options. Edit manually or rewrite individual fields with AI.
-
-Content insights distinguish template content from actual AI analysis. Changing interface language does not translate or overwrite your posts, customer messages or notes.
-
-![English video library with neutral content insights cards](docs/screenshots/video-library-en.jpg)
-
-### 5. Publish or schedule
-
-Choose channels, review visibility and product links, then **Publish now** or **Schedule**. Configure **Publishing schedule** and the action after content preparation to apply rules to future uploads.
-
-Keep the PC and app running for local scheduled jobs. Upload-ahead scheduling works only where the platform and account support it; do not assume every queued post runs while the PC is off. Suggested times are estimates, not a guarantee of reach.
-
-![English publishing schedule](docs/screenshots/schedule-en.jpg)
-
-## Chat in your workspace
-
-Choose **Inbox**, then Zalo, Facebook, Shopee or TikTok. The selected service appears inside the main content area; Video library, Publishing schedule and Settings remain accessible beside it. Returning to Inbox preserves the current chat session.
-
-Facebook, Shopee and TikTok share the embedded channel profile used for browser-based video publishing. Sign in once in that profile. Sessions are isolated by channel and shop; an old Chrome session may need a one-time sign-in in the embedded profile. Zalo has its own shop session.
-
-**This is an embedded multi-channel workspace, not a merged cross-platform message feed.** Each service displays its own conversations. The app does not download all platforms' chat histories into one list. Local conversation notes are not sent to customers automatically. Platform pages control their own language and sign-in requirements.
-
-Export contacts, notes and templates in **Inbox → Settings & data**. To migrate from Inbox Local, import its `LocalData/inbox.json`. Choose merge or replace; a backup is created before import.
-
-Native embedded chat requires the Windows launcher. Node-only browser mode has no native chat host.
-
-## Is the AI local?
-
-| Mode | Processing location | Notes |
+| Bước | Nơi cài | Chọn gì |
 | --- | --- | --- |
-| Template content | Your PC | No language model is called; no AI credentials needed |
-| Ollama at localhost | Your PC | Install Ollama and download a suitable model first; capabilities depend on model and hardware |
-| ChatGPT via Codex / Claude via a desktop app | Provider's online service | A locally installed client still uses cloud models and requires provider connectivity / an account |
-| Gemini, Claude API, Groq, OpenRouter and other configured APIs | Provider's online service | Your API keys, supported inputs, provider limits and charges apply |
+| Dựng và xuất MP4 | Tab **Dựng video**. Chọn nhà cung cấp **ChatGPT** hoặc **Claude**, rồi mở **Cài đặt** trong Studio | ChatGPT dùng Codex CLI đã đăng nhập hoặc API key OpenAI. Claude dùng Claude Code đã đăng nhập hoặc API key Anthropic. Dùng tài khoản của bạn |
+| Viết bài và tạo ảnh bìa | Ứng dụng chính → **Cài đặt → AI** | Chọn và thử một nhà cung cấp. Dùng **Không AI / nội dung mẫu** để thử phần đăng bài và giao diện khi chưa cấu hình AI viết nội dung |
 
-**Automated browser task** means code is reading a page, filling fields or uploading a file. It does not mean local AI is running. AI assistance is a separate processing step.
+Trong **Cài đặt → Hồ sơ và kênh**, tạo hồ sơ shop, thêm kênh của bạn và hoàn tất đăng nhập trên máy tính. Chọn các kênh đang kết nối trong lần gửi. Các chế độ đăng, ghim sản phẩm và tải ảnh bìa phụ thuộc vào kênh, quyền tài khoản và giao diện của nền tảng. Hãy xem lại bài đầu tiên sau khi đăng thử trên kênh riêng của bạn.
 
-Video frames, transcripts, notes or screenshots may be sent to your configured online provider when a feature uses them. Choose local processing if that does not suit your workflow. Provider free tiers and model availability may change; subscriptions and credits are not included.
+Studio phân tích **khung hình lấy mẫu và lời thoại khi có công cụ chép lời phù hợp**. Vì vậy nên quay cả toàn cảnh lẫn cận cảnh rõ bộ phận muốn giới thiệu. Có thể ghi thêm yêu cầu như `Câu nói về phuộc trước dùng clip cận phuộc`. Khi mẫu khung hình không đủ chắc, trình dựng ưu tiên cảnh nguồn phù hợp hoặc cảnh tổng thể và giữ mạch lời.
 
-## Data and accounts
+### Hồ sơ xe đạp và học phong cách
 
-| Run mode | App data | Videos |
-| --- | --- | --- |
-| Windows launcher | `%LOCALAPPDATA%\LuuDinhHungVideo\data` | `%USERPROFILE%\Videos\LuuDinhHungVideo` by default |
-| `start.cmd -Source` | Project `data/` | Project `videos/` by default |
+Trong Studio, chọn **Xe đạp** ở ngành hàng hoặc ghi `xe đạp` trong hồ sơ shop hay ghi chú dựng. Sổ tay xe đạp có quy tắc phân biệt phuộc trước, giảm xóc sau, yên, cọc yên, bộ truyền động, phanh và cảnh toàn xe. Studio lưu các lựa chọn dựng và lần xuất theo hồ sơ shop trên máy để tham khảo cho những lượt tiếp theo. Bạn cũng có thể đưa video mẫu và chỉ dẫn vào công cụ học phong cách trong Studio. Đây là bộ nhớ của ứng dụng, không cần huấn luyện lại mô hình của nhà cung cấp.
 
-Change storage in Settings. `LDH_DATA_DIR`, `LDH_VIDEO_DIR` and `LDH_PORT` provide development overrides. Browser profiles contain signed-in sessions: keep them private. Back up data before replacing an installation.
+[Xem sổ tay xe đạp](studio/ma-nguon/app/so-tay/xe-dap-nhan-dien-va-dung.md).
 
-- User AI keys and channel tokens are stored locally. Connected services receive the requests needed for the features you use.
-- Put private OAuth app credentials in **`app/config.local.json`**, which overrides the public template and is ignored by Git. Keep secrets out of `app/config.json`.
-- Feedback stays local unless a delivery destination is configured. Email webhooks and Telegram notifications use your own configuration.
-- The former vendor's account, activation and payment services are not required.
+## 3. Gửi clip và duyệt trên điện thoại
 
-## Troubleshooting
+1. Mở ứng dụng trên PC. Cho điện thoại và PC vào cùng Wi-Fi, rồi quét mã QR ở **Tổng quan**. Nếu mạng chặn các thiết bị nhìn thấy nhau, thử mạng riêng. Tính năng truy cập từ xa trong ứng dụng có thể dùng khi cần truy cập qua Internet.
+2. Trên điện thoại mở **Gửi video**, chọn hai hoặc nhiều clip. Chọn **Đăng video**, chọn shop và kênh, rồi chọn **AI dựng chung thành một video** hoặc **AI dựng từng video riêng**. Giữ trang mở đến khi tải lên xong.
+3. Máy tính nhận đủ clip, dựng video, xuất MP4, tạo ảnh bìa và chuẩn bị nội dung. Tiến độ hiện ở **Video gần đây**. Bạn có thể quay lại trang để kiểm tra sau, miễn là máy tính vẫn chạy ứng dụng.
+4. Khi thấy **Xem video và duyệt bài**, mở bản MP4 và phát thử. Xem tiêu đề, mô tả, hashtag theo từng nền tảng và chọn ảnh bìa phù hợp. Bạn có thể chỉnh lời trước khi duyệt.
+5. Xác nhận đủ ba mục **Đã xem video**, **Đồng ý ảnh bìa** và **Đồng ý caption**, rồi bấm **Duyệt và đăng**. Máy tính đưa bài vào hàng đăng. Điện thoại hiện kết quả theo kênh khi máy tính xử lý xong.
 
-| Problem | Action |
+Nếu bản dựng hoặc nội dung thay đổi trước lúc duyệt, mở lại bài và kiểm tra phiên bản mới. Bản dựng chưa được duyệt sẽ nằm ở danh sách chờ. Luồng **Video đã dựng** vẫn có các lựa chọn chờ duyệt, đăng ngay hoặc hẹn giờ của phần đăng bài.
+
+## 4. Chuyển file gốc hai chiều
+
+### Điện thoại → máy tính
+
+Chọn ảnh hoặc video rồi chọn **Chỉ chuyển sang máy**. Ứng dụng lưu đúng tệp nhận được vào thư mục **Downloads** của tài khoản Windows. Nếu trùng tên, ứng dụng thêm số vào tên bản mới. Giới hạn mỗi tệp là 2 GB. Có thể mở thư mục trực tiếp từ thông báo nhận file trên máy tính.
+
+### Máy tính → điện thoại
+
+1. Trong ứng dụng PC, mở **Cài đặt → Điện thoại đã kết nối**, chọn điện thoại đích, rồi bấm **Gửi ảnh, video sang điện thoại**.
+2. Chọn một hoặc nhiều ảnh hoặc video. Sau khi gửi xong, trên điện thoại mở **Nhận file** để xem và tải bản gốc.
+3. Trên trình duyệt HTTPS hỗ trợ chia sẻ file, chọn **Lưu vào ảnh / video**, mở menu lưu rồi chọn tác vụ lưu của thiết bị. Với Wi-Fi LAN dùng HTTP, file lớn hoặc định dạng không có trong menu chia sẻ, bấm **Tải xuống**. Sau đó mở tệp trong **Tệp/Downloads** và dùng chức năng chia sẻ hoặc lưu vào thư viện. JPG, PNG và MP4 thường dễ mở hơn HEIC, MKV hoặc AVI trên nhiều máy.
+
+Quyền ghi vào thư viện ảnh nằm ở hệ điều hành điện thoại. Giao diện web cần người dùng xác nhận hành động lưu trong menu hệ thống. [Web Share API](https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share) · [Tìm tệp tải xuống trên iPhone](https://support.apple.com/guide/iphone/find-your-downloaded-files-on-iphone-iphc9cd7266c/ios).
+
+## 5. File, cập nhật và xử lý lỗi
+
+| Mục | Vị trí mặc định |
 | --- | --- |
-| Missing Node, compiler, FFmpeg or modules | Run `setup.cmd`, wait for completion, then open `start.cmd` |
-| Missing WebView2 | Install the official runtime linked above, then reopen the app |
-| Source edits do not appear | `start.cmd` may open an installed copy; follow [update options](docs/INSTALL.md#running-and-updating) |
-| Phone cannot connect | Use the same network and a fresh QR code. Keep the app open. Guest Wi-Fi / client isolation may block connections |
-| Content is only a template | Configure/test AI; template mode does not analyze videos with a model |
-| Platform asks for verification | Complete its sign-in or authorization manually in that channel profile |
-| Inbox unavailable in a browser | Open the Windows launcher; Node-only mode has no native chat host |
-| Scheduled post did not run | Check whether it needed this PC to stay on, then review its status and scheduling rules |
-| Need to stop completely | Use **Exit app** or **X**, rather than only closing a browser tab |
+| Dữ liệu ứng dụng chính và thiết bị ghép | `data/` |
+| Clip nhận để dựng và video quản lý theo shop | `videos/<tên shop>/`, trong các mục **Đã nhận**, **Chờ đăng**, **Đã đăng**, **Lỗi** |
+| Dự án có thể sửa lại và MP4 từ Studio | `studio/ma-nguon/app/du-an/` và `studio/ma-nguon/app/xuat/` |
+| Bộ nhớ phong cách của Studio | `studio/ma-nguon/app/tro-ly/` |
+| Tệp điện thoại gửi bằng chế độ chuyển gốc | **Downloads** của Windows |
+| Tệp chờ nhận trên điện thoại | `data/gui-dien-thoai/`, lưu riêng theo thiết bị đã ghép |
 
-## Development
+Sao lưu dữ liệu và dự án trước khi cập nhật. Với Git, thoát ứng dụng rồi chạy `git pull --ff-only` và `.\setup.cmd`. Nếu dùng ZIP, giải nén phiên bản mới sang thư mục khác rồi chuyển dữ liệu cần giữ sang bản mới. Thông tin đăng nhập kênh và dữ liệu AI là dữ liệu riêng. Không đưa `data/`, clip, dự án, khóa API hoặc cấu hình có tài khoản lên Git. Khi dùng AI trực tuyến, khung hình, đoạn chép lời và ghi chú mà tính năng cần có thể được gửi đến nhà cung cấp đã chọn.
+
+| Hiện tượng | Kiểm tra |
+| --- | --- |
+| Chạy `start.cmd` chưa lên | Chạy `setup.cmd` lại, kiểm tra WebView2 Runtime và xem thông báo lỗi trong cửa sổ cài |
+| Điện thoại không mở được QR | Hai máy cùng mạng, ứng dụng PC còn mở, dùng mã QR mới. Cho phép ứng dụng qua Windows Firewall trên mạng riêng nếu Windows hỏi |
+| Bản dựng chưa hiện | Kiểm tra đã gửi đủ clip, đăng nhập đúng nhà cung cấp và còn dung lượng trống. Sửa lỗi rồi bấm thử lại ở thẻ video |
+| Video xem được nhưng không đăng | Kiểm tra các ô duyệt, kênh đang kết nối và lỗi trả về của từng kênh |
+| Ảnh hoặc video chỉ nằm trong Downloads trên điện thoại | Mở tệp và dùng menu hệ thống để thêm vào thư viện nếu thiết bị hỗ trợ định dạng |
+| Thiếu nhạc, hiệu ứng âm thanh hoặc giọng đọc | Bản GitHub dùng clip nguồn và âm thanh bạn thêm. Studio có các công cụ tùy chọn để cài thành phần giọng đọc, chép lời và hiệu ứng theo nhu cầu |
+
+## Phát triển
 
 ```powershell
-.\setup.cmd                 # Restore tools and dependencies; build the launcher
-.\start.cmd                 # Windows app with native chat
-.\start.cmd -Source         # Node with project data; no native chat host
-.\check.cmd                 # Syntax, JSON and package consistency
-.\check.cmd -SmokeTest      # Localization, shutdown, desktop bridge, inbox and media/HTTP tests
-.\format.cmd -Check         # App source formatting
-.\build-desktop.cmd         # Build into desktop/build/
+.\setup.cmd
+.\check.cmd -SmokeTest
+.\build-desktop.cmd
 ```
 
-Tests use temporary data and synthetic media. They do not publish posts or send messages.
+`app/` chứa máy chủ, giao diện PC, giao diện điện thoại và luồng xuất bản. `studio/ma-nguon/app/` chứa trình dựng, sổ tay và bộ nối AI. `desktop/` chứa cửa sổ Windows. Các bài kiểm thử dùng dữ liệu tạm và clip tổng hợp. [Hướng dẫn phát triển](docs/DEVELOPMENT.md) · [Đóng góp](CONTRIBUTING.md) · [Báo lỗi](https://github.com/luudhung/OmniCommerce-AI/issues).
 
-```text
-app/
-  src/          Server features, AI, media and publishing
-  web/          Desktop, phone and inbox UI, fonts and language resources
-  scripts/      Source checks and isolated tests
-desktop/        C# Windows launcher and WebView2 host
-scripts/        Setup, start, build, check and format
-docs/           Guides and screenshots
-```
+Mã nguồn ứng dụng được công khai để tải và xem. Dự án chưa chọn giấy phép ứng dụng. Thư viện, phông chữ và công cụ bên thứ ba giữ giấy phép riêng. [Thông báo giấy phép của Studio](studio/ma-nguon/app/giay-phep).
 
-Runtime tools, archives, EXEs, personal data and videos are excluded from Git. See [installation](docs/INSTALL.md), [user guide](docs/USER-GUIDE.md), [development](docs/DEVELOPMENT.md) and [design](docs/DESIGN.md).
+### English quick start
 
-## Project status and licensing
-
-This is a source-available project being prepared for open-source distribution. **An application license has not been selected yet; there is no application LICENSE file.** Public availability alone does not grant an open-source license.
-
-Third-party packages, fonts and tools keep their own licenses. The interface uses locally supplied FZ Poppins fonts; the owner needs to confirm redistribution rights. Setup retains downloaded tool license/notice files where available. No rights to third-party platform brands or services are claimed.
-
-[Open an issue](https://github.com/luudhung/OmniCommerce-AI/issues) with reproduction steps and a screenshot with private details removed. See [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md).
+Use Windows 10/11 x64. Extract the GitHub ZIP, run `setup.cmd`, then run `start.cmd`. Pair your phone with the QR code. Configure a Studio AI provider and connect your publishing channels on the PC. Upload source clips, review the resulting video, cover and caption on your phone, and approve the post. Transfer-only sends original files to Windows Downloads. To send originals to a phone, use the paired-device settings on the PC and open **Received files** on the phone. [Installation](docs/INSTALL.md) · [User guide](docs/USER-GUIDE.md).
