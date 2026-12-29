@@ -107,49 +107,17 @@ function oDatetime(ms) {
 // Video đã tải lên và hẹn giờ ngay trên nền tảng nhưng chưa tới giờ lên bài
 const choLenBai = (d) => d?.trang_thai === 'xong' && d.hen_tren_nt && d.hen_luc > Date.now();
 
-// ---------- Khung "AI đang suy nghĩ": bộ não mạch điện chạy xung + thanh tải sáng ----------
-(function themCssNao() {
-  if (typeof document === 'undefined' || document.getElementById('css-nao-ai')) return;
-  const s = document.createElement('style');
-  s.id = 'css-nao-ai';
-  s.textContent = `
-.nao-ai{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:6px 0 4px;border-radius:14px;max-width:460px;
-  background:linear-gradient(135deg,#1b1530,#2a1a3f 55%,#3a1d2c);color:#fff;box-shadow:0 6px 22px rgba(59,130,246,.18)}
-.nao-ai svg{flex:0 0 46px;width:46px;height:46px;filter:drop-shadow(0 0 6px rgba(96,165,250,.7))}
-.nao-ai .vien{fill:none;stroke:#60a5fa;stroke-width:1.6;opacity:.55}
-.nao-ai .mach{fill:none;stroke:#ffd27a;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:4 30;animation:nao-xung 1.6s linear infinite}
-.nao-ai .mach.b{animation-delay:-.5s;stroke:#38bdf8}.nao-ai .mach.c{animation-delay:-1s;stroke:#93c5fd}
-.nao-ai .nut-m{fill:#ffd27a;animation:nao-nhay 1.2s ease-in-out infinite}
-.nao-ai .nut-m.b{animation-delay:-.4s}.nao-ai .nut-m.c{animation-delay:-.8s}
-.nao-ai .than{flex:1;min-width:0}
-.nao-ai .chu{font-size:13px;font-weight:600;display:flex;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nao-ai .chu small{opacity:.8;font-weight:500}
-.nao-ai .ray{position:relative;height:7px;margin-top:7px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
-.nao-ai .ray i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#3b82f6,#60a5fa,#ffd27a);
-  box-shadow:0 0 10px #60a5fa;transition:width .8s}
-.nao-ai .ray i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);
-  transform:translateX(-100%);animation:nao-sang 1.3s ease-in-out infinite}
-.nao-ai .ray.vo-han i{width:38%!important;animation:nao-chay 1.5s ease-in-out infinite}
-@keyframes nao-xung{to{stroke-dashoffset:-34}}
-@keyframes nao-nhay{0%,100%{opacity:.25;r:1.6}50%{opacity:1;r:2.6}}
-@keyframes nao-sang{to{transform:translateX(100%)}}
-@keyframes nao-chay{0%{left:-38%}100%{left:100%}}
-@media (prefers-reduced-motion:reduce){.nao-ai *{animation:none!important}}`;
-  document.head.appendChild(s);
-})();
-// pt: số % (0–100); bỏ trống = chưa biết bao lâu, thanh sáng chạy qua lại
-export function naoAi(chu, pt = null) {
+// Trang không có số liệu tải lên vẫn hiển thị bước hiện tại.
+function thanhTienTrinh(pt) {
   const co = Number.isFinite(pt);
-  return `<div class="nao-ai" role="status" aria-live="polite"><svg viewBox="0 0 48 48" aria-hidden="true">
-<path class="vien" d="M24 7c-4-3-10-2-12 3-4 0-7 4-6 8-3 3-3 8 0 11-1 5 3 9 8 9 2 4 7 5 10 2 3 3 8 2 10-2 5 0 9-4 8-9 3-3 3-8 0-11 1-4-2-8-6-8-2-5-8-6-12-3z"/>
-<path class="vien" d="M24 7v34"/>
-<path class="mach" d="M24 12h-6l-4 5h-5M24 20h-9l-3 4M24 30h-7l-3 4h-4"/>
-<path class="mach b" d="M24 15h7l4-4h3M24 25h10l3 3h3M24 34h6l3 4"/>
-<path class="mach c" d="M18 12v-3M15 20v5l-4 3M31 15v6l4 3M30 34v-5"/>
-<circle class="nut-m" cx="9" cy="17" r="2"/><circle class="nut-m b" cx="38" cy="11" r="2"/><circle class="nut-m c" cx="40" cy="28" r="2"/>
-<circle class="nut-m b" cx="10" cy="34" r="2"/><circle class="nut-m" cx="33" cy="38" r="2"/><circle class="nut-m c" cx="12" cy="24" r="2"/>
-</svg><div class="than"><div class="chu"><span>🧠 ${esc(chu)}</span>${co ? `<small>${Math.round(pt)}%</small>` : ''}</div>
-<div class="ray${co ? '' : ' vo-han'}"><i style="width:${co ? Math.max(3, pt) : 38}%"></i></div></div></div>`;
+  const giaTri = co ? Math.min(100, Math.max(0, Math.round(pt))) : null;
+  return `<progress class="tien-trinh-thanh" max="100"${co ? ' value="' + giaTri + '"' : ''} aria-hidden="true"></progress>`;
+}
+
+function tienTrinhAi(chu, pt = null) {
+  return `<div class="tien-trinh tien-trinh-ai" role="status"><div class="tien-trinh-dau">
+    <span>${esc(chu)}</span>${Number.isFinite(pt) ? `<small>~${Math.round(pt)}%</small>` : ''}
+  </div>${thanhTienTrinh(pt)}</div>`;
 }
 
 // Nút nhỏ tròn cạnh viên nền tảng (✕ hủy đăng, ⟳ đăng lại)
@@ -185,10 +153,10 @@ export function nhanTrangThai(job, laPc = false) {
         : `<span class="huy-hieu lam">${quay} Đang nhận file</span>`;
     case 'cho-xu-ly':
       return job.buoc === 'Chờ AI'
-        ? naoAi('AI chuẩn bị đọc video')
+        ? tienTrinhAi('AI chuẩn bị đọc video')
         : `<span class="huy-hieu xam">${esc(job.buoc || 'Chờ xử lý')}</span>`;
     case 'dang-xu-ly':
-      return naoAi(job.buoc || 'AI đang làm việc', job.tien_do || 0);
+      return tienTrinhAi(job.buoc || 'AI đang làm việc', job.tien_do || 0);
     case 'cho-duyet':
       if (job.ai_loi) return '<span class="huy-hieu do">AI chưa viết được</span>';
       {
@@ -1598,7 +1566,8 @@ export function gianKichBan(goc, goi, themThan = () => ({})) {
     const nutChep = (truong, ten, i) =>
       `<button type="button" class="nut nho" data-chep-kb="${truong}"${i === undefined ? '' : ` data-i="${i}"`} title="Chép ${ten}">📋</button>`;
     let html = `<div class="kb-ten">${esc(k?.ten || d.chu_de.slice(0, 90))}</div><div class="kb-meta">${esc(meta)}</div>`;
-    if (dangViet) html += naoAi(`AI đang suy nghĩ, viết${k ? ' lại' : ''} kịch bản (10–60 giây)`);
+    if (dangViet)
+      html += tienTrinhAi(`AI đang suy nghĩ, viết${k ? ' lại' : ''} kịch bản (10–60 giây)`);
     if (kb.trang_thai === 'loi')
       html += `<div class="hop-loi" style="margin-bottom:10px">${esc(kb.loi || 'AI chưa viết được')}</div>`;
     if (k) {
@@ -2475,30 +2444,23 @@ export function bangTienTrinh(job) {
       (t, k) =>
         `<li class="${k < i ? 'xong' : k === i ? 'dang' : ''}"><b>${k < i ? '✓' : k + 1}</b><span>${esc(t)}</span></li>`,
     ).join('');
-    return `<div class="bang-tt">${naoAi(chu + (uoc ? ' · ' + uoc : ''), pt)}<ol class="btt-chuoi">${chuoi}</ol></div>`;
+    return `<div class="bang-tt">${tienTrinhAi(chu + (uoc ? ' · ' + uoc : ''), pt)}<ol class="btt-chuoi">${chuoi}</ol></div>`;
   }
   if (job.trang_thai === 'dang-dang') {
     const dt = job.dang_tien || {};
     const hang = kenhCua(job)
       .filter((k) => ['dang', 'cho'].includes(job.dang?.[k.id]?.trang_thai))
       .map((k) => {
-        const d = dt[k.id] || {
-          chu: job.dang[k.id].trang_thai === 'cho' ? 'Chờ tới lượt' : 'Đang đăng',
-          pt: null,
-        };
-        const co = Number.isFinite(d.pt) && !d.cho;
-        return `<div class="btt-kenh"><div class="btt-dau"><span>${d.cho ? 'Chờ đăng' : 'Đang đăng'} ${bieuKenh(k, 16)}</span>${co ? `<small>${d.pt}%</small>` : ''}</div><div class="ray${co ? '' : ' vo-han'}"><i style="width:${co ? Math.max(4, d.pt) : 38}%"></i></div><div class="btt-buoc">${esc(d.chu)}</div></div>`;
+        const d = dt[k.id];
+        const cho = d?.cho ?? job.dang[k.id].trang_thai === 'cho';
+        const buoc = cho ? 'Chờ tới lượt' : d?.chu || 'Đang gửi lên nền tảng';
+        return `<div class="tien-trinh-dong">
+          <div class="tien-trinh-dau"><span class="tien-trinh-kenh">${bieuKenh(k, 16)}</span><span class="tien-trinh-buoc">${esc(buoc)}</span></div>
+          ${cho ? '' : thanhTienTrinh()}
+        </div>`;
       })
       .join('');
-    return hang
-      ? `<div class="bang-tt dang">${naoAi(
-          'Đang đăng lên ' +
-            kenhCua(job)
-              .filter((k) => ['dang', 'cho'].includes(job.dang?.[k.id]?.trang_thai))
-              .map((k) => k.ten)
-              .join(', '),
-        )}${hang}</div>`
-      : '';
+    return hang ? `<div class="tien-trinh" role="status">${hang}</div>` : '';
   }
   return '';
 }

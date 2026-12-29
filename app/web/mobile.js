@@ -11,6 +11,7 @@ import {
   luc,
   thongBao,
   nhanTrangThai,
+  bangTienTrinh,
   chipNt,
   loiNt,
   cauMoDau,
@@ -1181,6 +1182,7 @@ function veThe(t, job) {
   if (hook && !t.soan) html += `<div class="hook">“${esc(hook)}”</div>`;
   html += '</div></div>';
   if (aiLam) html += nhanTrangThai(job);
+  if (job.trang_thai === 'dang-dang') html += bangTienTrinh(job);
   const chips = chipNt(job);
   if (chips) html += `<div class="chips">${chips}</div>`;
   html += ghiChuHuy(job);
@@ -1254,6 +1256,7 @@ function veDanhSach(ds) {
       job.loi,
       job.canh_bao,
       job.dang,
+      job.dang_tien,
       job.nen_tang,
       job.co_anh_bia,
       job.noi_dung,

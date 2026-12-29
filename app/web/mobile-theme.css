@@ -73,6 +73,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  min-width: 0;
   min-height: 54px;
   padding: 6px 2px;
   border-radius: 10px;
@@ -81,6 +82,9 @@
   color: #737b6e;
   font-size: 10px;
   font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
 }
 .mobile-app .tab-dt button.dang-chon {
   background: #eceee5;

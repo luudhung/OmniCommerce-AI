@@ -1153,8 +1153,7 @@ textarea.o-nhap {
 .dang-chay i,
 .the.gui:not(.xong):not(.loi) .thanh i,
 .bao-gui .bg-thanh i,
-.tc-tien i,
-.nao-ai .ray i {
+.tc-tien i {
   position: relative;
   overflow: hidden;
   box-shadow:
@@ -1164,8 +1163,7 @@ textarea.o-nhap {
 .dang-chay i::before,
 .the.gui:not(.xong):not(.loi) .thanh i::before,
 .bao-gui .bg-thanh i::before,
-.tc-tien i::before,
-.nao-ai .ray i::before {
+.tc-tien i::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1181,8 +1179,7 @@ textarea.o-nhap {
 .dang-chay i::after,
 .the.gui:not(.xong):not(.loi) .thanh i::after,
 .bao-gui .bg-thanh i::after,
-.tc-tien i::after,
-.nao-ai .ray i::after {
+.tc-tien i::after {
   content: '';
   position: absolute;
   top: 0;
@@ -1211,9 +1208,7 @@ textarea.o-nhap {
   .bao-gui .bg-thanh i::before,
   .bao-gui .bg-thanh i::after,
   .tc-tien i::before,
-  .tc-tien i::after,
-  .nao-ai .ray i::before,
-  .nao-ai .ray i::after {
+  .tc-tien i::after {
     animation: none;
     display: none;
   }
@@ -1314,29 +1309,6 @@ textarea.o-nhap {
 /* Bảng AI / tiến trình luôn nằm gọn trong thẻ (không lòi ra mép phải) */
 .viec .tren > div {
   min-width: 0;
-}
-.nao-ai {
-  width: 100%;
-  max-width: 100% !important;
-  box-sizing: border-box;
-  min-width: 0;
-}
-.nao-ai .than {
-  min-width: 0;
-  flex: 1 1 auto;
-}
-.nao-ai .chu {
-  min-width: 0;
-}
-.nao-ai .chu span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.bang-tt {
-  max-width: 100%;
-  box-sizing: border-box;
-  min-width: 0;
-  overflow: hidden;
 }
 .ghi-huy {
   margin-top: 5px;

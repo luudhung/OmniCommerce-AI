@@ -2771,3 +2771,127 @@ body.inbox-active #chan {
   min-width: 145px;
   margin: 0;
 }
+
+/* Tiến trình theo màu nền, đường viền và màu nhấn của giao diện. */
+.tien-trinh {
+  min-width: 0;
+  margin: 8px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vien);
+  border-radius: 10px;
+  background: var(--nen);
+  color: var(--chu);
+}
+.tien-trinh-dong + .tien-trinh-dong {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--vien);
+}
+.tien-trinh-dau {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.tien-trinh-kenh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.tien-trinh-kenh .bt {
+  flex: none;
+}
+.tien-trinh-buoc,
+.tien-trinh-dau small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--chu-phu);
+}
+.tien-trinh-dau small {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+.tien-trinh-thanh {
+  appearance: none;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 4px;
+  margin-top: 7px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--vien);
+}
+.tien-trinh-thanh::-webkit-progress-bar {
+  background: var(--vien);
+}
+.tien-trinh-thanh::-webkit-progress-value {
+  background: var(--xanh);
+  border-radius: inherit;
+}
+.tien-trinh-thanh::-moz-progress-bar {
+  background: var(--xanh);
+}
+.tien-trinh-thanh:indeterminate::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 26%;
+  border-radius: inherit;
+  background: var(--xanh);
+  animation: tien-trinh-chay 2.2s ease-in-out infinite alternate;
+}
+@keyframes tien-trinh-chay {
+  to {
+    left: 74%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tien-trinh-thanh:indeterminate::before {
+    animation: none;
+    left: 37%;
+  }
+}
+.btt-chuoi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  color: var(--chu-phu);
+}
+.btt-chuoi li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.btt-chuoi li b {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--vien);
+  border-radius: 50%;
+  background: var(--nen);
+  font-size: 10px;
+}
+.btt-chuoi li.xong {
+  color: var(--xanh);
+}
+.btt-chuoi li.dang {
+  color: var(--chu);
+  font-weight: 600;
+}
+.btt-chuoi li.dang b {
+  border-color: var(--xanh);
+  background: var(--xanh-nhat);
+  color: var(--xanh);
+}

@@ -18,6 +18,7 @@ import * as HS from './profiles.mjs';
 import * as KHO from './products.mjs';
 import { ghiDsPhat } from './publish-options.mjs';
 import * as NATIVE from './desktop-browser.mjs';
+import { fileDeDangFacebook } from './media.mjs';
 
 // Nhãn hồ sơ của 1 kênh: tên hồ sơ + màu riêng (chỉ hiện khi máy có từ 2 hồ sơ trở lên) để khách đăng nhập / xem đúng tài khoản
 const MAU_HO_SO = [
@@ -3477,10 +3478,38 @@ const DUNG_PHAT = `(() => {
 const LUOT_DANG = new Set();
 async function dangMot(kid, o, viecCH = null) {
   LUOT_DANG.add(kid);
+  let tam;
   try {
+    if (ntCua(kid) === 'facebook' && laKenhTrinhDuyet(kid) && fs.existsSync(o.file)) {
+      const chu = 'Chuẩn bị MP4 tương thích với Facebook';
+      viecCH?.buoc.push({ luc: Date.now(), chu });
+      ghiNhatKy('facebook', chu);
+      guiChiHuy();
+      fs.mkdirSync(THU_MUC, { recursive: true });
+      tam = fs.mkdtempSync(path.join(THU_MUC, 'fb-reel-'));
+      const file = await fileDeDangFacebook(o.file, tam).catch((error) => {
+        console.warn(
+          '[chuot bay] Facebook: FFmpeg không xử lý được video:',
+          error.stderr || error.message,
+        );
+        throw new LoiChuotBay(
+          'Không tạo được bản MP4 cho Facebook. Kiểm tra video nguồn và FFmpeg ở Cài đặt',
+        );
+      });
+      if (viecCH?.trang_thai === 'huy') throw new LoiChuotBay('Đã hủy đăng');
+      o = { ...o, file };
+      console.log('[chuot bay] Facebook: đã chuẩn hóa MP4 (%d byte)', fs.statSync(file).size);
+    }
     return await dangMot1(kid, o, viecCH);
   } finally {
     LUOT_DANG.delete(kid);
+    if (tam) {
+      await fs.promises
+        .rm(tam, { recursive: true, force: true, maxRetries: 4, retryDelay: 300 })
+        .catch((error) =>
+          console.warn('[chuot bay] Facebook: không dọn được video tạm:', error.code),
+        );
+    }
   }
 }
 // ---------- Hẹn giờ ngay trên nền tảng (): tải video lên luôn, chọn Lên lịch, tới giờ nền tảng tự công khai (máy tắt vẫn lên bài) ----------
@@ -3828,7 +3857,8 @@ async function dangMot1(
     }
     return {
       ...kq,
-      ghi_chu: 'Đăng bằng chuột bay' + (viecCH?.thu_lai ? ' (tự thử lại sau lỗi mạng)' : ''),
+      ghi_chu:
+        kq.ghi_chu || 'Đăng bằng chuột bay' + (viecCH?.thu_lai ? ' (tự thử lại sau lỗi mạng)' : ''),
     };
   } catch (e) {
     const anh = await tr.chupLoi(kid);
@@ -6004,12 +6034,65 @@ async function ghimSanPhamShopee(tr, ds, tu = null) {
   await tr.bao(`✓ Đã gắn ${daChon.length} sản phẩm`);
 }
 
-// Hộp lỗi của Facebook sau khi bấm Đăng: "Không thể tải ảnh lên. Rất tiếc, chưa tải lên ảnh mới nào..."
-const FB_LOI_ANH = `const re = /không thể tải ảnh lên|chưa tải lên ảnh mới nào|couldn.t upload (photo|image)|no new photos were uploaded|không thể tải video lên|couldn.t upload video/i;
-  return [...document.querySelectorAll('[role="dialog"], [role="alertdialog"], [role="alert"]')].filter((d) => { const r = d.getBoundingClientRect(); return r.width > 2 && r.height > 2 && re.test(d.innerText || ''); })
-    .sort((a, b) => (a.innerText || '').length - (b.innerText || '').length)[0] || null; /* hộp nhỏ nhất: không lấy nhầm khung soạn thước phim bọc ngoài */`;
-const FB_DONG_LOI = `const d = (() => { ${FB_LOI_ANH} })(); if (!d) return null;
-  return [...d.querySelectorAll('div[role="button"], button, [aria-label]')].find((b) => /^(đóng|close|ok|thử lại|try again)$/i.test((b.innerText || b.getAttribute('aria-label') || '').trim())) || null;`;
+// Chạy trong trang Facebook bằng CDP. Chỉ dùng thông báo hiển thị và URL thước phim cụ thể.
+export function docTrangThaiFacebook(hen, truocKhiBam) {
+  const thongBao = [
+    ...document.querySelectorAll(
+      '[role="dialog"], [role="alertdialog"], [role="alert"], [role="status"], [aria-live]',
+    ),
+  ].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return (
+      r.width > 2 &&
+      r.height > 2 &&
+      r.bottom > 0 &&
+      r.top < innerHeight &&
+      getComputedStyle(el).visibility !== 'hidden' &&
+      !el.closest('[aria-hidden="true"], #__ldh_cb')
+    );
+  });
+  const chu = (s) =>
+    String(s || '')
+      .normalize('NFC')
+      .trim()
+      .replace(/\s+/g, ' ');
+  const thongTin = thongBao.map((el) => chu(el.innerText)).filter(Boolean);
+  const loi =
+    /không thể (tải (ảnh|video) lên|(đăng|chia sẻ|lên lịch)( tải)? (thước phim|video|bài viết))|chưa tải lên ảnh mới nào|no new photos were uploaded|(?:couldn.t|can.t|cannot|unable to) (?:upload (?:the |your )?(?:photo|image|video)|(?:publish|post|share|schedule) (?:the |your )?(?:reel|video|post))|(?:an error occurred|something went wrong|đã xảy ra lỗi)(?:[.!]|$)/i;
+  const baoLoi = thongTin.find((s) => s.length <= 500 && loi.test(s));
+  if (baoLoi) return { trangThai: 'loi', chu: baoLoi.slice(0, 180) };
+
+  // Một số giao diện hiển thị màn hình "Đang đăng" bằng một div không có role.
+  const dong = (document.body?.innerText || '').split('\n').map(chu).filter(Boolean);
+  if (
+    dong.some((s) =>
+      /^(đang (đăng|chia sẻ|xử lý)( (thước phim|video)( của bạn)?)?|(?:posting|publishing|sharing|processing)( (?:your )?(?:reel|video))?)[.…]*$/i.test(
+        s,
+      ),
+    )
+  )
+    return { trangThai: 'dang' };
+
+  const thanhCong = hen
+    ? /(?:thước phim|bài viết)(?: của bạn)? đã được lên lịch|đã lên lịch (?:đăng )?(?:thước phim|bài viết)|(?:your )?(?:reel|post) (?:is|was|has been) scheduled/i
+    : /(?:thước phim|bài viết)(?: của bạn)? đã(?: được)? (?:đăng|chia sẻ)(?! lên lịch)|đã (?:đăng|chia sẻ) (?:thước phim|bài viết)|(?:your )?(?:reel|post) (?:is|was|has been) (?:published|posted|shared)/i;
+  const link =
+    !hen &&
+    location.href !== truocKhiBam &&
+    /^(?:[\w-]+\.)?facebook\.com$/i.test(location.hostname) &&
+    (/^\/reel\/\d+\/?$/.test(location.pathname) ||
+      /\/videos\/\d+\/?$/.test(location.pathname) ||
+      (/^\/watch\/?$/.test(location.pathname) &&
+        /^\d+$/.test(new URLSearchParams(location.search).get('v') || '')))
+      ? /^\/watch\/?$/.test(location.pathname)
+        ? location.href
+        : location.origin + location.pathname
+      : '';
+  if (link || thongTin.some((s) => s.length <= 500 && thanhCong.test(s)))
+    return { trangThai: 'xong', link };
+  return { trangThai: 'cho' };
+}
+
 async function dangFacebook(tr, { moTa, file, thu, henLuc = 0 }) {
   const tiep = theoChu('div[role="button"], button', ['Tiếp', 'Next']);
   // Chọn video rồi KIỂM TRA Facebook đã nhận file (có nút Tiếp / khung xem video / chữ đang tải). Lỗi 17/12/2026 09:54:
@@ -6046,15 +6129,18 @@ async function dangFacebook(tr, { moTa, file, thu, henLuc = 0 }) {
     await ngu(3000);
   }
   await tr.bao('Đang tải video lên');
-  const nutDang = theoChu('div[role="button"], button', [
-    'Đăng',
-    'Chia sẻ',
-    'Publish',
-    'Share',
-    'Post',
-    'Lên lịch đăng bài',
-    'Schedule post',
-  ]);
+  const chonNut = (nhan) => `const hien = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight &&
+      getComputedStyle(el).visibility !== 'hidden' && !el.closest('[aria-hidden="true"], #__ldh_cb');
+  };
+  const nhan = ${JSON.stringify(nhan)};
+  return [...document.querySelectorAll('button, [role="button"]')].reverse().find((el) =>
+    hien(el) && !el.disabled && el.getAttribute('aria-disabled') !== 'true' &&
+    [el.innerText, el.getAttribute('aria-label')].some((s) => nhan.includes((s || '').trim().toLowerCase()))
+  ) || null;`;
+  const nutDang = chonNut(['đăng', 'chia sẻ', 'publish', 'share', 'post']);
+  const nutHen = chonNut(['lên lịch đăng bài', 'schedule post', 'schedule reel']);
   // Ô mô tả đang thấy được (không bị bước khác che). Trang cá nhân: ô mô tả ở bước cuối (2 lần Tiếp);
   // Fanpage: ô mô tả "... ơi, bạn đang nghĩ gì thế?" ở ngay bước đầu, chỉ 1 lần Tiếp.
   const o = `return [...document.querySelectorAll('form [contenteditable="true"][role="textbox"], div[contenteditable="true"][role="textbox"]')].find((x) => {
@@ -6102,59 +6188,49 @@ async function dangFacebook(tr, { moTa, file, thu, henLuc = 0 }) {
   await tr.dongHop();
   if (thu) return { link: '', id: '' };
   const gioHen = henLuc ? await henGioFacebook(tr, henLuc) : null;
+  const truocKhiBam = await tr.url();
   await tr.bao(gioHen ? 'Bấm Lên lịch đăng bài' : 'Bấm Đăng');
-  await tr.bam(nutDang, gioHen ? 'nút Lên lịch đăng bài' : 'nút Đăng');
-  // Facebook có khi báo "Không thể tải ảnh lên / chưa tải lên ảnh mới nào" (ảnh thu nhỏ của thước phim chưa xử lý xong, hay gặp với video iPhone .mov)
-  // rồi đứng im ở "Đang đăng" (lỗi 14/12/2026): đóng hộp đó, chờ Facebook xử lý video rồi bấm Đăng lại; 2 lần vẫn lỗi thì báo lỗi rõ ràng.
-  const xong = `!/reels\\/create/.test(location.href) || /thước phim của bạn đã|your reel (is|has been)|đã chia sẻ/i.test(document.body.innerText)`;
-  for (let lan = 1; ; lan++) {
-    const het = Date.now() + 180000;
-    let kq = '';
-    let soi = 0;
-    while (Date.now() < het && !kq) {
-      if (tr.cdp.ws.readyState !== 1) throw new LoiChuotBay('Cửa sổ đăng đã bị đóng');
-      kq = await tr
-        .js(
-          `(() => { if (${xong}) return 'xong'; return (() => { ${FB_LOI_ANH} })() ? 'loi' : ''; })()`,
-        )
-        .catch(() => '');
-      // Sau khi bấm Đăng Facebook hay hiện popup "Thêm nút WhatsApp" (17/12/2026): gỡ bằng Lúc khác rồi chờ tiếp
-      if (!kq && ++soi % 3 === 0) await tr.goPopupLa('sau khi bấm Đăng').catch(() => false);
-      if (!kq) await ngu(1000);
-    }
-    if (kq === 'xong') break;
-    if (!kq) {
-      await tr.cho(
-        () => xong,
-        20000,
-        'Đã bấm Đăng nhưng không thấy Facebook báo xong: vào Facebook kiểm tra',
-        { muc: 'đã bấm Đăng thước phim, chờ Facebook báo xong', choDang: true },
-      );
-      break;
-    }
-    console.log(`[chuot bay] Facebook: báo "Không thể tải ảnh lên" (lần ${lan})`);
-    await tr.bamNeuCo(FB_DONG_LOI, 3000).catch(() => false);
-    if (lan >= 3)
+  // Sau lệnh bấm, kết quả có thể tới muộn. Không gửi lại lệnh dù trình duyệt ngắt kết nối.
+  if (tr.viec) tr.viec.da_bam = true;
+  await tr.bam(gioHen ? nutHen : nutDang, gioHen ? 'nút Lên lịch đăng bài' : 'nút Đăng');
+  const trangThai = `(${docTrangThaiFacebook.toString()})(${Boolean(gioHen)}, ${JSON.stringify(truocKhiBam)})`;
+  const batDau = Date.now();
+  let coiLaDang = false;
+  let soiPopup = batDau + 5000;
+  for (;;) {
+    if (tr.cdp.ws.readyState !== 1)
       throw new LoiChuotBay(
-        'Facebook báo "Không thể tải ảnh lên" 3 lần nên chưa đăng được thước phim. Bấm Đăng lại sau ít phút (nếu vẫn lỗi: đổi video sang .mp4 hoặc đăng thử 1 video khác)',
+        'Cửa sổ Facebook đã đóng sau khi gửi. Kiểm tra Thước phim trước khi đăng lại',
       );
-    await tr.bao(`Facebook báo lỗi tải ảnh, chờ rồi bấm Đăng lại (lần ${lan + 1})`);
-    await ngu(lan * 15000);
-    if (!(await tr.js(`!!(() => { ${nutDang} })()`).catch(() => false))) {
-      if (await tr.js(xong).catch(() => false)) break;
-      await tr.viTri(nutDang, 60000, 'nút Đăng').catch(() => {});
+    const kq = await tr.js(trangThai).catch(() => null);
+    if (kq?.trangThai === 'loi') throw new LoiChuotBay('Facebook báo: ' + kq.chu);
+    if (kq?.trangThai === 'xong') {
+      if (gioHen)
+        return {
+          link: '',
+          id: '',
+          da_hen: true,
+          ghi_chu: `Facebook đã xác nhận lịch đăng lúc ${gioHen.chu}`,
+        };
+      return { link: kq.link, id: '' };
     }
-    await tr.bam(nutDang, 'nút Đăng');
+    if (kq?.trangThai === 'dang' && !coiLaDang) {
+      coiLaDang = true;
+      await tr.bao('Facebook đang xử lý thước phim');
+    }
+    const bayGio = Date.now();
+    if (bayGio - batDau >= (coiLaDang ? 8 : 3) * 60e3)
+      throw new LoiChuotBay(
+        coiLaDang
+          ? 'Facebook vẫn báo Đang đăng sau 8 phút. Kiểm tra Thước phim của kênh trước khi đăng lại'
+          : 'Facebook chưa xác nhận sau khi gửi. Kiểm tra Thước phim của kênh trước khi đăng lại',
+      );
+    if (bayGio >= soiPopup && kq?.trangThai === 'cho') {
+      soiPopup = bayGio + 5000;
+      await tr.goPopupLa('sau khi gửi thước phim').catch(() => false);
+    }
+    await ngu(1000);
   }
-  // : đăng xong là xong, KHÔNG chờ lấy link (phần mềm tự tìm link sau, lúc rảnh)
-  return gioHen
-    ? {
-        link: '',
-        id: '',
-        da_hen: true,
-        ghi_chu: `Đã tải lên Facebook, Facebook tự công khai lúc ${gioHen.chu}`,
-      }
-    : { link: '', id: '' };
 }
 
 // ---------- Hỏi AI chat miễn phí bằng đăng nhập sẵn của kênh (Gemini cho YouTube / Google, Meta AI cho Facebook) ----------

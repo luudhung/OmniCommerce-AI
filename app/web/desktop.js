@@ -676,6 +676,7 @@ function veThe(t, job) {
       ? ' <span class="huy-hieu tim">Xong sẽ tự lên lịch</span>'
       : '') +
     '</div>';
+  if (job.trang_thai === 'dang-dang') html += bangTienTrinh(job);
   if (job.trang_thai === 'dang-tai') {
     html += `<div class="thanh dang-chay"><i style="width:${((job.da_nhan / Math.max(1, job.kich_thuoc)) * 100).toFixed(1)}%"></i></div><div class="goi-y-nho">${co(job.da_nhan)} / ${co(job.kich_thuoc)}</div>`;
   }
@@ -763,6 +764,7 @@ function veDanhSach() {
       job.loi,
       job.canh_bao,
       job.dang,
+      job.dang_tien,
       job.nen_tang,
       job.co_anh_bia,
       job.thong_tin,

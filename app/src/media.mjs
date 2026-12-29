@@ -575,3 +575,52 @@ export async function fileDeDang(file, info, thuMuc) {
   );
   return ra;
 }
+
+export async function fileDeDangFacebook(file, thuMuc) {
+  const ra = path.join(thuMuc, 'facebook-reel.mp4');
+  await ffmpeg(
+    [
+      '-i',
+      file,
+      '-map',
+      '0:V:0',
+      '-map',
+      '0:a:0?',
+      '-vf',
+      "scale=w='min(iw,if(gte(iw,ih),1920,1080))':h='min(ih,if(gte(iw,ih),1080,1920))':force_original_aspect_ratio=decrease:force_divisible_by=2:out_range=tv,setsar=1,fps=30",
+      '-c:v',
+      'libx264',
+      '-preset',
+      'veryfast',
+      '-profile:v',
+      'high',
+      '-pix_fmt',
+      'yuv420p',
+      '-crf',
+      '21',
+      '-maxrate',
+      '8M',
+      '-bufsize',
+      '16M',
+      '-g',
+      '60',
+      '-color_range',
+      'tv',
+      '-c:a',
+      'aac',
+      '-ac',
+      '2',
+      '-ar',
+      '48000',
+      '-b:a',
+      '160k',
+      '-movflags',
+      '+faststart',
+      '-use_editlist',
+      '0',
+      ra,
+    ],
+    30 * 60e3,
+  );
+  return ra;
+}

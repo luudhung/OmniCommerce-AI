@@ -888,18 +888,6 @@ div.dt-hs {
   white-space: nowrap;
 }
 
-@media (max-width: 420px) {
-  .nao-ai {
-    padding: 8px 10px;
-    gap: 8px;
-  }
-  .nao-ai svg {
-    flex-basis: 36px;
-    width: 36px;
-    height: 36px;
-  }
-}
-
 /* Hộp "Đăng cho hồ sơ nào?" (thay confirm): chữ to, mỗi ý 1 dòng, nút ghi rõ việc */
 .hop-hs {
   position: fixed;
